@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15.5cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\pagestyle{empty}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\begin{document}
+  \centering
+  \begin{tikzpicture}[xscale=2.0, yscale=1.2]
+    % axes
+    \draw[->,thick] (-2.0,0) -- (2.0,0) node[right] {$k$};
+    \draw[->,thick] (0,-1.6) -- (0,2.0) node[above] {$\varepsilon(k)$};
+    % BZ boundaries
+    \draw[thin,gray,dashed] (-1.57,-1.5) -- (-1.57,1.8);
+    \draw[thin,gray,dashed] (1.57,-1.5) -- (1.57,1.8);
+    \node[below,font=\footnotesize] at (-1.57,-0.05) {$-\frac{\pi}{a}$};
+    \node[below,font=\footnotesize] at (1.57,-0.05) {$\frac{\pi}{a}$};
+    % cosine band
+    \draw[very thick,blue!70!black,domain=-1.57:1.57,samples=100,smooth]
+      plot (\x, {-1.2*cos(\x*57.2958)});
+    % bandwidth annotation
+    \draw[<->,thin] (1.75,-1.2) -- (1.75,1.2);
+    \node[right,font=\footnotesize] at (1.75,0) {$W = 4|\beta|$};
+    % centre level
+    \draw[thin,dashed,gray] (-1.8,0) -- (1.8,0);
+    \node[left,font=\footnotesize] at (-1.8,0) {$\varepsilon_s + \alpha$};
+  \end{tikzpicture}
+\end{document}

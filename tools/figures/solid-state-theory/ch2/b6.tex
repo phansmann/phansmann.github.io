@@ -1,0 +1,23 @@
+  \begin{tikzpicture}[scale=1]
+    % axes
+    \draw[->,thick] (-0.3,0) -- (6,0) node[right] {$r$};
+    \draw[->,thick] (0,-2.2) -- (0,3.5) node[above] {$v(r)$};
+    % pair potential curve (Morse-like)
+    \pgfmathsetmacro{\rr}{1.5}
+    \draw[thick,blue!70!black,domain=0.75:5.5,samples=120,smooth]
+      plot (\x, {2.0*(exp(-2.5*(\x-\rr)) - 2*exp(-2.5*0.5*(\x-\rr)))});
+    % harmonic approximation (parabola, dashed red)
+    \pgfmathsetmacro{\Vzero}{-2.0}
+    \pgfmathsetmacro{\Keff}{4.5}
+    \draw[thick,red!70!black,dashed,domain=0.7:2.3,samples=60]
+      plot (\x, {\Vzero + \Keff*0.5*(\x-\rr)*(\x-\rr)});
+    % equilibrium marker
+    \draw[dashed,gray] (\rr,0) -- (\rr,\Vzero);
+    \node[below,gray] at (\rr,0.45) {$r_0$};
+    % V0 label
+    \draw[thin,gray,dashed] (0,\Vzero) -- (\rr,\Vzero);
+    \node[left,font=\footnotesize,gray] at (0,\Vzero) {$V_0$};
+    % labels
+    \node[blue!70!black,font=\footnotesize] at (4.5,0.8) {$v(r)$};
+    \node[red!70!black,font=\footnotesize] at (2.5,1.5) {$V_0 + \tfrac{K}{2}(r-r_0)^2$};
+  \end{tikzpicture}

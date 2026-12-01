@@ -1,0 +1,78 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[usenames,svgnames]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns}
+\begin{document}
+\begin{minipage}[b]{4.6cm}\centering
+    \begin{tikzpicture}[scale=1.15]
+      % atomic levels
+      \draw[thick] (-1.5,0) -- (-0.7,0);
+      \draw[thick] (0.7,0) -- (1.5,0);
+      \node[font=\footnotesize] at (-1.1,0.35) {H};
+      \node[font=\footnotesize] at (1.1,0.35) {H};
+      \node[font=\footnotesize,below] at (-1.1,-0.05) {$1s$};
+      \node[font=\footnotesize,below] at (1.1,-0.05) {$1s$};
+      % molecular levels
+      \draw[thick,blue!70!black] (-0.4,-1.0) -- (0.4,-1.0);
+      \draw[thick,red!70!black] (-0.4,1.0) -- (0.4,1.0);
+      % labels below/above
+      \node[font=\footnotesize,blue!70!black,below] at (0,-1.25) {bonding ($\sigma_g$)};
+      \node[font=\footnotesize,red!70!black,above] at (0,1.05) {antibonding ($\sigma_u^*$)};
+      % connecting dashed lines
+      \draw[thin,dashed,gray] (-0.7,0) -- (-0.4,-1.0);
+      \draw[thin,dashed,gray] (-0.7,0) -- (-0.4,1.0);
+      \draw[thin,dashed,gray] (0.7,0) -- (0.4,-1.0);
+      \draw[thin,dashed,gray] (0.7,0) -- (0.4,1.0);
+      % electrons in bonding orbital
+      \draw[->,>=stealth,thick,blue!70!black] (-0.1,-1.3) -- (-0.1,-0.75);
+      \draw[->,>=stealth,thick,blue!70!black] (0.1,-0.75) -- (0.1,-1.3);
+      % energy axis
+      \draw[->,thick] (-2.0,-1.6) -- (-2.0,1.6) node[above,font=\footnotesize] {$E$};
+    \end{tikzpicture}
+\end{minipage}\hspace{0.6cm}%
+\begin{minipage}[b]{9.6cm}\centering
+    \begin{tikzpicture}[xscale=1.6, yscale=0.8]
+      % Morse in reduced units: x = r/r_0, beta = alpha*r_0 = 3
+      % v(x)/D = exp(-2*beta*(x-1)) - 2*exp(-beta*(x-1)), min at x=1
+      \pgfmathsetmacro{\DD}{1.0}
+      \pgfmathsetmacro{\be}{3.0}
+      %
+      \draw[->,thick] (0.3,0) -- (5.2,0) node[right] {$r/r_0$};
+      \draw[->,thick] (0.4,-1.6) -- (0.4,4.2) node[above] {$v(r)/D$};
+      % place −D label before clip so it is not cut off
+      \node[left,font=\footnotesize,fill=white,inner sep=1pt] at (0.38,-\DD) {$-D$};
+      \clip (0.25,-1.8) rectangle (5.3,4.3);
+      \draw[gray!40,thin] (0.4,0) -- (5.2,0);
+      %
+      % repulsive: exp(-2*beta*(x-1))  (dashed red)
+      \draw[dashed,red!70!black,thick,domain=0.55:5.0,samples=80,smooth]
+        plot (\x, {\DD*exp(-2*\be*(\x-1))});
+      \node[font=\footnotesize,red!70!black] at (1.4,3.5) {$\sim e^{-2\alpha r}$};
+      %
+      % attractive: -2*exp(-beta*(x-1))  (dashed blue)
+      \draw[dashed,blue!60!black,thick,domain=0.45:5.0,samples=80,smooth]
+        plot (\x, {-2*\DD*exp(-\be*(\x-1))});
+      \node[font=\footnotesize,blue!60!black] at (2.2,-1.25) {$\sim\! -2\,e^{-\alpha r}$};
+      %
+      % total Morse (solid black)
+      \draw[very thick,black,domain=0.62:5.0,samples=150,smooth]
+        plot (\x, {\DD*(exp(-2*\be*(\x-1)) - 2*exp(-\be*(\x-1)))});
+      %
+      % equilibrium marker at x=1, v = -D
+      \draw[dashed,gray] (1,0) -- (1,-\DD);
+      \draw[dashed,gray] (0.4,-\DD) -- (1,-\DD);
+      \fill[black] (1,-\DD) circle (2pt);
+      \node[below,font=\footnotesize] at (1,-0.12) {$1$};
+      %
+      % ticks
+      \foreach \y in {-1,1,2,3,4}
+        \draw (0.36,\y) -- (0.44,\y);
+      \foreach \x in {2,3,4,5}
+        \draw (\x,-0.07) -- (\x,0.07);
+      \node[below,font=\scriptsize] at (2,-0.1) {$2$};
+      \node[below,font=\scriptsize] at (3,-0.1) {$3$};
+    \end{tikzpicture}
+\end{minipage}
+\end{document}

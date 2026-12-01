@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15.5cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\pagestyle{empty}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\begin{document}
+  \centering
+  \begin{tikzpicture}[xscale=0.9, yscale=0.9]
+    % --- parameters ---
+    % a = 1 (lattice spacing in figure units), 11 atoms at r = 0..10.
+    % envelope wavelength L = 8a, so k = 2*pi/L = pi/4 -> deg multiplier 45.
+    \def\xmin{-0.4}
+    \def\xmax{10.6}
+    \def\envA{1.0}
+    % u_k(r): smooth lattice-periodic with period a=1, peaked at integer r.
+    %   u_k(r) = 0.10 + 0.05625 (1 + cos(2 pi r))^4
+    \def\uk(#1){0.10 + 0.05625*pow(1 + cos(360*#1), 4)}
+    % envelope: cos(pi r/4) -> in degrees: cos(45*x).
+    \def\env(#1){\envA*cos(45*#1)}
+    % psi_k = u_k * envelope.
+    \def\psik(#1){(0.10 + 0.05625*pow(1 + cos(360*#1), 4))*\envA*cos(45*#1)}
+
+    % ============================================================
+    % PANEL 1 (top): u_k(r) -- lattice-periodic Bloch factor
+    % ============================================================
+    \begin{scope}[yshift=6.4cm]
+      \draw[->, thick] (\xmin, 0) -- (\xmax, 0) node[right, font=\small] {$\vb r$};
+      \foreach \i in {0,1,...,10}{ \fill[gray!75] (\i, 0) circle (2.4pt); }
+      \draw[very thick, red!75!black, smooth, samples=400, domain=-0.2:10.3]
+        plot (\x, {\uk(\x)});
+      \node[red!75!black, font=\small, anchor=west] at (10.3, 1.05) {$u_{\vb k}(\vb r)$};
+      \node[anchor=east, font=\footnotesize, align=right] at (\xmin, 0.55)
+        {lattice-\\periodic};
+    \end{scope}
+
+    % ============================================================
+    % PANEL 2 (middle): e^{i k . r} -- plane-wave envelope
+    % ============================================================
+    \begin{scope}[yshift=3.2cm]
+      \draw[thin, gray] (\xmin, 0) -- (\xmax, 0);
+      \draw[very thick, dashed, blue!55!black, smooth, samples=240, domain=-0.3:10.4]
+        plot (\x, {\env(\x)});
+      \node[blue!55!black, font=\small, anchor=south] at (8.0, {\env(8.0)+0.05})
+        {$\Re\,e^{i\vb k\cdot\vb r}$};
+      \node[anchor=east, font=\footnotesize, align=right] at (\xmin, 0)
+        {plane-wave\\envelope};
+    \end{scope}
+
+    % ============================================================
+    % PANEL 3 (bottom): psi_k = e^{ik.r} u_k -- modulated wave
+    % ============================================================
+    \begin{scope}[yshift=0cm]
+      \draw[->, thick] (\xmin, 0) -- (\xmax, 0) node[right, font=\small] {$\vb r$};
+      \draw[thin, dashed, gray!55, smooth, samples=200, domain=-0.3:10.4]
+        plot (\x, {\env(\x)});
+      \draw[thin, dashed, gray!55, smooth, samples=200, domain=-0.3:10.4]
+        plot (\x, {-\env(\x)});
+      \foreach \i in {0,1,...,10}{ \fill[gray!75] (\i, 0) circle (2.4pt); }
+      \draw[very thick, black, smooth, samples=600, domain=-0.2:10.3]
+        plot (\x, {\psik(\x)});
+      \node[black, font=\small, anchor=south] at (8.0, {\psik(8.0)+0.05})
+        {$\Re\,\psi_{\vb k}(\vb r)$};
+      \node[anchor=east, font=\footnotesize, align=right] at (\xmin, 0.55)
+        {modulated\\plane wave};
+    \end{scope}
+
+    % --- "x" between panels 1 and 2, "=" between panels 2 and 3 ---
+    \node[font=\Large] at ($(\xmin-1.4, 4.95)$) {$\times$};
+    \node[font=\Large] at ($(\xmin-1.4, 1.75)$) {$=$};
+  \end{tikzpicture}
+\end{document}

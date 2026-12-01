@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15.5cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\pagestyle{empty}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\begin{document}
+  \centering
+  \begin{tikzpicture}[xscale=2.2, yscale=1.6]
+    % axes
+    \draw[->,thick] (-2.0,0) -- (2.0,0) node[right] {$k$};
+    \draw[->,thick] (0,-0.15) -- (0,3.5) node[above] {$\varepsilon(k)$};
+    % BZ boundaries
+    \draw[thin,gray,dashed] (-1.57,0) -- (-1.57,3.3);
+    \draw[thin,gray,dashed] (1.57,0) -- (1.57,3.3);
+    \node[below,font=\footnotesize] at (-1.57,-0.05) {$-\frac{\pi}{a}$};
+    \node[below,font=\footnotesize] at (1.57,-0.05) {$\frac{\pi}{a}$};
+    % free electron bands (dashed)
+    \draw[thick,dashed,gray!60,domain=-1.57:1.57,samples=80,smooth]
+      plot (\x, {0.4*\x*\x});
+    \draw[thick,dashed,gray!60,domain=-1.57:0.3,samples=60,smooth]
+      plot (\x, {0.4*(\x+3.14159)*(\x+3.14159)});
+    \draw[thick,dashed,gray!60,domain=-0.3:1.57,samples=60,smooth]
+      plot (\x, {0.4*(\x-3.14159)*(\x-3.14159)});
+    % NFE bands (solid) — lower band
+    \draw[very thick,blue!70!black,domain=-1.35:1.35,samples=100,smooth]
+      plot (\x, {0.4*\x*\x});
+    % gap region — lower band bends down near BZ boundary
+    \draw[very thick,blue!70!black,domain=1.35:1.57,samples=30,smooth]
+      plot (\x, {0.4*\x*\x - 0.25*((\x-1.35)/0.22)^2*0.15});
+    \draw[very thick,blue!70!black,domain=-1.57:-1.35,samples=30,smooth]
+      plot (\x, {0.4*\x*\x - 0.25*((-\x-1.35)/0.22)^2*0.15});
+    % upper band
+    \draw[very thick,red!70!black,domain=-1.57:-0.3,samples=60,smooth]
+      plot (\x, {0.4*(\x+3.14159)*(\x+3.14159) + 0.25*exp(-8*(\x+1.57)*(\x+1.57))});
+    \draw[very thick,red!70!black,domain=0.3:1.57,samples=60,smooth]
+      plot (\x, {0.4*(\x-3.14159)*(\x-3.14159) + 0.25*exp(-8*(\x-1.57)*(\x-1.57))});
+    % gap annotation
+    \draw[<->,thick] (1.65,0.4*1.57*1.57 - 0.15) -- (1.65,0.4*1.57*1.57 + 0.25);
+    \node[right,font=\footnotesize] at (1.65,0.4*1.57*1.57 + 0.05) {$2|V_G|$};
+  \end{tikzpicture}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[usenames,svgnames]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns}
+\begin{document}
+  \begin{tikzpicture}[scale=1]
+    % axes
+    \draw[->,thick] (-0.3,0) -- (5.5,0) node[right] {$R$};
+    \draw[->,thick] (0,-0.5) -- (0,5) node[above] {$\varepsilon_\alpha(\{\vb R\})$};
+    % ground state eps_0
+    \draw[thick,blue!70!black] plot[smooth,tension=0.7]
+      coordinates {(0.4,4.5) (0.8,1.8) (1.4,0.4) (2.2,0) (3.0,0.3) (4.0,0.5) (5.0,0.6)};
+    \node[blue!70!black,right] at (5.0,0.6) {$\varepsilon_0(\{\vb R\})$};
+    % first excited state eps_1
+    \draw[thick,red!70!black] plot[smooth,tension=0.7]
+      coordinates {(0.4,5.0) (0.8,3.5) (1.4,2.4) (2.2,2.1) (3.0,2.2) (4.0,2.4) (5.0,2.5)};
+    \node[red!70!black,right] at (5.0,2.5) {$\varepsilon_1(\{\vb R\})$};
+    % second excited state eps_2
+    \draw[thick,green!50!black] plot[smooth,tension=0.7]
+      coordinates {(0.6,5.2) (1.0,4.5) (1.6,3.8) (2.2,3.6) (3.0,3.7) (4.0,3.9) (5.0,4.0)};
+    \node[green!50!black,right] at (5.0,4.0) {$\varepsilon_2(\{\vb R\})$};
+    % equilibrium position
+    \draw[dashed,gray] (2.2,0) -- (2.2,-0.15);
+    \node[below,gray] at (2.2,-0.15) {$R_0$};
+    % harmonic (parabolic) approximation at the minimum of eps_0
+    \draw[dashed,thick,blue!70!black,domain=0.7:3.7,samples=60]
+      plot (\x, {0.55*(\x-2.2)*(\x-2.2)});
+    % y-axis label (rotated), shifted up and away from the axis
+    \node[gray,font=\scriptsize,rotate=90,anchor=south]
+      at (-0.1,2.5) {effective potential for nuclei};
+  \end{tikzpicture}
+  \hspace{1cm}
+  \begin{tikzpicture}[scale=0.9]
+    % quantum harmonic oscillator (parabola extended to larger |R-R_0|)
+    \draw[dashed,thick,blue!70!black,domain=-2.4:2.4,samples=80] plot (\x, {0.6*\x*\x});
+    \draw[->,thick] (-2.8,0) -- (2.8,0) node[right] {$R-R_0$};
+    \draw[->,thick] (0,-0.3) -- (0,4);
+    % energy levels
+    \foreach \n/\y in {0/0.3, 1/0.72, 2/1.14, 3/1.56, 4/1.98}{
+      \pgfmathsetmacro{\xmax}{sqrt(\y/0.6)}
+      \draw[thin,red!70!black] ({-\xmax},\y) -- ({\xmax},\y);
+    }
+    % spacing annotation
+    \draw[<->,>=stealth,thin] (1.8,0.3) -- (1.8,0.72);
+    \node[right,font=\footnotesize] at (1.8,0.51) {$\hbar\omega$};
+  \end{tikzpicture}%
+\end{document}
