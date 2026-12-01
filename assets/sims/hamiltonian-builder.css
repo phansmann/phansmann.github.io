@@ -1,0 +1,50 @@
+/* Hamiltonian builder. Every rule scoped to this figure.
+   The figure is wider than the 760 px text column: it takes the full content width of the site container
+   (.wrap: 1060 px minus 2 x 24 px padding), and the viewport width minus the same padding on smaller screens. */
+figure[data-sim="hamiltonian-builder"] { width: min(1012px, calc(100vw - 48px)); max-width: none; }
+figure[data-sim="hamiltonian-builder"] .widget { font: 13px/1.45 var(--sans); color: var(--body); }
+figure[data-sim="hamiltonian-builder"] [hidden] { display: none !important; }
+figure[data-sim="hamiltonian-builder"] .hb-row { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+figure[data-sim="hamiltonian-builder"] .hb-key { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-width: 80px; }
+figure[data-sim="hamiltonian-builder"] .hb-seg { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 0; min-width: 0; }
+figure[data-sim="hamiltonian-builder"] .pill { min-height: 36px; padding: 6px 12px; }
+figure[data-sim="hamiltonian-builder"] .pill[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+figure[data-sim="hamiltonian-builder"] .hb-reset { margin-left: auto; color: var(--muted); }
+figure[data-sim="hamiltonian-builder"] .hb-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 20px; margin: 4px 0 12px; }
+figure[data-sim="hamiltonian-builder"] .hb-ctl { display: flex; flex-direction: column; gap: 0; color: var(--muted); }
+figure[data-sim="hamiltonian-builder"] .hb-lab { display: flex; justify-content: space-between; gap: 8px; }
+figure[data-sim="hamiltonian-builder"] .hb-lab output { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+figure[data-sim="hamiltonian-builder"] .hb-ctl input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
+figure[data-sim="hamiltonian-builder"] .hb-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+figure[data-sim="hamiltonian-builder"] .hb-sw[data-shell="1"] { background: var(--accent); }
+figure[data-sim="hamiltonian-builder"] .hb-sw[data-shell="2"] { background: var(--charge); }
+figure[data-sim="hamiltonian-builder"] .hb-sw[data-shell="3"] { background: var(--spin); }
+figure[data-sim="hamiltonian-builder"] .hb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "bands bands bands dos" "lat lat fs fs"; gap: 12px; }
+figure[data-sim="hamiltonian-builder"] .hb-bands { grid-area: bands; }
+figure[data-sim="hamiltonian-builder"] .hb-dos { grid-area: dos; }
+figure[data-sim="hamiltonian-builder"] .hb-lat { grid-area: lat; }
+figure[data-sim="hamiltonian-builder"] .hb-fs { grid-area: fs; }
+figure[data-sim="hamiltonian-builder"] .hb-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+figure[data-sim="hamiltonian-builder"] .hb-panel h4 { font: 600 13px/1.4 var(--sans); color: var(--ink); margin: 0 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+figure[data-sim="hamiltonian-builder"] canvas { display: block; width: 100%; height: 360px; }
+figure[data-sim="hamiltonian-builder"] .hb-lat canvas, figure[data-sim="hamiltonian-builder"] .hb-fs canvas { height: 400px; }
+figure[data-sim="hamiltonian-builder"] canvas.hb-pick { cursor: ns-resize; touch-action: pan-y; }
+figure[data-sim="hamiltonian-builder"] .hb-lat canvas { touch-action: pan-y; }
+figure[data-sim="hamiltonian-builder"] .hb-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font: 12px/1.5 var(--mono); color: var(--body); min-height: 1.5em; }
+figure[data-sim="hamiltonian-builder"] .hb-chip { white-space: nowrap; }
+figure[data-sim="hamiltonian-builder"] .hb-read { margin: 10px 0 0; font: 12.5px/1.5 var(--mono); color: var(--ink); }
+figure[data-sim="hamiltonian-builder"] .hb-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+figure[data-sim="hamiltonian-builder"] .hb-narrow { display: none; }
+figure[data-sim="hamiltonian-builder"] sub, figure[data-sim="hamiltonian-builder"] sup { font-size: 75%; line-height: 0; }
+@media (max-width: 700px) {
+  figure[data-sim="hamiltonian-builder"] .hb-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); grid-template-areas: "bands dos" "lat lat" "fs fs"; gap: 8px; }
+  figure[data-sim="hamiltonian-builder"] .hb-key { min-width: 0; width: 100%; }
+  figure[data-sim="hamiltonian-builder"] .hb-panel { padding: 6px 6px; }
+  figure[data-sim="hamiltonian-builder"] canvas { height: 300px; }
+  figure[data-sim="hamiltonian-builder"] .hb-lat canvas, figure[data-sim="hamiltonian-builder"] .hb-fs canvas { height: 320px; }
+  figure[data-sim="hamiltonian-builder"] .hb-reset { margin-left: 0; }
+  figure[data-sim="hamiltonian-builder"] .hb-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+  figure[data-sim="hamiltonian-builder"] .hb-lab { flex-direction: column; gap: 0; }
+  figure[data-sim="hamiltonian-builder"] .hb-wide { display: none; }
+  figure[data-sim="hamiltonian-builder"] .hb-narrow { display: inline; }
+}
