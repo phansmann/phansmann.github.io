@@ -1,23 +1,62 @@
 # Group website
 
-Source of the research group website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pages.
-The university page is reduced to contact information and the team, and links here.
+Source of the Hansmann Group website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pages at
+https://phansmann.github.io/. The university page keeps contact information and the team, and links here.
 
-## Work on the site locally
+## Work on the site
 
-    brew install hugo        # once
+    brew install hugo        # once (version 0.171.0, as in the deploy workflow)
     hugo server              # preview at http://localhost:1313, reloads on every save
+
+Publishing: every push to `main` builds and deploys the site (`.github/workflows/deploy.yml`).
+Work on a branch from `main`, check the preview, then fast-forward `main` and push.
 
 ## Layout
 
-- `content/`: the pages, in Markdown. Edit text here.
-- `data/publications.yaml`: publication list, generated. Update with `python3 tools/orcid_import.py`
-  (merges ORCID and arXiv, prints a report to review), then commit. Fix errors at the source (orcid.org, arxiv.org).
-- `assets/sims/<name>.js`: one self-contained simulation per file. Embed in a page with
-  `{{< sim name="ising" caption="..." >}}`. The file only needs to register `window.Sims.<name>`.
-- `assets/css/main.css`: the design (dark theme by default, light on request).
-- `layouts/`: page templates.
-- `design/`: the original design mockups, kept for reference. Not part of the site.
+- `content/`: the pages, in Markdown.
+  - `research/`: themes with artwork and key papers in the front matter (papers by DOI or arXiv id).
+  - `publications/`: the list comes from `data/publications.yaml`.
+  - `education/`: FAU courses and topics (see below). The old addresses `/teaching/...`, printed in the
+    lecture notes PDFs, are kept as redirects (`aliases` in the front matter). Never remove them.
+  - `software/`, `positions/`, `contact/`: short pages with a banner (`banner:` in the front matter).
+  - `impressum.md`, `privacy.md`: legal pages (German binding, English translation).
+- `data/`
+  - `publications.yaml`: generated. Update with `python3 tools/orcid_import.py` (merges ORCID and arXiv,
+    prints a report to review), then commit. Fix errors at the source (orcid.org, arxiv.org).
+  - `journals.yaml`: display names and colour families of the journal badges.
+  - `pubfigs.yaml`: key-figure thumbnails of recent papers, with licence and credit. Figures without an open
+    licence are shown only with `confirmed: true`.
+  - `mathmacros.toml`: LaTeX macros of the lecture notes for KaTeX. A broken file in `data/` stops all data
+    from loading, and the build then stops with a message.
+- `assets/`: CSS (`css/main.css`, dark theme by default), scripts, posters, research artwork,
+  publication figures, and the interactive figures in `sims/`.
+- `layouts/`: page templates. `_markup/render-passthrough.html` turns LaTeX into KaTeX HTML at build time
+  and its inline styles into classes, so the Content Security Policy stays strict.
+- `static/css/fonts/`: KaTeX fonts (MIT licence).
+- `tools/`: generators (see below). `design/`: the original design mockups, not part of the site.
+
+## Education: courses and topics
+
+- A course is a folder in `content/education/` whose `_index.md` sets `layout: "course"`: one folder per
+  chapter, one page bundle per lesson (`section`, `minutes`, `weight`), `problems/`, and `quiz.md` with
+  `layout: "quiz"` (questions in the front matter). The lecture notes go next to it as `notes.pdf`.
+- A topic (crash course, spin-off, special) sets `layout: "topic"` and holds its lessons directly.
+- Shortcodes: `box` (key, remark, example, insight, side, exercise), `reveal` (fold-out answer), `fig`,
+  `video`, `sim` (interactive figure; `widget="true"` gives the script an empty div).
+- Formulas: `$...$` inline, `$$...$$` display, numbered with `\tag{}`. A line inside `$$...$$` must not
+  start with `+`, `-` or `=`. A LaTeX error stops the build.
+
+## Interactive figures and generated artwork
+
+- `assets/sims/<name>.js` registers `window.Sims["<name>"]`, optional `<name>.css` (scoped) and
+  `<name>-data.js` (precomputed data). Colours come from the CSS variables and follow the theme.
+- `tools/hydrogen.py`: data of the home-page animation (H2 with PySCF, DMFT with iterated perturbation
+  theory): `uv run -p 3.12 --with 'pyscf==2.8.0' --with scipy python tools/hydrogen.py`.
+- `tools/spincharge.py`: spin-charge separation in the t-J chain (QFT course, Sec. 2.4.2).
+- `tools/figures/`: TikZ figures with a shared style (`figstyle.tex`). Build a folder with
+  `tools/figures/build.sh tools/figures/crystal-field`. Figures with many shaded facets are published as
+  WebP with `tools/figures/rasterise.py`. `tools/figures/research/art.py` draws the posters of the
+  research page and the page banners. `tools/figures/zeta/` makes the prime-staircase figure.
 
 ## Security rules
 
@@ -26,23 +65,4 @@ The university page is reduced to contact information and the team, and links he
 - Raw HTML in Markdown is disabled.
 - GitHub Actions are pinned to commit hashes, the Hugo download is checksum verified,
   and Dependabot proposes updates weekly.
-
-## Courses
-
-A course is a folder under `content/education/` with an `_index.md` that sets `layout: "course"`
-(see `qft-condensed-matter/_index.md`). Inside:
-
-- one folder per chapter with an `_index.md` (`weight` gives the order),
-- one Markdown file per lesson (`weight`, `minutes`, `description`),
-- `quiz.md` with `layout: "quiz"` and the questions in the front matter (format documented in the
-  example file). Answers are checked in the browser. Nothing is stored or sent.
-- the lecture notes as `notes.pdf` next to the course `_index.md`, with `notesVersion` set there.
-
-Formulas use LaTeX: `$...$` inline, `$$...$$` display. They are converted to MathML at build time,
-and a LaTeX error stops the build. Posters are SVG files in `assets/posters/`.
-
-## Computed animations
-
-- `tools/hydrogen.py` writes `assets/sims/hydrogen-data.js` for the home page (H2 with PySCF, DMFT with
-  iterated perturbation theory): `uv run -p 3.12 --with 'pyscf==2.8.0' --with scipy python tools/hydrogen.py`.
-- `tools/spincharge.py` writes `assets/sims/spincharge-data.js` (t-J chain, Sec. 2.4.2 of the QFT course).
+- No personal data of group members on the site. The team list stays on the university page.
