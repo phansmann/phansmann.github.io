@@ -74,7 +74,7 @@ a mirror symmetry about the line $\operatorname{Re} s = 1/2$.
 The zeta function continues to an analytic function on the whole complex plane except for a simple pole at $s = 1$ with residue 1. The continuation is unique.
 {{< /box >}}
 
-Values such as $\zeta(0) = -1/2$ and $\zeta(-1) = -1/12$ are values of this continuation, not sums of the divergent series. The often quoted "$1 + 2 + 3 + \dots = -1/12$" is shorthand for $\zeta(-1) = -1/12$.
+Values such as $\zeta(0) = -1/2$ and $\zeta(-1) = -1/12$ are values of this continuation, not sums of the divergent series. The often quoted "$1 + 2 + 3 + \dots = -1/12$" is a joke: the series diverges. What is true is the value $\zeta(-1) = -1/12$ of the continuation.
 
 ## The zeta function as a conformal map
 
