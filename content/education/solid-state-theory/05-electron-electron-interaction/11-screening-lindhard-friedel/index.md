@@ -99,8 +99,6 @@ For the free-electron sphere in three dimensions only single pairs of points are
 
 {{< fig src="fig5-15.svg" caption="**Figure 5.15:** (a) Fermi sphere of the homogeneous electron gas. Opposite points of the Fermi surface are connected by vectors of length $2k_F$. (b) Nesting: in a solid, (nearly) parallel pieces of the Fermi surface can be connected by one and the same vector $\vb q_0$." alt="Panel a: a Fermi circle with a diameter of length 2k_F. Panel b: a square Fermi surface with rounded corners inside the Brillouin zone, with parallel arrows q_0 connecting its opposite flat sides." width="530" >}}
 
-{{< sim name="hamiltonian-builder" widget="true" caption="**Interactive:** tight-binding bands, density of states and Fermi surface. The default setting, the square lattice with nearest-neighbour hopping at half filling ($n = 1$), has a Fermi surface in the shape of a square rotated by 45 degrees. Its opposite sides are connected by one and the same vector $\vb q_0 = (\pi/a, \pi/a)$: perfect nesting as in Fig. 5.15b. A second-neighbour hopping $t_2$ or a different filling bends the sides and spoils the nesting. The chain shows the two Fermi points $\pm k_F$ of the one-dimensional case." >}}
-
 ## 5.7.4 Friedel oscillations
 
 What does Lindhard screening do to the point charge of [Example 5.3](../10-screening-thomas-fermi/)? Writing
