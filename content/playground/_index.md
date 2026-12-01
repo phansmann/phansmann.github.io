@@ -2,7 +2,7 @@
 title: "Playground"
 description: "Interactive physics in the browser: build a tight-binding Hamiltonian on a lattice and watch its bands, density of states and Fermi surface change as you go."
 ---
-Small models that run in your browser, for playing rather than reading. Pick a lattice, set the hoppings, and every view follows while you drag.
+Learning by doing...
 
 {{< sim name="hamiltonian-builder" widget="true" caption="Tight-binding builder with one s orbital per site. Hoppings by neighbour shell, or from the Slater-Koster integral $V_{ss\sigma}(d) = V_{ss\sigma}(d_1)\,(d_1/d)^2$ (Harrison scaling) up to a cutoff. Band structure along the standard high-symmetry path, density of states from a fine k grid with Gaussian broadening, and the Fermi surface in the first Brillouin zone (for 3D lattices its cut with a plane of constant $k_z$)." >}}
 
