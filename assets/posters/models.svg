@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset=".6" stop-color="#0d1426"/><stop offset="1" stop-color="#05080f"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="400" height="600" fill="url(#bg)"/>
+<path d="M200 60 C200 105.0 110 105.0 110 150" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M200 60 C200 105.0 290 105.0 290 150" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M110 150 C110 200.0 45 200.0 45 250" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M110 150 C110 200.0 140 200.0 140 250" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M290 150 C290 200.0 240 200.0 240 250" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M290 150 C290 200.0 345 200.0 345 250" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M110 150 C110 250.0 90 250.0 90 350" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M110 150 C110 250.0 175 250.0 175 350" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M240 250 C240 300.0 290 300.0 290 350" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M345 250 C345 300.0 290 300.0 290 350" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M90 350 C90 395.0 60 395.0 60 440" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M140 250 C140 345.0 145 345.0 145 440" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M145 440 C145 440.0 230 440.0 230 440" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M90 350 C90 395.0 145 395.0 145 440" fill="none" stroke="#9fb3c8" stroke-opacity=".45" stroke-width="1.6"/>
+<circle cx="200" cy="60" r="13" fill="#e8eef3" filter="url(#glow)"/>
+<circle cx="110" cy="150" r="9" fill="#4fd1c5" filter="url(#glow)"/>
+<circle cx="290" cy="150" r="9" fill="#f4a261" filter="url(#glow)"/>
+<circle cx="45" cy="250" r="9" fill="#4fd1c5" filter="url(#glow)"/>
+<circle cx="140" cy="250" r="9" fill="#4fd1c5" filter="url(#glow)"/>
+<circle cx="240" cy="250" r="9" fill="#f4a261" filter="url(#glow)"/>
+<circle cx="345" cy="250" r="9" fill="#f4a261" filter="url(#glow)"/>
+<circle cx="90" cy="350" r="9" fill="#7dd3fc" filter="url(#glow)"/>
+<circle cx="175" cy="350" r="9" fill="#4fd1c5" filter="url(#glow)"/>
+<circle cx="290" cy="350" r="9" fill="#f4a261" filter="url(#glow)"/>
+<circle cx="60" cy="440" r="9" fill="#7dd3fc" filter="url(#glow)"/>
+<circle cx="145" cy="440" r="9" fill="#7dd3fc" filter="url(#glow)"/>
+<circle cx="230" cy="440" r="9" fill="#7dd3fc" filter="url(#glow)"/>
+</svg>
