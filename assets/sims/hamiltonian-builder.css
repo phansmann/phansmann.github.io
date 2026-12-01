@@ -48,3 +48,4 @@ figure[data-sim="hamiltonian-builder"] sub, figure[data-sim="hamiltonian-builder
   figure[data-sim="hamiltonian-builder"] .hb-wide { display: none; }
   figure[data-sim="hamiltonian-builder"] .hb-narrow { display: inline; }
 }
+figure[data-sim="hamiltonian-builder"] .hb-info { align-self: center; font: 13px var(--sans); color: var(--accent); margin-left: 4px; }
