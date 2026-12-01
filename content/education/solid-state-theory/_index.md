@@ -11,7 +11,17 @@ layout: "course"
 aliases: ["/teaching/solid-state-theory/"]
 weight: 20
 # Converted from the notes repository at the commit recorded in data/notes-sources.yaml (ssth).
+# OFFLINE since 2026-12-02 (copyright check: parts follow Czycholl's textbook closely). The files stay in the
+# repository, but nothing of the course is built or listed. To bring it back, delete the two build blocks.
+build:
+  render: never
+  list: never
+  publishResources: false
 cascade:
+  - build:
+      render: never
+      list: never
+      publishResources: false
   - target: {kind: section}
     layout: "chapter"
   - target: {kind: page}
