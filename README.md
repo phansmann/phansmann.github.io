@@ -24,6 +24,8 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   - `publications.yaml`: generated. Update with `python3 tools/orcid_import.py` (merges ORCID and arXiv,
     prints a report to review), then commit. Fix errors at the source (orcid.org, arxiv.org).
   - `journals.yaml`: display names and colour families of the journal badges.
+  - `pubtitles.yaml`: corrected titles (chemical formulas with subscripts, garbled ORCID titles). The importer
+    applies them after every import, so add a correction there rather than in `publications.yaml`.
   - `pubfigs.yaml`: key-figure thumbnails of recent papers, with licence and credit. Figures without an open
     licence are shown only with `confirmed: true`.
   - `mathmacros.toml`: LaTeX macros of the lecture notes for KaTeX. A broken file in `data/` stops all data

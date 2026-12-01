@@ -53,7 +53,7 @@
   year: 2025
   doi: "10.1021/acs.jctc.4c01479"
   arxiv: "2406.08154"
-- title: "Unveiling the Interfacial Reconstruction Mechanism Enabling Stable Growth of the Delafossite PdCoO2 on Al2O3 and LaAlO3"
+- title: "Unveiling the Interfacial Reconstruction Mechanism Enabling Stable Growth of the Delafossite PdCoO₂ on Al₂O₃ and LaAlO₃"
   authors: ["Scheid, A.", "Heil, T.", "Suyolcu, Y.E.", "Song, Q.", "Enderlein, N.", "Nono Tchiomo, A.P.", "Ngabonziza, P.", "Hansmann, P.", "Schlom, D.G.", "van Aken, P.A."]
   journal: "ACS Applied Materials and Interfaces"
   year: 2025
@@ -83,7 +83,7 @@
   year: 2025
   arxiv: "2510.27665"
   preprint: true
-- title: "Unconventional Crystal Structure of the High-Pressure Superconductor La3Ni2 O7"
+- title: "Unconventional Crystal Structure of the High-Pressure Superconductor La₃Ni₂O₇"
   authors: ["Puphal, P.", "Reiss, P.", "Enderlein, N.", "Wu, Y.-M.", "Khaliullin, G.", "Sundaramurthy, V.", "Priessnitz, T.", "Knauft, M.", "Suthar, A.", "Richter, L.", "Isobe, M.", "Van Aken, P.A.", "Takagi, H.", "Keimer, B.", "Suyolcu, Y.E.", "Wehinger, B.", "Hansmann, P.", "Hepting, M."]
   journal: "Physical Review Letters"
   year: 2024
@@ -106,13 +106,13 @@
   year: 2024
   doi: "10.1038/s41567-024-02629-3"
   arxiv: "2308.05803"
-- title: "Orbital selective coupling in CeRh3B2 : Coexistence of high Curie and high Kondo temperatures"
+- title: "Orbital selective coupling in CeRh₃B₂: Coexistence of high Curie and high Kondo temperatures"
   authors: ["Andrea Amorese", "Philipp Hansmann", "Andrea Marino", "Peter Körner", "Thomas Willers", "Andrew Walters", "Ke-Jin Zhou", "Kurt Kummer", "Nicholas B. Brookes", "Hong-Ji Lin", "Chien-Te Chen", "Pascal Lejay", "Maurits W. Haverkort", "Liu Hao Tjeng", "Andrea Severing"]
   journal: "Physical Review B"
   year: 2023
   doi: "10.1103/PhysRevB.107.115164"
   arxiv: "2211.15264"
-- title: "Distinct spin and orbital dynamics in Sr2RuO4"
+- title: "Distinct spin and orbital dynamics in Sr₂RuO₄"
   authors: ["Suzuki, H.", "Wang, L.", "Bertinshaw, J.", "Strand, H.U.R.", "Käser, S.", "Krautloher, M.", "Yang, Z.", "Wentzell, N.", "Parcollet, O.", "Jerzembeck, F.", "Kikugawa, N.", "Mackenzie, A.P.", "Georges, A.", "Hansmann, P.", "Gretarsson, H.", "Keimer, B."]
   journal: "Nature Communications"
   year: 2023
@@ -124,13 +124,13 @@
   year: 2023
   doi: "10.1038/s41467-023-42773-7"
   arxiv: "2301.05588"
-- title: "Interorbital singlet pairing in Sr2RuO4 : A Hund's superconductor"
+- title: "Interorbital singlet pairing in Sr₂RuO₄: A Hund's superconductor"
   authors: ["Stefan Käser", "Hugo U. R. Strand", "Nils Wentzell", "Antoine Georges", "Olivier Parcollet", "Philipp Hansmann"]
   journal: "Physical Review B"
   year: 2022
   doi: "10.1103/PhysRevB.105.155101"
   arxiv: "2105.08448"
-- title: "A new benchmark of soft X-ray transition energies of Ne , CO 2 , and SF 6 : paving a pathway towards ppm accuracy"
+- title: "A new benchmark of soft X-ray transition energies of Ne, CO₂, and SF₆: paving a pathway towards ppm accuracy"
   authors: ["Stierhof, J.", "Kühn, S.", "Winter, M.", "Micke, P.", "Steinbrügge, R.", "Shah, C.", "Hell, N.", "Bissinger, M.", "Hirsch, M.", "Ballhausen, R.", "Lang, M.", "Gräfe, C.", "Wipf, S.", "Cumbee, R.", "Betancourt-Martinez, G.L.", "Park, S.", "Niskanen, J.", "Chung, M.", "Porter, F.S.", "Stöhlker, T.", "Pfeifer, T.", "Brown, G.V.", "Bernitt, S.", "Hansmann, P.", "Wilms, J.", "Crepso López-Urrutia, J.R.", "Leutenegger, M.A."]
   journal: "European Physical Journal D"
   year: 2022
@@ -148,7 +148,7 @@
   year: 2022
   doi: "10.1103/PhysRevResearch.4.023093"
   arxiv: "2111.13668"
-- title: "Correction to: A new benchmark of soft X-ray transition energies of Ne, CO2, and SF6: paving a pathway towards ppm accuracy (The European Physical Journal D, (2022), 76, 3, (38), 10.1140/epjd/s10053-022-00355-0)"
+- title: "Correction to: A new benchmark of soft X-ray transition energies of Ne, CO₂, and SF₆: paving a pathway towards ppm accuracy"
   authors: ["Stierhof, J.", "Kühn, S.", "Winter, M.", "Micke, P.", "Steinbrügge, R.", "Shah, C.", "Hell, N.", "Bissinger, M.", "Hirsch, M.", "Ballhausen, R.", "Lang, M.", "Gräfe, C.", "Wipf, S.", "Cumbee, R.", "Betancourt-Martinez, G.L.", "Park, S.", "Niskanen, J.", "Chung, M.", "Porter, F.S.", "Stöhlker, T.", "Pfeifer, T.", "Brown, G.V.", "Bernitt, S.", "Hansmann, P.", "Wilms, J.", "Crespo López-Urrutia, J.R.", "Leutenegger, M.A."]
   journal: "European Physical Journal D"
   year: 2022
@@ -159,13 +159,13 @@
   year: 2021
   doi: "10.1103/PhysRevX.11.041013"
   arxiv: "2102.12904"
-- title: "Tree tensor-network real-time multiorbital impurity solver: Spin-orbit coupling and correlation functions in Sr2RuO4"
+- title: "Tree tensor-network real-time multiorbital impurity solver: Spin-orbit coupling and correlation functions in Sr₂RuO₄"
   authors: ["X. Cao", "Y. Lu", "P. Hansmann", "M. W. Haverkort"]
   journal: "Physical Review B"
   year: 2021
   doi: "10.1103/PhysRevB.104.115119"
   arxiv: "2103.05545"
-- title: "Control of the metal-insulator transition in NdNiO3 thin films through the interplay between structural and electronic properties"
+- title: "Control of the metal-insulator transition in NdNiO₃ thin films through the interplay between structural and electronic properties"
   authors: ["Suyolcu, Y.E.", "Fürsich, K.", "Hepting, M.", "Zhong, Z.", "Lu, Y.", "Wang, Y.", "Christiani, G.", "Logvenov, G.", "Hansmann, P.", "Minola, M.", "Keimer, B.", "Van Aken, P.A.", "Benckiser, E."]
   journal: "Physical Review Materials"
   year: 2021
@@ -183,12 +183,12 @@
   year: 2021
   doi: "10.1103/PhysRevX.11.011058"
   arxiv: "2006.10769"
-- title: "From antiferromagnetic and hidden order to Pauli paramagnetism in UM 2Si2 compounds with 5f electron duality."
+- title: "From antiferromagnetic and hidden order to Pauli paramagnetism in UM₂Si₂ compounds with 5f electron duality"
   authors: ["Amorese, A.", "Sundermann, M.", "Leedahl, B.", "Marino, A.", "Takegami, D.", "Gretarsson, H.", "Gloskovskii, A.", "Schlueter, C.", "Haverkort, M.W.", "Huang, Y.", "Szlawska, M.", "Kaczorowski, D.", "Ran, S.", "Brian Maple, M.", "Bauer, E.D.", "Leithe-Jasper, A.", "Hansmann, P.", "Thalmeier, P.", "Tjeng, L.H.", "Severing, A."]
   journal: "Proceedings of the National Academy of Sciences of the United States of America"
   year: 2020
   doi: "10.1073/pnas.2005701117"
-- title: "Real-space cluster dynamical mean-field theory: Center-focused extrapolation on the one- A nd two particle-levels"
+- title: "Real-space cluster dynamical mean-field theory: Center-focused extrapolation on the one- and two-particle levels"
   authors: ["Klett, M.", "Wentzell, N.", "Schäfer, T.", "Simkovic, F.", "Parcollet, O.", "Andergassen, S.", "Hansmann, P."]
   journal: "Physical Review Research"
   year: 2020
@@ -200,7 +200,7 @@
   year: 2020
   doi: "10.1103/PhysRevB.102.045119"
   arxiv: "2005.11961"
-- title: "Charge disproportionation and nano phase separation in RSrNiO 4"
+- title: "Charge disproportionation and nano phase separation in RSrNiO₄"
   authors: ["Guo, H.", "Li, Z.W.", "Chang, C.F.", "Hu, Z.", "Kuo, C.-Y.", "Perring, T.G.", "Schmidt, W.", "Piovano, A.", "Schmalzl, K.", "Walker, H.C.", "Lin, H.J.", "Chen, C.T.", "Blanco-Canosa, S.", "Schlappa, J.", "Schüßler-Langeheine, C.", "Hansmann, P.", "Khomskii, D.I.", "Tjeng, L.H.", "Komarek, A.C."]
   journal: "Scientific Reports"
   year: 2020
@@ -218,13 +218,13 @@
   year: 2019
   doi: "10.1103/PhysRevB.100.115134"
   arxiv: "1909.02757"
-- title: "Unique Crystal Structure of Ca2RuO4 in the Current Stabilized Semimetallic State"
+- title: "Unique Crystal Structure of Ca₂RuO₄ in the Current Stabilized Semimetallic State"
   authors: ["Bertinshaw, J.", "Gurung, N.", "Jorba, P.", "Liu, H.", "Schmid, M.", "Mantadakis, D.T.", "Daghofer, M.", "Krautloher, M.", "Jain, A.", "Ryu, G.H.", "Fabelo, O.", "Hansmann, P.", "Khaliullin, G.", "Pfleiderer, C.", "Keimer, B.", "Kim, B.J."]
   journal: "Physical Review Letters"
   year: 2019
   doi: "10.1103/PhysRevLett.123.137204"
   arxiv: "1806.06455"
-- title: "Multiferroic properties of melanothallite Cu2OCl2"
+- title: "Multiferroic properties of melanothallite Cu₂OCl₂"
   authors: ["Guo, H.", "Zhao, L.", "Schmidt, W.", "Fernández-Díaz, M.T.", "Becker, C.", "Melendez-Sans, A.", "Peng, W.", "Zbiri, M.", "Hansmann, P.", "Komarek, A.C."]
   journal: "Physical Review Materials"
   year: 2019
@@ -235,7 +235,7 @@
   year: 2018
   doi: "10.1038/s41567-018-0218-5"
   arxiv: "1905.04160"
-- title: "Chiral d -wave superconductivity in a triangular surface lattice mediated by long-range interaction"
+- title: "Chiral d-wave superconductivity in a triangular surface lattice mediated by long-range interaction"
   authors: ["Cao, X.", "Ayral, T.", "Zhong, Z.", "Parcollet, O.", "Manske, D.", "Hansmann, P."]
   journal: "Physical Review B"
   year: 2018
@@ -259,13 +259,13 @@
   year: 2017
   doi: "10.1103/PhysRevLett.119.056401"
   arxiv: "1508.07466"
-- title: "Thickness Dependent Properties in Oxide Heterostructures Driven by Structurally Induced Metal–Oxygen Hybridization Variations"
+- title: "Thickness Dependent Properties in Oxide Heterostructures Driven by Structurally Induced Metal-Oxygen Hybridization Variations"
   authors: ["Liao, Z.", "Gauquelin, N.", "Green, R.J.", "Macke, S.", "Gonnissen, J.", "Thomas, S.", "Zhong, Z.", "Li, L.", "Si, L.", "Van Aert, S.", "Hansmann, P.", "Held, K.", "Xia, J.", "Verbeeck, J.", "Van Tendeloo, G.", "Sawatzky, G.A.", "Koster, G.", "Huijben, M.", "Rijnders, G."]
   journal: "Advanced Functional Materials"
   year: 2017
   doi: "10.1002/adfm.201606717"
   arxiv: "1701.07930"
-- title: "Tailoring the structure and thermoelectric properties of BaTiO3: Via Eu2+ substitution"
+- title: "Tailoring the structure and thermoelectric properties of BaTiO₃ via Eu²⁺ substitution"
   authors: ["Xiao, X.", "Widenmeyer, M.", "Xie, W.", "Zou, T.", "Yoon, S.", "Scavini, M.", "Checchia, S.", "Zhong, Z.", "Hansmann, P.", "Kilper, S.", "Kovalevsky, A.", "Weidenkaff, A."]
   journal: "Physical Chemistry Chemical Physics"
   year: 2017
@@ -294,25 +294,25 @@
   year: 2014
   doi: "10.1209/0295-5075/108/57004"
   arxiv: "1411.2340"
-- title: "Mechanism of charge transfer/disproportionation in Ln Cu 3 Fe 4 O 12 (Ln = lanthanides) MECHANISM of CHARGE ... N. REZAEI, P. HANSMANN, M. S. BAHRAMY, and R. ARITA"
+- title: "Mechanism of charge transfer/disproportionation in LnCu₃Fe₄O₁₂ (Ln = lanthanides)"
   authors: ["Rezaei, N.", "Hansmann, P.", "Bahramy, M.S.", "Arita, R."]
   journal: "Physical Review B Condensed Matter and Materials Physics"
   year: 2014
   doi: "10.1103/PhysRevB.89.125125"
   arxiv: "1403.6589"
-- title: "Importance of d-p Coulomb interaction for high TC cuprates and other oxides"
+- title: "Importance of d-p Coulomb interaction for high-Tc cuprates and other oxides"
   authors: ["Hansmann, P.", "Parragh, N.", "Toschi, A.", "Sangiovanni, G.", "Held, K."]
   journal: "New Journal of Physics"
   year: 2014
   doi: "10.1088/1367-2630/16/3/033009"
   arxiv: "1312.2757"
-- title: "Theoretical prediction and spectroscopic fingerprints of an orbital transition in CeCu2 Si2"
+- title: "Theoretical prediction and spectroscopic fingerprints of an orbital transition in CeCu₂Si₂"
   authors: ["Pourovskii, L.V.", "Hansmann, P.", "Ferrero, M.", "Georges, A."]
   journal: "Physical Review Letters"
   year: 2014
   doi: "10.1103/PhysRevLett.112.106407"
   arxiv: "1305.5204"
-- title: "Mott-Hubbard transition in V2O3 revisited"
+- title: "Mott-Hubbard transition in V₂O₃ revisited"
   authors: ["Hansmann, P.", "Toschi, A.", "Sangiovanni, G.", "Saha-Dasgupta, T.", "Lupi, S.", "Marsi, M.", "Held, K."]
   journal: "Physica Status Solidi (B)"
   year: 2013
@@ -330,13 +330,13 @@
   year: 2013
   doi: "10.1088/0953-8984/25/9/094005"
   arxiv: "1310.2062"
-- title: "Long-range coulomb interactions in surface systems: A first-principles description within self-consistently combined gw and dynamical mean-field theory"
+- title: "Long-range Coulomb interactions in surface systems: A first-principles description within self-consistently combined GW and dynamical mean-field theory"
   authors: ["Hansmann, P.", "Ayral, T.", "Vaugier, L.", "Werner, P.", "Biermann, S."]
   journal: "Physical Review Letters"
   year: 2013
   doi: "10.1103/PhysRevLett.110.166401"
   arxiv: "1301.4325"
-- title: "Atomic and itinerant effects at the transition-metal x-ray absorption K pre-edge exemplified in the case of V 2O 3"
+- title: "Atomic and itinerant effects at the transition-metal x-ray absorption K pre-edge exemplified in the case of V₂O₃"
   authors: ["Hansmann, P.", "Haverkort, M.W.", "Toschi, A.", "Sangiovanni, G.", "Rodolakis, F.", "Rueff, J.P.", "Marsi, M.", "Held, K."]
   journal: "Physical Review B Condensed Matter and Materials Physics"
   year: 2012
@@ -348,30 +348,30 @@
   year: 2012
   doi: "10.1103/PhysRevB.86.064411"
   arxiv: "1112.3002"
-- title: "Erratum: A microscopic view on the Mott transition in chromium-doped V 2O3 (Nature Communications (2010) 1: 105 DOI:10.1038/ncomms1109)"
+- title: "Erratum: A microscopic view on the Mott transition in chromium-doped V₂O₃"
   authors: ["Lupi, S.", "Baldassarre, L.", "Mansart, B.", "Perucchi, A.", "Barinov, A.", "Dudin, P.", "Papalazarou, E.", "Rodolakis, F.", "Rueff, J.-P.", "Itié, J.-P.", "Ravy, S.", "Nicoletti, D.", "Postorino, P.", "Hansmann, P.", "Parragh, N.", "Toschi, A.", "Saha-Dasgupta, T.", "Andersen, O.K.", "Sangiovanni, G.", "Held, K.", "Marsi, M."]
   journal: "Nature Communications"
   year: 2012
   doi: "10.1038/ncomms1397"
-- title: "Evolution of the electronic structure of a Mott system across its phase diagram: X-ray absorption spectroscopy study of (V 1-xCr x) 2O 3"
+- title: "Evolution of the electronic structure of a Mott system across its phase diagram: X-ray absorption spectroscopy study of (V₁₋ₓCrₓ)₂O₃"
   authors: ["Rodolakis, F.", "Rueff, J.-P.", "Sikora, M.", "Alliot, I.", "Itié, J.-P.", "Baudelet, F.", "Ravy, S.", "Wzietek, P.", "Hansmann, P.", "Toschi, A.", "Haverkort, M.W.", "Sangiovanni, G.", "Held, K.", "Metcalf, P.", "Marsi, M."]
   journal: "Physical Review B Condensed Matter and Materials Physics"
   year: 2011
   doi: "10.1103/PhysRevB.84.245113"
   arxiv: "1110.4397"
-- title: "Orbital characters of three-dimensional Fermi surfaces in Eu 2-xSr xNiO 4 as probed by soft-x-ray angle-resolved photoemission spectroscopy"
+- title: "Orbital characters of three-dimensional Fermi surfaces in Eu₂₋ₓSrₓNiO₄ as probed by soft-x-ray angle-resolved photoemission spectroscopy"
   authors: ["Uchida, M.", "Ishizaka, K.", "Hansmann, P.", "Yang, X.", "Sakano, M.", "Miyawaki, J.", "Arita, R.", "Kaneko, Y.", "Takata, Y.", "Oura, M.", "Toschi, A.", "Held, K.", "Chainani, A.", "Andersen, O.K.", "Shin, S.", "Tokura, Y."]
   journal: "Physical Review B Condensed Matter and Materials Physics"
   year: 2011
   doi: "10.1103/PhysRevB.84.241109"
   arxiv: "1112.2259"
-- title: "Pseudogap of metallic layered nickelate R2-xSr xNiO4 (R=Nd,Eu) crystals measured using angle-resolved photoemission spectroscopy"
+- title: "Pseudogap of metallic layered nickelate R₂₋ₓSrₓNiO₄ (R = Nd, Eu) crystals measured using angle-resolved photoemission spectroscopy"
   authors: ["Uchida, M.", "Ishizaka, K.", "Hansmann, P.", "Kaneko, Y.", "Ishida, Y.", "Yang, X.", "Kumai, R.", "Toschi, A.", "Onose, Y.", "Arita, R.", "Held, K.", "Andersen, O.K.", "Shin, S.", "Tokura, Y."]
   journal: "Physical Review Letters"
   year: 2011
   doi: "10.1103/PhysRevLett.106.027001"
   arxiv: "1012.5516"
-- title: "Inequivalent routes across the mott transition in V2O3 explored by X-ray absorption"
+- title: "Inequivalent routes across the Mott transition in V₂O₃ explored by X-ray absorption"
   authors: ["Rodolakis, F.", "Hansmann, P.", "Rueff, J.-P.", "Toschi, A.", "Haverkort, M.W.", "Sangiovanni, G.", "Tanaka, A.", "Saha-Dasgupta, T.", "Andersen, O.K.", "Held, K.", "Sikora, M.", "Alliot, I.", "Itié, J.-P.", "Baudelet, F.", "Wzietek, P.", "Metcalf, P.", "Marsi, M."]
   journal: "Physical Review Letters"
   year: 2010
@@ -383,7 +383,7 @@
   year: 2010
   doi: "10.1103/PhysRevLett.104.197002"
   arxiv: "1003.2162"
-- title: "A microscopic view on the Mott transition in chromium-doped V 2O3"
+- title: "A microscopic view on the Mott transition in chromium-doped V₂O₃"
   authors: ["Lupi, S.", "Baldassarre, L.", "Mansart, B.", "Perucchi, A.", "Barinov, A.", "Dudin, P.", "Papalazarou, E.", "Rodolakis, F.", "Rueff, J.-P.", "Itié, J.-P.", "Ravy, S.", "Nicoletti, D.", "Postorino, P.", "Hansmann, P.", "Parragh, N.", "Toschi, A.", "Saha-Dasgupta, T.", "Andersen, O.K.", "Sangiovanni, G.", "Held, K.", "Marsi, M."]
   journal: "Nature Communications"
   year: 2010
@@ -395,12 +395,12 @@
   year: 2010
   doi: "10.1103/PhysRevB.82.235123"
   arxiv: "1111.1111"
-- title: "Spectral properties of the Mott Hubbard insulator (Cr0.011V 0.989)2O3 calculated by LDA+DMFT"
+- title: "Spectral properties of the Mott-Hubbard insulator (Cr₀.₀₁₁V₀.₉₈₉)₂O₃ calculated by LDA+DMFT"
   authors: ["Toschi, A.", "Hansmann, P.", "Sangiovanni, G.", "Saha-Dasgupta, T.", "Andersen, O.K.", "Held, K."]
   journal: "Journal of Physics Conference Series"
   year: 2010
   doi: "10.1088/1742-6596/200/1/012208"
-- title: "Electronic correlations in V2O3 studied with K-edge X-ray absorption spectroscopy"
+- title: "Electronic correlations in V₂O₃ studied with K-edge X-ray absorption spectroscopy"
   authors: ["Rodolakis, F.", "Hansmann, P.", "Rueff, J.-P.", "Toschi, A.", "Haverkort, M.W.", "Sangiovanni, G.", "Held, K.", "Sikora, M.", "Congeduti, A.", "Itié, J.-P.", "Baudelet, F.", "Metcalf, P.", "Marsi, M."]
   journal: "Journal of Physics Conference Series"
   year: 2009
@@ -411,7 +411,7 @@
   year: 2009
   doi: "10.1103/PhysRevLett.103.016401"
   arxiv: "0807.0407"
-- title: "Pressure and alloying effects on the metal to insulator transition in NiS2-x Sex studied by infrared spectroscopy"
+- title: "Pressure and alloying effects on the metal to insulator transition in NiS₂₋ₓSeₓ studied by infrared spectroscopy"
   authors: ["Perucchi, A.", "Marini, C.", "Valentini, M.", "Postorino, P.", "Sopracase, R.", "Dore, P.", "Hansmann, P.", "Jepsen, O.", "Sangiovanni, G.", "Toschi, A.", "Held, K.", "Topwal, D.", "Sarma, D.D.", "Lupi, S."]
   journal: "Physical Review B Condensed Matter and Materials Physics"
   year: 2009

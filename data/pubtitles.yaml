@@ -1,0 +1,99 @@
+# Corrected publication titles for the web page. tools/orcid_import.py applies them after every import,
+# so the cleaned titles survive a refresh from ORCID. Match by doi (articles) or arxiv (preprints).
+# `was` records the title as it came from ORCID, for reference.
+- doi: 10.1021/acsami.5c03536
+  title: Unveiling the Interfacial Reconstruction Mechanism Enabling Stable Growth of the Delafossite PdCoO₂ on Al₂O₃ and LaAlO₃
+  was: Unveiling the Interfacial Reconstruction Mechanism Enabling Stable Growth of the Delafossite PdCoO2 on Al2O3 and LaAlO3
+- doi: 10.1103/PhysRevLett.133.146002
+  title: Unconventional Crystal Structure of the High-Pressure Superconductor La₃Ni₂O₇
+  was: Unconventional Crystal Structure of the High-Pressure Superconductor La3Ni2 O7
+- doi: 10.1103/PhysRevB.107.115164
+  title: 'Orbital selective coupling in CeRh₃B₂: Coexistence of high Curie and high Kondo temperatures'
+  was: 'Orbital selective coupling in CeRh3B2 : Coexistence of high Curie and high Kondo temperatures'
+- doi: 10.1038/s41467-023-42804-3
+  title: Distinct spin and orbital dynamics in Sr₂RuO₄
+  was: Distinct spin and orbital dynamics in Sr2RuO4
+- doi: 10.1103/PhysRevB.105.155101
+  title: 'Interorbital singlet pairing in Sr₂RuO₄: A Hund''s superconductor'
+  was: 'Interorbital singlet pairing in Sr2RuO4 : A Hund''s superconductor'
+- doi: 10.1140/epjd/s10053-022-00355-0
+  title: 'A new benchmark of soft X-ray transition energies of Ne, CO₂, and SF₆: paving a pathway towards ppm accuracy'
+  was: 'A new benchmark of soft X-ray transition energies of Ne , CO 2 , and SF 6 : paving a pathway towards ppm accuracy'
+- doi: 10.1140/epjd/s10053-022-00379-6
+  title: 'Correction to: A new benchmark of soft X-ray transition energies of Ne, CO₂, and SF₆: paving a pathway towards ppm accuracy'
+  was: 'Correction to: A new benchmark of soft X-ray transition energies of Ne, CO2, and SF6: paving a pathway towards ppm accuracy (The European Physical Journal D, (2022), 76, 3, (38), 10.1140/epjd/s10053-022-00355-0)'
+- doi: 10.1103/PhysRevB.104.115119
+  title: 'Tree tensor-network real-time multiorbital impurity solver: Spin-orbit coupling and correlation functions in Sr₂RuO₄'
+  was: 'Tree tensor-network real-time multiorbital impurity solver: Spin-orbit coupling and correlation functions in Sr2RuO4'
+- doi: 10.1103/PhysRevMaterials.5.045001
+  title: Control of the metal-insulator transition in NdNiO₃ thin films through the interplay between structural and electronic properties
+  was: Control of the metal-insulator transition in NdNiO3 thin films through the interplay between structural and electronic properties
+- doi: 10.1073/pnas.2005701117
+  title: From antiferromagnetic and hidden order to Pauli paramagnetism in UM₂Si₂ compounds with 5f electron duality
+  was: From antiferromagnetic and hidden order to Pauli paramagnetism in UM 2Si2 compounds with 5f electron duality.
+- doi: 10.1103/PhysRevResearch.2.033476
+  title: 'Real-space cluster dynamical mean-field theory: Center-focused extrapolation on the one- and two-particle levels'
+  was: 'Real-space cluster dynamical mean-field theory: Center-focused extrapolation on the one- A nd two particle-levels'
+- doi: 10.1038/s41598-020-74884-2
+  title: Charge disproportionation and nano phase separation in RSrNiO₄
+  was: Charge disproportionation and nano phase separation in RSrNiO 4
+- doi: 10.1103/PhysRevLett.123.137204
+  title: Unique Crystal Structure of Ca₂RuO₄ in the Current Stabilized Semimetallic State
+  was: Unique Crystal Structure of Ca2RuO4 in the Current Stabilized Semimetallic State
+- doi: 10.1103/PhysRevMaterials.3.124405
+  title: Multiferroic properties of melanothallite Cu₂OCl₂
+  was: Multiferroic properties of melanothallite Cu2OCl2
+- doi: 10.1103/PhysRevB.97.155145
+  title: Chiral d-wave superconductivity in a triangular surface lattice mediated by long-range interaction
+  was: Chiral d -wave superconductivity in a triangular surface lattice mediated by long-range interaction
+- doi: 10.1002/adfm.201606717
+  title: Thickness Dependent Properties in Oxide Heterostructures Driven by Structurally Induced Metal-Oxygen Hybridization Variations
+  was: Thickness Dependent Properties in Oxide Heterostructures Driven by Structurally Induced Metal–Oxygen Hybridization Variations
+- doi: 10.1039/c7cp00020k
+  title: Tailoring the structure and thermoelectric properties of BaTiO₃ via Eu²⁺ substitution
+  was: 'Tailoring the structure and thermoelectric properties of BaTiO3: Via Eu2+ substitution'
+- doi: 10.1103/PhysRevB.89.125125
+  title: Mechanism of charge transfer/disproportionation in LnCu₃Fe₄O₁₂ (Ln = lanthanides)
+  was: Mechanism of charge transfer/disproportionation in Ln Cu 3 Fe 4 O 12 (Ln = lanthanides) MECHANISM of CHARGE ... N. REZAEI, P. HANSMANN, M. S. BAHRAMY, and R. ARITA
+- doi: 10.1088/1367-2630/16/3/033009
+  title: Importance of d-p Coulomb interaction for high-Tc cuprates and other oxides
+  was: Importance of d-p Coulomb interaction for high TC cuprates and other oxides
+- doi: 10.1103/PhysRevLett.112.106407
+  title: Theoretical prediction and spectroscopic fingerprints of an orbital transition in CeCu₂Si₂
+  was: Theoretical prediction and spectroscopic fingerprints of an orbital transition in CeCu2 Si2
+- doi: 10.1002/PSSB.201248476
+  title: Mott-Hubbard transition in V₂O₃ revisited
+  was: Mott-Hubbard transition in V2O3 revisited
+- doi: 10.1103/PhysRevLett.110.166401
+  title: 'Long-range Coulomb interactions in surface systems: A first-principles description within self-consistently combined GW and dynamical mean-field theory'
+  was: 'Long-range coulomb interactions in surface systems: A first-principles description within self-consistently combined gw and dynamical mean-field theory'
+- doi: 10.1103/PhysRevB.85.115136
+  title: Atomic and itinerant effects at the transition-metal x-ray absorption K pre-edge exemplified in the case of V₂O₃
+  was: Atomic and itinerant effects at the transition-metal x-ray absorption K pre-edge exemplified in the case of V 2O 3
+- doi: 10.1038/ncomms1397
+  title: 'Erratum: A microscopic view on the Mott transition in chromium-doped V₂O₃'
+  was: 'Erratum: A microscopic view on the Mott transition in chromium-doped V 2O3 (Nature Communications (2010) 1: 105 DOI:10.1038/ncomms1109)'
+- doi: 10.1103/PhysRevB.84.245113
+  title: 'Evolution of the electronic structure of a Mott system across its phase diagram: X-ray absorption spectroscopy study of (V₁₋ₓCrₓ)₂O₃'
+  was: 'Evolution of the electronic structure of a Mott system across its phase diagram: X-ray absorption spectroscopy study of (V 1-xCr x) 2O 3'
+- doi: 10.1103/PhysRevB.84.241109
+  title: Orbital characters of three-dimensional Fermi surfaces in Eu₂₋ₓSrₓNiO₄ as probed by soft-x-ray angle-resolved photoemission spectroscopy
+  was: Orbital characters of three-dimensional Fermi surfaces in Eu 2-xSr xNiO 4 as probed by soft-x-ray angle-resolved photoemission spectroscopy
+- doi: 10.1103/PhysRevLett.106.027001
+  title: Pseudogap of metallic layered nickelate R₂₋ₓSrₓNiO₄ (R = Nd, Eu) crystals measured using angle-resolved photoemission spectroscopy
+  was: Pseudogap of metallic layered nickelate R2-xSr xNiO4 (R=Nd,Eu) crystals measured using angle-resolved photoemission spectroscopy
+- doi: 10.1103/PhysRevLett.104.047401
+  title: Inequivalent routes across the Mott transition in V₂O₃ explored by X-ray absorption
+  was: Inequivalent routes across the mott transition in V2O3 explored by X-ray absorption
+- doi: 10.1038/ncomms1109
+  title: A microscopic view on the Mott transition in chromium-doped V₂O₃
+  was: A microscopic view on the Mott transition in chromium-doped V 2O3
+- doi: 10.1088/1742-6596/200/1/012208
+  title: Spectral properties of the Mott-Hubbard insulator (Cr₀.₀₁₁V₀.₉₈₉)₂O₃ calculated by LDA+DMFT
+  was: Spectral properties of the Mott Hubbard insulator (Cr0.011V 0.989)2O3 calculated by LDA+DMFT
+- doi: 10.1088/1742-6596/190/1/012092
+  title: Electronic correlations in V₂O₃ studied with K-edge X-ray absorption spectroscopy
+  was: Electronic correlations in V2O3 studied with K-edge X-ray absorption spectroscopy
+- doi: 10.1103/PhysRevB.80.073101
+  title: Pressure and alloying effects on the metal to insulator transition in NiS₂₋ₓSeₓ studied by infrared spectroscopy
+  was: Pressure and alloying effects on the metal to insulator transition in NiS2-x Sex studied by infrared spectroscopy

@@ -245,6 +245,36 @@ def dump(entries):
     return "\n".join(lines) + "\n"
 
 
+def apply_title_fixes(entries):
+    """Replace titles by the corrected ones in data/pubtitles.yaml (matched by doi, else arxiv).
+    The file is a plain list of '- doi:/arxiv:' blocks with 'title:' lines (simple YAML, read without a library)."""
+    path = OUT.parent / "pubtitles.yaml"
+    if not path.exists():
+        return 0
+    fixes, cur = {}, {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if s.startswith("#") or not s:
+            continue
+        if s.startswith("- "):
+            if cur.get("title") and (cur.get("doi") or cur.get("arxiv")):
+                fixes[cur.get("doi") or cur.get("arxiv")] = cur["title"]
+            cur, s = {}, s[2:]
+        k, _, v = s.partition(":")
+        v = v.strip()
+        if v[:1] in "'\"" and v[-1:] == v[:1]:
+            v = v[1:-1].replace("''", "'") if v[0] == "'" else v[1:-1]
+        cur[k.strip()] = v
+    if cur.get("title") and (cur.get("doi") or cur.get("arxiv")):
+        fixes[cur.get("doi") or cur.get("arxiv")] = cur["title"]
+    n = 0
+    for e in entries:
+        t = fixes.get(e["doi"]) or fixes.get(e["arxiv"])
+        if t:
+            e["title"], n = t, n + 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -278,6 +308,7 @@ def main():
     p("\nUnpublished preprints:")
     for e in pre:
         p(f"  {e['year']} {e['title'][:70]} | arXiv:{e['arxiv']}")
+    p(f"\nCorrected titles from data/pubtitles.yaml: {apply_title_fixes(entries)}")
     if not args.dry_run:
         OUT.write_text(dump(entries), encoding="utf-8")
         p(f"\nwrote {OUT}")

@@ -32,7 +32,7 @@
 </section>
 <section class="research-pubs" id="publications">
   <h2>Publications</h2>
-  <p class="pub-sources">Also on <a href="https://orcid.org/0000-0002-0330-7927">ORCID</a> and <a href="https://arxiv.org/a/hansmann_p_1">arXiv</a>.</p>
+  <p class="pub-sources">Also on <a href="https://orcid.org/0000-0002-0330-7927">ORCID</a>.</p>
   {{- $p := partial "pubs-split.html" . }}
   {{- with $p.preprints }}<h3 class="pub-group">Preprints</h3>{{ partial "publist.html" (dict "items" .) }}{{ end }}
   <h3 class="pub-group">Peer-reviewed articles</h3>
