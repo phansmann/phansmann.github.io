@@ -1,0 +1,28 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+    \foreach \x in {0,...,4}
+      \foreach \y in {0,...,3}
+        \node[circle,draw,thick,minimum size=17pt,inner sep=0pt] (s\x\y) at (1.3*\x,1.3*\y) {};
+    % hopping electron
+    \node[maincolor] at (s11) {$\uparrow$};
+    \draw[->,very thick,maincolor] (s11.north east) to[bend left=50] node[above] {$t$} (s21.north west);
+    % double occupancy
+    \node[alertcolor,font=\footnotesize] at (s32) {$\uparrow\!\downarrow$};
+    \node[alertcolor,above right=-1pt] at (s32.north east) {$U$};
+    % legend
+    \node[maincolor,anchor=west] at (6.0,1.3) {hopping $t$};
+    \node[alertcolor,anchor=west] at (6.0,2.6) {double occupancy, costs $U$};
+  \end{tikzpicture}
+\end{document}

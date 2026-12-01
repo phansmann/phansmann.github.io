@@ -1,0 +1,37 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+    % free single electron
+    \node[circle,fill=maincolor,inner sep=1.8pt] at (0,0) {};
+    \node[align=center] at (0,-1.7) {free single electron\\ $H_0$};
+    \draw[->,thick] (1.2,0) -- (2.4,0);
+    % many interacting electrons
+    \begin{scope}[shift={(4.3,0)}]
+      \foreach \x/\y [count=\i] in {0/0, 0.9/0.5, -0.8/0.6, 0.5/-0.8, -0.7/-0.6, 1.0/-0.3, -0.1/0.95}
+        \coordinate (e\i) at (\x,\y);
+      \foreach \a/\b in {1/2,1/3,1/4,1/5,1/6,1/7,2/7,3/7,4/5,2/6,3/5,4/6}
+        \draw[alertcolor,decorate,decoration={snake,amplitude=0.7pt,segment length=3.5pt}] (e\a) -- (e\b);
+      \foreach \i in {1,...,7}
+        \node[circle,fill=maincolor,inner sep=1.8pt] at (e\i) {};
+    \end{scope}
+    \node[align=center] at (4.3,-1.7) {many interacting electrons\\ $H_0 + H_{\mathrm{int}}$};
+    \draw[->,thick] (6.2,0) -- (7.8,0) node[midway,above,font=\footnotesize] {mean field} node[midway,below,font=\footnotesize] {(sometimes ok)};
+    % single electron in effective potential
+    \begin{scope}[shift={(9.7,0)}]
+      \fill[accentcolor!35] plot[smooth cycle,tension=0.8] coordinates {(-1.25,0.1) (-0.7,0.9) (0.2,1.0) (1.15,0.6) (1.25,-0.3) (0.5,-0.95) (-0.6,-0.85)};
+      \node[circle,fill=maincolor,inner sep=1.8pt] at (0,0) {};
+    \end{scope}
+    \node[align=center] at (9.7,-1.7) {single electron in\\ effective potential, $H_0^{\mathrm{eff}}$};
+  \end{tikzpicture}
+\end{document}

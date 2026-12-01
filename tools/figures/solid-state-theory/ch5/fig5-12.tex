@@ -1,0 +1,30 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+    \def\muy{1.9}
+    \draw[->,thick] (-1.2,0) -- (8.6,0) node[right] {$\vb r$};
+    \foreach \xc/\b in {0/1.15, 1.8/0.75, 3.6/0.45, 5.4/0.7, 7.2/1.3}{
+      \begin{scope}
+        \clip (\xc-0.9,0) rectangle (\xc+0.9,\muy);
+        \fill[maincolor!30] plot[domain=-0.8:0.8,samples=30] ({\xc+\x},{\b+3.2*\x*\x}) -- cycle;
+      \end{scope}
+      \draw[thick,maincolor] plot[domain=-0.72:0.72,samples=30] ({\xc+\x},{\b+3.2*\x*\x});
+      \draw[->,thin,gray] (\xc,0) -- (\xc,3.0);
+    }
+    \draw[thick,alertcolor] plot[smooth] coordinates {(-0.9,1.45) (0,1.15) (1.8,0.75) (3.6,0.45) (5.4,0.7) (7.2,1.3) (8.1,1.65)};
+    \node[alertcolor,anchor=west] at (8.15,1.45) {$-e\phi(\vb r)$};
+    \draw[dashed,thick,accentcolor] (-1.1,\muy) -- (8.4,\muy) node[right] {$\mu$};
+    \node[gray,anchor=south] at (3.6,3.0) {$\varepsilon$};
+  \end{tikzpicture}
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
+\input{../../tvb-src/Colors.tex}
+\begin{document}
+\begin{tikzpicture}[scale=0.85, >={Stealth[length=5pt,width=3.5pt]}]
+    %
+    % Atom A: large filled, offset (0.6, 0.5) from lattice point  — lower-right area
+    % Atom B: small open,   offset (0.5, 1.45) from lattice point — upper-left area
+    % This separation gives room for labels on both basis vectors.
+    % Cell size = 2, 3x3 grid => lattice points at 0,2,4,6 x 0,2,4,6
+    %
+    % ======== LEFT PANEL: Equilibrium ========
+    \begin{scope}
+      \node[font=\small\bfseries] at (3,6.6) {Equilibrium};
+      % dashed grid lines
+      \draw[gray!50,dashed,thin] (0,0) grid[step=2] (6,6);
+      % cell numbers
+      \foreach \i/\ci in {0/1, 2/2, 4/3}{
+        \foreach \j/\cj in {0/0, 2/3, 4/6}{
+          \pgfmathtruncatemacro{\cellnum}{\ci+\cj}
+          \node[font=\scriptsize,gray] at ({\i+1.8},{\j+0.2}) {\cellnum};
+        }
+      }
+      % red lattice points at corners
+      \foreach \i in {0,2,4,6}{
+        \foreach \j in {0,2,4,6}{
+          \fill[red] (\i,\j) circle (3pt);
+        }
+      }
+      % atom A (large filled black) — lower-right of cell
+      \foreach \i in {0,2,4}{
+        \foreach \j in {0,2,4}{
+          \fill[black] ({\i+0.6},{\j+0.5}) circle (4pt);
+        }
+      }
+      % atom B (small open circle) — upper-left of cell
+      \foreach \i in {0,2,4}{
+        \foreach \j in {0,2,4}{
+          \draw[black,thick] ({\i+0.5},{\j+1.45}) circle (3pt);
+        }
+      }
+      % --- Annotations ---
+      % R_{6,0}: blue arrow from origin to lattice point of cell 6 = (4,2)
+      \draw[->,line width=1.5pt,blue] (0,0) -- (4,2);
+      \node[font=\footnotesize,blue,below right,fill=white,inner sep=1pt] at (2.8,1.2) {$\vb R_{6,0}$};
+      % R_A: purple arrow from lattice point (4,2) to atom A in cell 6
+      \draw[->,line width=1.3pt,violet] (4,2) -- (4.6,2.5);
+      \node[font=\footnotesize,violet,below right,fill=white,inner sep=1pt] at (4.55,2.15) {$\vb R_A$};
+      % R_B: purple arrow from lattice point (4,2) to atom B in cell 6
+      \draw[->,line width=1.3pt,violet] (4,2) -- (4.5,3.45);
+      \node[font=\footnotesize,violet,left,fill=white,inner sep=1pt] at (4.15,2.9) {$\vb R_B$};
+      % "lattice points" label
+      \node[font=\scriptsize,red] at (3,-0.5) {lattice points};
+      \draw[->,red,thin] (1.8,-0.4) -- (0.15,-0.05);
+      % "2-atom basis" annotation
+      \draw[decorate,decoration={brace,amplitude=4pt,mirror,raise=2pt},green!50!black,thick]
+        (4.8,2.5) -- (4.7,3.45);
+      \node[font=\scriptsize,green!50!black,right] at (5.05,3.0) {2-atom basis};
+    \end{scope}
+    %
+    % ======== RIGHT PANEL: Displaced ========
+    \begin{scope}[xshift=8.5cm]
+      \node[font=\small\bfseries] at (3,6.6) {Displaced};
+      % dashed grid lines
+      \draw[gray!50,dashed,thin] (0,0) grid[step=2] (6,6);
+      % cell numbers
+      \foreach \i/\ci in {0/1, 2/2, 4/3}{
+        \foreach \j/\cj in {0/0, 2/3, 4/6}{
+          \pgfmathtruncatemacro{\cellnum}{\ci+\cj}
+          \node[font=\scriptsize,gray] at ({\i+1.8},{\j+0.2}) {\cellnum};
+        }
+      }
+      % red lattice points
+      \foreach \i in {0,2,4,6}{
+        \foreach \j in {0,2,4,6}{
+          \fill[red] (\i,\j) circle (3pt);
+        }
+      }
+      % displaced atom A (large filled) — small random shifts from (0.6,0.5)
+      \fill[black] (0.75,0.45) circle (4pt);  % cell 1
+      \fill[black] (2.50,0.60) circle (4pt);  % cell 2
+      \fill[black] (4.70,0.35) circle (4pt);  % cell 3
+      \fill[black] (0.50,2.65) circle (4pt);  % cell 4
+      \fill[black] (2.70,2.45) circle (4pt);  % cell 5
+      \fill[black] (4.80,2.70) circle (4pt);  % cell 6 A — displaced
+      \fill[black] (0.55,4.60) circle (4pt);  % cell 7
+      \fill[black] (2.65,4.40) circle (4pt);  % cell 8
+      \fill[black] (4.45,4.60) circle (4pt);  % cell 9
+      % displaced atom B (small open) — small random shifts from (0.5,1.45)
+      \draw[black,thick] (0.60,1.35) circle (3pt);  % cell 1
+      \draw[black,thick] (2.55,1.55) circle (3pt);  % cell 2
+      \draw[black,thick] (4.40,1.40) circle (3pt);  % cell 3
+      \draw[black,thick] (0.55,3.55) circle (3pt);  % cell 4
+      \draw[black,thick] (2.45,3.40) circle (3pt);  % cell 5
+      \draw[black,thick] (4.65,3.65) circle (3pt);  % cell 6 B — displaced
+      \draw[black,thick] (0.45,5.50) circle (3pt);  % cell 7
+      \draw[black,thick] (2.60,5.40) circle (3pt);  % cell 8
+      \draw[black,thick] (4.55,5.50) circle (3pt);  % cell 9
+      %
+      % --- Annotations ---
+      % R_{6,0}: blue arrow from origin to cell 6 lattice point (4,2)
+      \draw[->,line width=1.5pt,blue] (0,0) -- (4,2);
+      \node[font=\footnotesize,blue,below right,fill=white,inner sep=1pt] at (2.8,1.2) {$\vb R_{6,0}$};
+      % R_A: purple arrow from (4,2) to equilibrium A position
+      \draw[->,line width=1.3pt,violet] (4,2) -- (4.6,2.5);
+      \node[font=\footnotesize,violet,below right,fill=white,inner sep=1pt] at (4.55,2.15) {$\vb R_A$};
+      % R_B: purple arrow from (4,2) to equilibrium B position
+      \draw[->,line width=1.3pt,violet] (4,2) -- (4.5,3.45);
+      \node[font=\footnotesize,violet,left,fill=white,inner sep=1pt] at (4.15,2.9) {$\vb R_B$};
+      % u_{6A}: orange displacement from equilibrium A to displaced A in cell 6
+      \draw[->,line width=1.5pt,orange] (4.6,2.5) -- (4.80,2.70);
+      \node[font=\footnotesize,orange,right,fill=white,inner sep=1pt] at (4.85,2.55) {$\vb u_{6A}$};
+      % u_{6B}: orange displacement from equilibrium B to displaced B in cell 6
+      \draw[->,line width=1.5pt,orange] (4.5,3.45) -- (4.65,3.65);
+      \node[font=\footnotesize,orange,right,fill=white,inner sep=1pt] at (4.75,3.70) {$\vb u_{6B}$};
+    \end{scope}
+  \end{tikzpicture}
+\end{document}

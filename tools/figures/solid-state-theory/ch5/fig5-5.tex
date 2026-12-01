@@ -1,0 +1,41 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+    % brackets
+    \draw[thick] (-0.2,0.35) .. controls (-0.8,-1.5) and (-0.8,-3.3) .. (-0.2,-5.15);
+    \draw[thick] (5.0,0.35) .. controls (5.6,-1.5) and (5.6,-3.3) .. (5.0,-5.15);
+    % blocks
+    \draw[thick,fill=maincolor!20] (0,0) rectangle (0.6,-0.6);
+    \draw[thick,fill=maincolor!20] (0.6,-0.6) rectangle (1.7,-1.7);
+    \draw[thick,fill=maincolor!20] (1.7,-1.7) rectangle (3.1,-3.1);
+    \draw[thick,fill=maincolor!20] (4.2,-4.2) rectangle (4.8,-4.8);
+    \node[font=\scriptsize] at (0.3,-0.3) {$0$};
+    \node at (1.15,-1.15) {$N=1$};
+    \node at (2.4,-2.4) {$N=2$};
+    \node[font=\scriptsize] at (4.5,-4.5) {$10$};
+    \node at (3.65,-3.65) {$\ddots$};
+    \node[anchor=south west,font=\footnotesize] at (0.55,0.0) {$\ket{0}$};
+    \node[anchor=north east,font=\footnotesize] at (4.25,-4.8) {$\ket{1\cdots1}$};
+    % creation (above the diagonal)
+    \draw[->,maincolor,thick] (0.65,-0.25) to[bend left=40] node[above right=-2pt] {$c^\dagger$} (1.35,-0.65);
+    \draw[->,maincolor,thick] (1.75,-1.2) to[bend left=40] node[above right=-2pt] {$c^\dagger$} (2.6,-1.75);
+    \draw[->,maincolor,thick] (3.15,-2.6) to[bend left=40] node[above right=-2pt] {$c^\dagger$} (4.0,-3.4);
+    \draw[->,maincolor,thick] (4.85,-4.5) to[bend left=30] node[above right=-2pt] {$c^\dagger$} (5.6,-5.0) node[right,text=alertcolor] {$0$};
+    % annihilation (below the diagonal)
+    \draw[->,alertcolor,thick] (0.9,-1.75) to[bend left=40] node[below left=-2pt] {$c$} (0.25,-0.65);
+    \draw[->,alertcolor,thick] (2.1,-3.15) to[bend left=40] node[below left=-2pt] {$c$} (1.2,-1.75);
+    \draw[->,alertcolor,thick] (3.9,-4.45) to[bend left=40] node[below left=-2pt] {$c$} (2.9,-3.15);
+    \draw[->,alertcolor,thick] (-0.05,-0.3) to[bend left=30] node[below left=-2pt] {$c$} (-0.8,0.2) node[left] {$0$};
+  \end{tikzpicture}
+\end{document}

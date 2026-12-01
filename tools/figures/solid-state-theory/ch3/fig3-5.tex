@@ -1,0 +1,65 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
+\input{../../tvb-src/Colors.tex}
+\begin{document}
+\begin{tikzpicture}[
+      x={(1cm,0cm)},
+      y={(0.55cm,0.42cm)},
+      z={(0cm,1cm)},
+      scale=2.4,
+      edge/.style={black, thick, line cap=round},
+      hidden/.style={black!55, thick, dashed, line cap=round},
+      nnspring/.style={blue!70!black, very thick, decorate,
+                       decoration={coil, aspect=0.55,
+                         segment length=1.6mm, amplitude=0.9mm,
+                         pre length=1mm, post length=1mm}},
+      nnnspring/.style={red!75!black, very thick, decorate,
+                        decoration={coil, aspect=0.55,
+                          segment length=1.6mm, amplitude=0.9mm,
+                          pre length=1mm, post length=1mm}},
+    ]
+    % --- cube edges ---
+    % bottom face (the front-diagonal will be replaced by k_2 spring below;
+    % we still draw the four bottom edges)
+    \draw[edge] (0,0,0) -- (1,0,0) -- (1,1,0) -- (0,1,0) -- cycle;
+    % top face
+    \draw[edge] (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
+    % vertical edges (skip back-right one — replaced by k_1 spring)
+    \draw[edge] (0,0,0) -- (0,0,1);
+    \draw[edge] (1,0,0) -- (1,0,1);
+    \draw[edge] (0,1,0) -- (0,1,1);
+
+    % --- atoms (8 corner sites) ---
+    \foreach \p in {(0,0,0),(1,0,0),(0,1,0),(1,1,0),%
+                    (0,0,1),(1,0,1),(0,1,1),(1,1,1)} {%
+      \shade[ball color=black!55] \p circle (0.9pt);
+    }
+
+    % --- nn spring k_1: back-right vertical edge, length a ---
+    \draw[nnspring] (1,1,0) -- (1,1,1);
+    \node[blue!70!black, font=\small] at (0.5, 2.5) {$k_1$};
+    \node[blue!50!black, font=\scriptsize] at (1.0, 1.74) {(nn, $a$)};
+
+    % --- nnn spring k_2: face diagonal of bottom face, length sqrt(2) a ---
+    \draw[nnnspring] (0,0,0) -- (1,1,0);
+    \node[red!75!black, font=\small] at (0.7, 0.24) {$k_2$};
+    \node[red!55!black, font=\scriptsize] at (0.7, -0.4) {(nnn, $\sqrt{2}\,a$)};
+
+    % --- lattice constant a along the top-front edge ---
+    \draw[<->, thin, gray!70!black]
+      (0,0,1.18) -- node[midway, above, font=\footnotesize, gray!50!black] {$a$} (1,0,1.18);
+
+    % --- coordinate axes (lower-left, off the cube) ---
+    \begin{scope}[shift={(-0.55,0,0)}]
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0.32,0,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$x$};
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0.32,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$y$};
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0,0.32) node[above, font=\scriptsize, gray!50!black]{$z$};
+    \end{scope}
+  \end{tikzpicture}
+\end{document}

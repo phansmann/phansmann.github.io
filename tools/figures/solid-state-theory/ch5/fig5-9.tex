@@ -1,0 +1,37 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[yscale=0.9]
+    \def\xa{0} \def\xb{3.2}
+    % levels
+    \draw[very thick,alertcolor] (\xa,0) -- (\xb,0);
+    \draw[very thick,maincolor] (\xa,0.8) -- (\xb,0.8);
+    \draw[very thick,maincolor] (\xa,3.6) -- (\xb,3.6);
+    \draw[very thick,maincolor] (\xa,4.4) -- (\xb,4.4);
+    % labels right
+    \node[right,font=\small] at (\xb+0.2,0) {$\tfrac{1}{\sqrt2}\bigl(\ket{\uparrow,\downarrow} - \ket{\downarrow,\uparrow}\bigr)$\quad singlet, $S=0$};
+    \node[right,font=\small] at (\xb+0.2,0.8) {$\tfrac{1}{\sqrt2}\bigl(\ket{\uparrow,\downarrow} + \ket{\downarrow,\uparrow}\bigr),\ \ket{\uparrow,\uparrow},\ \ket{\downarrow,\downarrow}$\quad triplet, $S=1$};
+    \node[right,font=\small] at (\xb+0.2,3.6) {$\tfrac{1}{\sqrt2}\bigl(\ket{\uparrow\downarrow,-} - \ket{-,\uparrow\downarrow}\bigr)$};
+    \node[right,font=\small] at (\xb+0.2,4.4) {$\tfrac{1}{\sqrt2}\bigl(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow}\bigr)$};
+    % energy labels left
+    \node[left,font=\small] at (\xa-0.9,0) {$-4t^2/U$};
+    \node[left,font=\small] at (\xa-0.9,0.8) {$0$};
+    \node[left,font=\small] at (\xa-0.9,3.6) {$U$};
+    \node[left,font=\small] at (\xa-0.9,4.4) {$U + 4t^2/U$};
+    % arrows
+    \draw[<->,thin] (\xa-0.5,0) -- (\xa-0.5,0.8);
+    \draw[<->,thin] (\xa-0.5,0.8) -- (\xa-0.5,3.6);
+    \draw[<->,thin] (\xa-0.5,3.6) -- (\xa-0.5,4.4);
+    \draw[->,thick] (\xa-3.6,-0.3) -- (\xa-3.6,4.8) node[above] {$E$};
+  \end{tikzpicture}
+\end{document}

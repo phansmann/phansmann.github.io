@@ -1,0 +1,30 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}
+    \begin{groupplot}[group style={group size=3 by 1, horizontal sep=0.9cm}, width=0.345\textwidth, height=0.3\textwidth,
+        axis lines=left, xmin=0, xmax=10.5, ymin=-0.65, ymax=0.65, xlabel={$k_Fr$}, xlabel style={font=\footnotesize},
+        ticklabel style={font=\scriptsize}, xtick={0,2,4,6,8,10}, ytick={-0.5,0,0.5},
+        domain=0.9:10, samples=200, title style={font=\small}]
+      \nextgroupplot[title={one dimension}, ylabel={$\phi$ (arb.\ units)}, ylabel style={font=\footnotesize}]
+        \addplot[thin, gray, domain=0:10.5, samples=2] {0};
+        \addplot[very thick, maincolor] {cos(deg(2*x))/x};
+      \nextgroupplot[title={two dimensions}]
+        \addplot[thin, gray, domain=0:10.5, samples=2] {0};
+        \addplot[very thick, alertcolor] {cos(deg(2*x))/x^2};
+      \nextgroupplot[title={three dimensions}]
+        \addplot[thin, gray, domain=0:10.5, samples=2] {0};
+        \addplot[very thick, accentcolor] {cos(deg(2*x))/x^3};
+    \end{groupplot}
+  \end{tikzpicture}
+\end{document}

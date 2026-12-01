@@ -1,0 +1,52 @@
+\documentclass[11pt,border=4pt]{standalone}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
+\input{../../tvb-src/Colors.tex}
+\begin{document}
+\begin{tikzpicture}
+    % === LEFT PANEL: C_v vs T ===
+    \begin{scope}
+      \draw[->,thick] (-0.3,0) -- (5.5,0) node[right] {$T$};
+      \draw[->,thick] (0,-0.3) -- (0,3.8) node[above] {$C_V$};
+      % Dulong-Petit plateau
+      \draw[dashed,gray] (0,3.0) -- (5.2,3.0);
+      \node[left,font=\footnotesize] at (0,3.0) {$3\frac{N}{V}k_B$};
+      % Debye curve: T^3 at low T, saturates to constant
+      \draw[very thick,blue!70!black,domain=0:5.0,samples=150,smooth]
+        plot (\x, {3.0*(1 - exp(-0.4*\x*\x*\x))});
+      % Theta_D tick
+      \draw[thin] (1.8,-0.08) -- (1.8,0.08);
+      \node[below,font=\footnotesize] at (1.8,-0.08) {$\Theta_D$};
+      % T^3 label
+      \node[font=\footnotesize,blue!70!black] at (0.42,0.7) {$\sim T^3$};
+    \end{scope}
+    %
+    % === RIGHT PANEL: omega(q) with Debye + Einstein ===
+    \begin{scope}[xshift=7.5cm]
+      \draw[->,thick] (-0.3,0) -- (4.5,0) node[right] {$q$};
+      \draw[->,thick] (0,-0.3) -- (0,3.8) node[above] {$\omega(\vb q)$};
+      % acoustic branch (realistic, sin-like)
+      \draw[very thick,domain=0:3.8,samples=100,smooth]
+        plot (\x, {1.8*sin(\x*23.7)});
+      \node[font=\footnotesize,anchor=west] at (3.9,1.65) {acoustic};
+      % optical branch (realistic, slight downward curve)
+      \draw[very thick,domain=0:3.8,samples=80,smooth]
+        plot (\x, {2.8 - 0.3*sin(\x*23.7)});
+      \node[font=\footnotesize,anchor=west] at (3.9,2.55) {optical};
+      % Debye approximation: linear
+      \draw[thick,dashed,blue!70!black,domain=0:2.8,samples=2]
+        plot (\x, {0.65*\x});
+      \node[font=\footnotesize,blue!70!black,rotate=30] at (1.2,1.25) {$c_s q$};
+      \node[font=\footnotesize,blue!70!black] at (1.8,0.7) {Debye};
+      % Einstein approximation: flat line at omega_0
+      \draw[thick,dashed,red!70!black] (0,2.8) -- (3.8,2.8);
+      \node[font=\footnotesize,red!70!black,left] at (0,2.8) {$\omega_0$};
+      \node[font=\footnotesize,red!70!black] at (3.2,3.0) {Einstein};
+    \end{scope}
+  \end{tikzpicture}
+\end{document}

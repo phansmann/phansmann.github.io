@@ -1,0 +1,23 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{dsfont}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,matrix}
+\usepgfplotslibrary{groupplots}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\setlength{\textwidth}{426.79135pt}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,font=\small]
+    \draw[thick,accentcolor,decorate,decoration={snake,amplitude=1.6pt,segment length=7pt}] (-2.4,0) -- (0,0);
+    \node[above=4pt] at (-1.2,0) {phonon};
+    \draw[thick,maincolor,postaction={decorate,decoration={markings,mark=at position 0.6 with {\arrow{Stealth}}}}] (0,0) -- (2.0,1.0);
+    \draw[thick,alertcolor,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{Stealth}}}}] (2.0,-1.0) -- (0,0);
+    \node[right] at (2.05,1.0) {quasi-electron};
+    \node[right] at (2.05,-1.0) {quasi-hole};
+    \fill (0,0) circle (1.6pt);
+  \end{tikzpicture}
+\end{document}
