@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  % --- common TikZ styles for all four sub-figures ---
+  \tikzset{
+    latticedot/.style={circle, fill=black, inner sep=0pt, minimum size=3pt},
+    latticevec/.style={-{Stealth[length=5pt]}, line width=0.7pt},
+  }%
+  %
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \pgfmathsetmacro{\sp}{0.8}
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \node[latticedot] at (\i*\sp, \j*\sp) {};
+      }}
+      \coordinate (O) at (\sp,\sp);
+      \coordinate (A) at ($(O)+(\sp,0)$);
+      \coordinate (B) at ($(O)+(0,\sp)$);
+      \draw[latticevec] (O) -- (A) node[below right, font=\small, inner sep=1pt] {$\vb{a}_1$};
+      \draw[latticevec] (O) -- (B) node[above left, font=\small, inner sep=1pt] {$\vb{a}_2$};
+      \pic[draw, angle radius=5mm, angle eccentricity=1.5, font=\footnotesize,
+           "$\alpha$"]{angle=A--O--B};
+      \node[font=\small, anchor=north west, align=left, fill=white, inner sep=1.5pt] at (2.9,2.7)
+        {$|\vb{a}_1| = |\vb{a}_2|$\\[2pt]$\alpha = \pi/2$};
+    \end{tikzpicture}
+    \caption{quadratic}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \pgfmathsetmacro{\ha}{0.85}
+      \pgfmathsetmacro{\hbx}{0.425}
+      \pgfmathsetmacro{\hby}{0.736}
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \pgfmathsetmacro{\px}{\i*\ha+\j*\hbx}
+        \pgfmathsetmacro{\py}{\j*\hby}
+        \node[latticedot] at (\px,\py) {};
+      }}
+      \pgfmathsetmacro{\ox}{\ha+\hbx}
+      \pgfmathsetmacro{\oy}{\hby}
+      \coordinate (O) at (\ox,\oy);
+      \coordinate (A) at ($(O)+(\ha,0)$);
+      \coordinate (B) at ($(O)+(\hbx,\hby)$);
+      \draw[latticevec] (O) -- (A) node[below right, font=\small, inner sep=1pt] {$\vb{a}_1$};
+      \draw[latticevec] (O) -- (B) node[above left, font=\small, inner sep=1pt] {$\vb{a}_2$};
+      \pic[draw, angle radius=5.5mm, angle eccentricity=1.45, font=\footnotesize,
+           "$\alpha$"]{angle=A--O--B};
+      \node[font=\small, anchor=north west, align=left, fill=white, inner sep=1.5pt] at (3.2,2.5)
+        {$|\vb{a}_1| = |\vb{a}_2|$\\[2pt]$\alpha = \pi/3$};
+    \end{tikzpicture}
+    \caption{hexagonal}
+  \end{subfigure}\\[12pt]
+  %
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \pgfmathsetmacro{\ra}{0.95}
+      \pgfmathsetmacro{\rb}{0.65}
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \node[latticedot] at (\i*\ra, \j*\rb) {};
+      }}
+      \coordinate (O) at (\ra,\rb);
+      \coordinate (A) at ($(O)+(\ra,0)$);
+      \coordinate (B) at ($(O)+(0,\rb)$);
+      \draw[latticevec] (O) -- (A) node[below right, font=\small, inner sep=1pt] {$\vb{a}_1$};
+      \draw[latticevec] (O) -- (B) node[above left, font=\small, inner sep=1pt] {$\vb{a}_2$};
+      \pic[draw, angle radius=5mm, angle eccentricity=1.5, font=\footnotesize,
+           "$\alpha$"]{angle=A--O--B};
+      \node[font=\small, anchor=north west, align=left, fill=white, inner sep=1.5pt] at (2.8,2.2)
+        {$|\vb{a}_1| \neq |\vb{a}_2|$\\[2pt]$\alpha = \pi/2$};
+    \end{tikzpicture}
+    \caption{rectangular}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \pgfmathsetmacro{\sa}{0.95}
+      \pgfmathsetmacro{\sbx}{0.3}
+      \pgfmathsetmacro{\sby}{0.8}
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \pgfmathsetmacro{\px}{\i*\sa+\j*\sbx}
+        \pgfmathsetmacro{\py}{\j*\sby}
+        \node[latticedot] at (\px,\py) {};
+      }}
+      \pgfmathsetmacro{\ox}{\sa+\sbx}
+      \pgfmathsetmacro{\oy}{\sby}
+      \coordinate (O) at (\ox,\oy);
+      \coordinate (A) at ($(O)+(\sa,0)$);
+      \coordinate (B) at ($(O)+(\sbx,\sby)$);
+      \draw[latticevec] (O) -- (A) node[below right, font=\small, inner sep=1pt] {$\vb{a}_1$};
+      \draw[latticevec] (O) -- (B) node[above left, font=\small, inner sep=1pt] {$\vb{a}_2$};
+      \pic[draw, angle radius=5.5mm, angle eccentricity=1.45, font=\footnotesize,
+           "$\alpha$"]{angle=A--O--B};
+      \node[font=\small, anchor=north west, align=left, fill=white, inner sep=1.5pt] at (3.2,2.5)
+        {$|\vb{a}_1| \neq |\vb{a}_2|$\\[2pt]$\alpha \neq \pi/2$};
+    \end{tikzpicture}
+    \caption{oblique}
+  \end{subfigure}
+\end{figure}
+\end{document}

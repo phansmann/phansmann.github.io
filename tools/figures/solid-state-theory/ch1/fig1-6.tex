@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  \tikzset{
+    wsdot/.style={circle, fill=black, inner sep=0pt, minimum size=3pt},
+    sedge/.style={line width=0.5pt},
+    hedge/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    wscell/.style={line width=0.7pt},
+  }%
+  %
+  % --- 2D panels (top row) ---
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \node[wsdot] at (\i*1.3, \j*0.85) {};
+      }}
+      \draw[wscell] ({2*1.3-0.65},{1*0.85-0.425})
+        rectangle ({2*1.3+0.65},{1*0.85+0.425});
+    \end{tikzpicture}
+    \caption{rectangular lattice}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{
+        \node[wsdot] at ({\i*1.0+\j*0.5}, {\j*0.866}) {};
+      }}
+      \pgfmathsetmacro{\hr}{1/sqrt(3)}
+      \draw[wscell] ($(1.5,0.866)+(90:\hr)$)
+        \foreach \a in {150,210,270,330,30}{-- ($(1.5,0.866)+(\a:\hr)$)} -- cycle;
+    \end{tikzpicture}
+    \caption{hexagonal (triangular) lattice}
+  \end{subfigure}
+  %
+  \par\vspace{0.8cm}
+  %
+  % --- 3D panels (bottom row) ---
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.15]
+      % Truncated octahedron — bcc Wigner-Seitz cell
+      % 24 vertices: permutations of (0,±1,±2) scaled by 0.7
+      \coordinate(to0)at(-0.5880,-1.0920);
+      \coordinate(to1)at(0.5880,-0.3080);
+      \coordinate(to2)at(-0.5880,0.3080);
+      \coordinate(to3)at(0.5880,1.0920);
+      \coordinate(to4)at(-0.2940,-1.5960);
+      \coordinate(to5)at(-0.2940,1.2040);
+      \coordinate(to6)at(0.2940,-1.2040);
+      \coordinate(to7)at(0.2940,1.5960);
+      \coordinate(to8)at(-1.2880,-0.3920);
+      \coordinate(to9)at(-0.1120,0.3920);
+      \coordinate(to10)at(0.1120,-0.3920);
+      \coordinate(to11)at(1.2880,0.3920);
+      \coordinate(to12)at(-1.6940,-0.1960);
+      \coordinate(to13)at(1.1060,-0.1960);
+      \coordinate(to14)at(-1.1060,0.1960);
+      \coordinate(to15)at(1.6940,0.1960);
+      \coordinate(to16)at(-0.7000,-1.4000);
+      \coordinate(to17)at(-0.7000,1.4000);
+      \coordinate(to18)at(0.7000,-1.4000);
+      \coordinate(to19)at(0.7000,1.4000);
+      \coordinate(to20)at(-1.4000,-0.7000);
+      \coordinate(to21)at(1.4000,-0.7000);
+      \coordinate(to22)at(-1.4000,0.7000);
+      \coordinate(to23)at(1.4000,0.7000);
+      % Hidden edges
+      \draw[hedge](to0)--(to4);\draw[hedge](to0)--(to8);
+      \draw[hedge](to0)--(to10);\draw[hedge](to2)--(to5);
+      \draw[hedge](to2)--(to8);\draw[hedge](to2)--(to10);
+      \draw[hedge](to5)--(to17);\draw[hedge](to5)--(to19);
+      \draw[hedge](to8)--(to12);\draw[hedge](to10)--(to13);
+      \draw[hedge](to13)--(to21);\draw[hedge](to13)--(to23);
+      % Visible edges
+      \draw[sedge](to1)--(to6);\draw[sedge](to1)--(to9);
+      \draw[sedge](to1)--(to11);\draw[sedge](to3)--(to7);
+      \draw[sedge](to3)--(to9);\draw[sedge](to3)--(to11);
+      \draw[sedge](to4)--(to16);\draw[sedge](to4)--(to18);
+      \draw[sedge](to6)--(to16);\draw[sedge](to6)--(to18);
+      \draw[sedge](to7)--(to17);\draw[sedge](to7)--(to19);
+      \draw[sedge](to9)--(to14);\draw[sedge](to11)--(to15);
+      \draw[sedge](to12)--(to20);\draw[sedge](to12)--(to22);
+      \draw[sedge](to14)--(to20);\draw[sedge](to14)--(to22);
+      \draw[sedge](to15)--(to21);\draw[sedge](to15)--(to23);
+      \draw[sedge](to16)--(to20);\draw[sedge](to17)--(to22);
+      \draw[sedge](to18)--(to21);\draw[sedge](to19)--(to23);
+    \end{tikzpicture}
+    \caption{bcc lattice (truncated octahedron)}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.55]
+      % Rhombic dodecahedron — fcc Wigner-Seitz cell
+      % 14 vertices: 8 cubic (±1,±1,±1)*0.55 + 6 octahedral (±2,0,0)*0.55 etc.
+      \coordinate(rd0)at(-0.7810,-0.7040);
+      \coordinate(rd1)at(-0.3190,-0.3960);
+      \coordinate(rd2)at(-0.7810,0.3960);
+      \coordinate(rd3)at(-0.3190,0.7040);
+      \coordinate(rd4)at(0.3190,-0.7040);
+      \coordinate(rd5)at(0.7810,-0.3960);
+      \coordinate(rd6)at(0.3190,0.3960);
+      \coordinate(rd7)at(0.7810,0.7040);
+      \coordinate(rd8)at(-1.1000,0.0000);
+      \coordinate(rd9)at(1.1000,0.0000);
+      \coordinate(rd10)at(0.0000,-1.1000);
+      \coordinate(rd11)at(0.0000,1.1000);
+      \coordinate(rd12)at(-0.4620,-0.3080);
+      \coordinate(rd13)at(0.4620,0.3080);
+      % Hidden edges
+      \draw[hedge](rd0)--(rd12);\draw[hedge](rd2)--(rd12);
+      \draw[hedge](rd4)--(rd9);\draw[hedge](rd4)--(rd10);
+      \draw[hedge](rd4)--(rd12);\draw[hedge](rd6)--(rd9);
+      \draw[hedge](rd6)--(rd11);\draw[hedge](rd6)--(rd12);
+      % Visible edges
+      \draw[sedge](rd0)--(rd8);\draw[sedge](rd0)--(rd10);
+      \draw[sedge](rd1)--(rd8);\draw[sedge](rd1)--(rd10);
+      \draw[sedge](rd1)--(rd13);\draw[sedge](rd2)--(rd8);
+      \draw[sedge](rd2)--(rd11);\draw[sedge](rd3)--(rd8);
+      \draw[sedge](rd3)--(rd11);\draw[sedge](rd3)--(rd13);
+      \draw[sedge](rd5)--(rd9);\draw[sedge](rd5)--(rd10);
+      \draw[sedge](rd5)--(rd13);\draw[sedge](rd7)--(rd9);
+      \draw[sedge](rd7)--(rd11);\draw[sedge](rd7)--(rd13);
+    \end{tikzpicture}
+    \caption{fcc lattice (rhombic dodecahedron)}
+  \end{subfigure}
+  %
+\end{figure}
+\end{document}

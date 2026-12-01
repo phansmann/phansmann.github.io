@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  \tikzset{
+    ldot/.style={circle, fill=black, inner sep=0pt, minimum size=3pt},
+    lvec/.style={-{Stealth[length=5pt]}, line width=0.7pt},
+    ccell/.style={draw=black!40, dashed, line width=0.6pt},
+  }%
+  %
+  % --- Row 1: quadratic, hexagonal, rectangular primitive ---
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+        \node[ldot] at (\i*0.75, \j*0.75) {};
+      }}
+      \coordinate (O) at (0.75,0.75);
+      \coordinate (A) at (1.50,0.75);
+      \coordinate (B) at (0.75,1.50);
+      \draw[lvec] (O) -- (A) node[below right, font=\small, inner sep=1pt]{$\vb{a}_1$};
+      \draw[lvec] (O) -- (B) node[above left,  font=\small, inner sep=1pt]{$\vb{a}_2$};
+    \end{tikzpicture}
+    \caption{quadratic primitive}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+        \node[ldot] at ({\i*0.85+\j*0.425}, {\j*0.736}) {};
+      }}
+      \coordinate (O) at ({0.85+0.425}, {0.736});
+      \coordinate (A) at ({2*0.85+0.425}, {0.736});
+      \coordinate (B) at ({0.85+2*0.425}, {2*0.736});
+      \draw[lvec] (O) -- (A) node[below right, font=\small, inner sep=1pt]{$\vb{a}_1$};
+      \draw[lvec] (O) -- (B) node[above left,  font=\small, inner sep=1pt]{$\vb{a}_2$};
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.55,
+           font=\footnotesize, "$\alpha$"]{angle=A--O--B};
+    \end{tikzpicture}
+    \caption{hexagonal primitive}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+        \node[ldot] at (\i*1.0, \j*0.65) {};
+      }}
+      \coordinate (O) at (1.0,0.65);
+      \coordinate (A) at (2.0,0.65);
+      \coordinate (B) at (1.0,1.30);
+      \draw[lvec] (O) -- (A) node[below right, font=\small, inner sep=1pt]{$\vb{a}_1$};
+      \draw[lvec] (O) -- (B) node[above left,  font=\small, inner sep=1pt]{$\vb{a}_2$};
+    \end{tikzpicture}
+    \caption{rectangular primitive}
+  \end{subfigure}
+  %
+  \par\vspace{0.8cm}
+  %
+  % --- Row 2: rectangular centered, oblique (centered) ---
+  \hfill
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+        \node[ldot] at (\i*1.0, \j*0.7) {};
+      }}
+      \foreach \i in {0,...,2}{\foreach \j in {0,...,2}{
+        \node[ldot] at ({0.5+\i*1.0}, {0.35+\j*0.7}) {};
+      }}
+      \draw[ccell] (1.0,0.7) rectangle (2.0,1.4);
+      \coordinate (O) at (1.0,0.7);
+      \coordinate (A) at (2.0,0.7);
+      \coordinate (B) at (1.0,1.4);
+      \draw[lvec] (O) -- (A) node[below right, font=\small, inner sep=1pt]{$\vb{a}_1$};
+      \draw[lvec] (O) -- (B) node[above left,  font=\small, inner sep=1pt]{$\vb{a}_2$};
+    \end{tikzpicture}
+    \caption{rectangular centered}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+        \node[ldot] at ({\i*0.95+\j*0.35}, {\j*0.75}) {};
+      }}
+      \coordinate (O) at ({0.95+0.35}, {0.75});
+      \coordinate (A) at ({2*0.95+0.35}, {0.75});
+      \coordinate (B) at ({0.95+2*0.35}, {2*0.75});
+      \draw[lvec] (O) -- (A) node[below right, font=\small, inner sep=1pt]{$\vb{a}_1$};
+      \draw[lvec] (O) -- (B) node[above left,  font=\small, inner sep=1pt]{$\vb{a}_2$};
+      \pic[draw, angle radius=4.5mm, angle eccentricity=1.55,
+           font=\footnotesize, "$\alpha$"]{angle=A--O--B};
+    \end{tikzpicture}
+    \caption{oblique primitive}
+  \end{subfigure}\hfill\mbox{}
+  %
+\end{figure}
+\end{document}

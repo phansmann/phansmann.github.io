@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+\centering
+\tikzset{
+    sedge/.style={line width=0.5pt},
+    hedge/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    csatom/.style={circle, fill=maincolor, inner sep=0pt, minimum size=5pt},
+    clatom/.style={circle, draw=maincolor, fill=white, inner sep=0pt, minimum size=5pt, line width=0.4pt},
+    basisvec/.style={-{Stealth[length=4pt]}, line width=0.6pt, maincolor},
+    bondline/.style={line width=0.3pt, black!50},
+    cubeedge/.style={line width=0.5pt},
+    cubehide/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    naatom/.style={circle, fill=maincolor, inner sep=0pt, minimum size=4pt},
+    clatom2/.style={circle, draw=maincolor, fill=white, inner sep=0pt, minimum size=4pt, line width=0.4pt},
+  }%
+\begin{tikzpicture}[scale=1]
+      % CsCl: simple cubic with 2-atom basis
+      % Cube edges (oblique projection)
+      \draw[sedge] (0.0000,0.0000) -- (1.6000,0.0000);
+      \draw[sedge] (1.6000,0.0000) -- (1.6000,1.6000);
+      \draw[sedge] (1.6000,1.6000) -- (0.0000,1.6000);
+      \draw[sedge] (0.0000,1.6000) -- (0.0000,0.0000);
+      \draw[hedge] (0.6720,0.4480) -- (2.2720,0.4480);
+      \draw[sedge] (2.2720,0.4480) -- (2.2720,2.0480);
+      \draw[sedge] (2.2720,2.0480) -- (0.6720,2.0480);
+      \draw[hedge] (0.6720,2.0480) -- (0.6720,0.4480);
+      \draw[hedge] (0.0000,0.0000) -- (0.6720,0.4480);
+      \draw[sedge] (0.0000,1.6000) -- (0.6720,2.0480);
+      \draw[sedge] (1.6000,0.0000) -- (2.2720,0.4480);
+      \draw[sedge] (1.6000,1.6000) -- (2.2720,2.0480);
+      % Atoms (back to front)
+      \node[csatom] at (1.6000,1.6000) {};
+      \node[csatom] at (1.6000,0.0000) {};
+      \node[csatom] at (0.0000,1.6000) {};
+      \node[csatom] at (0.0000,0.0000) {};
+      \node[clatom] at (1.1360,1.0240) {};
+      \node[csatom] at (2.2720,2.0480) {};
+      \node[csatom] at (2.2720,0.4480) {};
+      \node[csatom] at (0.6720,2.0480) {};
+      \node[csatom] at (0.6720,0.4480) {};
+      % Legend
+      \node[csatom, label={[font=\scriptsize]right:Cs}] at (0.0,-0.5) {};
+      \node[clatom, label={[font=\scriptsize]right:Cl}] at (1.2,-0.5) {};
+    \end{tikzpicture}
+\end{figure}
+\end{document}

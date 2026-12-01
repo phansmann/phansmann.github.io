@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  \tikzset{
+    cubeedgeD/.style={line width=0.5pt},
+    cubehideD/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    bondlineD/.style={line width=0.3pt, black!50},
+    diaatom/.style={circle, fill=maincolor, inner sep=0pt, minimum size=4.5pt},
+    znatom/.style={circle, fill=maincolor, inner sep=0pt, minimum size=4.5pt},
+    satom/.style={circle, draw=maincolor, fill=white, inner sep=0pt, minimum size=4.5pt, line width=0.4pt},
+  }%
+  %
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      % Diamond: fcc + (1/4,1/4,1/4) basis, all atoms identical
+      % Cube edges
+      \draw[cubeedgeD] (0.0000,0.0000) -- (1.8000,0.0000);
+      \draw[cubeedgeD] (1.8000,0.0000) -- (1.8000,1.8000);
+      \draw[cubeedgeD] (1.8000,1.8000) -- (0.0000,1.8000);
+      \draw[cubeedgeD] (0.0000,1.8000) -- (0.0000,0.0000);
+      \draw[cubehideD] (0.7560,0.5040) -- (2.5560,0.5040);
+      \draw[cubeedgeD] (2.5560,0.5040) -- (2.5560,2.3040);
+      \draw[cubeedgeD] (2.5560,2.3040) -- (0.7560,2.3040);
+      \draw[cubehideD] (0.7560,2.3040) -- (0.7560,0.5040);
+      \draw[cubehideD] (0.0000,0.0000) -- (0.7560,0.5040);
+      \draw[cubeedgeD] (0.0000,1.8000) -- (0.7560,2.3040);
+      \draw[cubeedgeD] (1.8000,0.0000) -- (2.5560,0.5040);
+      \draw[cubeedgeD] (1.8000,1.8000) -- (2.5560,2.3040);
+      % Tetrahedral bonds
+      \draw[bondlineD] (0.0000,0.0000) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.9000,0.9000) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.9000,0.9000) -- (1.5390,1.4760);
+      \draw[bondlineD] (1.2780,0.2520) -- (0.6390,0.5760);
+      \draw[bondlineD] (1.2780,0.2520) -- (1.9170,0.8280);
+      \draw[bondlineD] (0.3780,1.1520) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.3780,1.1520) -- (1.0170,1.7280);
+      \draw[bondlineD] (1.5390,1.4760) -- (1.2780,2.0520);
+      \draw[bondlineD] (1.5390,1.4760) -- (2.1780,1.1520);
+      \draw[bondlineD] (1.5390,1.4760) -- (1.8000,1.8000);
+      \draw[bondlineD] (1.9170,0.8280) -- (1.6560,1.4040);
+      \draw[bondlineD] (1.9170,0.8280) -- (2.1780,1.1520);
+      \draw[bondlineD] (1.9170,0.8280) -- (2.5560,0.5040);
+      \draw[bondlineD] (1.0170,1.7280) -- (1.6560,1.4040);
+      \draw[bondlineD] (1.0170,1.7280) -- (1.2780,2.0520);
+      \draw[bondlineD] (1.0170,1.7280) -- (0.7560,2.3040);
+      % Atoms (back to front)
+      % z=1 face (back corners + face centre)
+      \node[diaatom] at (0.7560,0.5040) {};
+      \node[diaatom] at (2.5560,0.5040) {};
+      \node[diaatom] at (0.7560,2.3040) {};
+      \node[diaatom] at (2.5560,2.3040) {};
+      \node[diaatom] at (1.6560,1.4040) {};
+      % z=3/4 shifted sublattice
+      \node[diaatom] at (1.9170,0.8280) {};
+      \node[diaatom] at (1.0170,1.7280) {};
+      % z=1/2 face centres (side faces)
+      \node[diaatom] at (1.2780,0.2520) {};
+      \node[diaatom] at (0.3780,1.1520) {};
+      \node[diaatom] at (2.1780,1.1520) {};
+      \node[diaatom] at (1.2780,2.0520) {};
+      % z=1/4 shifted sublattice
+      \node[diaatom] at (0.6390,0.5760) {};
+      \node[diaatom] at (1.5390,1.4760) {};
+      % z=0 face (front corners + face centre)
+      \node[diaatom] at (0.0000,0.0000) {};
+      \node[diaatom] at (1.8000,0.0000) {};
+      \node[diaatom] at (0.0000,1.8000) {};
+      \node[diaatom] at (1.8000,1.8000) {};
+      \node[diaatom] at (0.9000,0.9000) {};
+      % Legend
+      \node[diaatom, label={[font=\scriptsize]right:C}] at (0.0,-0.5) {};
+    \end{tikzpicture}
+    \caption{Diamond}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.46\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1]
+      % Zinc blende: same geometry, two species
+      % Cube edges
+      \draw[cubeedgeD] (0.0000,0.0000) -- (1.8000,0.0000);
+      \draw[cubeedgeD] (1.8000,0.0000) -- (1.8000,1.8000);
+      \draw[cubeedgeD] (1.8000,1.8000) -- (0.0000,1.8000);
+      \draw[cubeedgeD] (0.0000,1.8000) -- (0.0000,0.0000);
+      \draw[cubehideD] (0.7560,0.5040) -- (2.5560,0.5040);
+      \draw[cubeedgeD] (2.5560,0.5040) -- (2.5560,2.3040);
+      \draw[cubeedgeD] (2.5560,2.3040) -- (0.7560,2.3040);
+      \draw[cubehideD] (0.7560,2.3040) -- (0.7560,0.5040);
+      \draw[cubehideD] (0.0000,0.0000) -- (0.7560,0.5040);
+      \draw[cubeedgeD] (0.0000,1.8000) -- (0.7560,2.3040);
+      \draw[cubeedgeD] (1.8000,0.0000) -- (2.5560,0.5040);
+      \draw[cubeedgeD] (1.8000,1.8000) -- (2.5560,2.3040);
+      % Tetrahedral bonds
+      \draw[bondlineD] (0.0000,0.0000) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.9000,0.9000) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.9000,0.9000) -- (1.5390,1.4760);
+      \draw[bondlineD] (1.2780,0.2520) -- (0.6390,0.5760);
+      \draw[bondlineD] (1.2780,0.2520) -- (1.9170,0.8280);
+      \draw[bondlineD] (0.3780,1.1520) -- (0.6390,0.5760);
+      \draw[bondlineD] (0.3780,1.1520) -- (1.0170,1.7280);
+      \draw[bondlineD] (1.5390,1.4760) -- (1.2780,2.0520);
+      \draw[bondlineD] (1.5390,1.4760) -- (2.1780,1.1520);
+      \draw[bondlineD] (1.5390,1.4760) -- (1.8000,1.8000);
+      \draw[bondlineD] (1.9170,0.8280) -- (1.6560,1.4040);
+      \draw[bondlineD] (1.9170,0.8280) -- (2.1780,1.1520);
+      \draw[bondlineD] (1.9170,0.8280) -- (2.5560,0.5040);
+      \draw[bondlineD] (1.0170,1.7280) -- (1.6560,1.4040);
+      \draw[bondlineD] (1.0170,1.7280) -- (1.2780,2.0520);
+      \draw[bondlineD] (1.0170,1.7280) -- (0.7560,2.3040);
+      % Atoms: Zn (fcc sublattice, filled) and S (shifted sublattice, open)
+      % z=1 face (back corners + face centre) — Zn
+      \node[znatom] at (0.7560,0.5040) {};
+      \node[znatom] at (2.5560,0.5040) {};
+      \node[znatom] at (0.7560,2.3040) {};
+      \node[znatom] at (2.5560,2.3040) {};
+      \node[znatom] at (1.6560,1.4040) {};
+      % z=3/4 shifted sublattice — S
+      \node[satom] at (1.9170,0.8280) {};
+      \node[satom] at (1.0170,1.7280) {};
+      % z=1/2 face centres (side faces) — Zn
+      \node[znatom] at (1.2780,0.2520) {};
+      \node[znatom] at (0.3780,1.1520) {};
+      \node[znatom] at (2.1780,1.1520) {};
+      \node[znatom] at (1.2780,2.0520) {};
+      % z=1/4 shifted sublattice — S
+      \node[satom] at (0.6390,0.5760) {};
+      \node[satom] at (1.5390,1.4760) {};
+      % z=0 face (front corners + face centre) — Zn
+      \node[znatom] at (0.0000,0.0000) {};
+      \node[znatom] at (1.8000,0.0000) {};
+      \node[znatom] at (0.0000,1.8000) {};
+      \node[znatom] at (1.8000,1.8000) {};
+      \node[znatom] at (0.9000,0.9000) {};
+      % Legend
+      \node[znatom, label={[font=\scriptsize]right:Zn}] at (0.0,-0.5) {};
+      \node[satom, label={[font=\scriptsize]right:S}] at (1.2,-0.5) {};
+    \end{tikzpicture}
+    \caption{Zinc blende}
+  \end{subfigure}
+\end{figure}
+\end{document}

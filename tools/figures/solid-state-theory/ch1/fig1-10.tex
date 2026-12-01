@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  \tikzset{
+    sedgeBZ/.style={line width=0.5pt},
+    hedgeBZ/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    bzlabel/.style={font=\footnotesize, text=maincolor},
+  }%
+  %
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+      % sc BZ: cube centred at origin
+      \draw[sedgeBZ] (-0.8520,-0.7680) -- (0.3480,-0.7680);
+      \draw[sedgeBZ] (0.3480,-0.7680) -- (0.3480,0.4320);
+      \draw[sedgeBZ] (0.3480,0.4320) -- (-0.8520,0.4320);
+      \draw[sedgeBZ] (-0.8520,0.4320) -- (-0.8520,-0.7680);
+      \draw[hedgeBZ] (-0.3480,-0.4320) -- (0.8520,-0.4320);
+      \draw[sedgeBZ] (0.8520,-0.4320) -- (0.8520,0.7680);
+      \draw[sedgeBZ] (0.8520,0.7680) -- (-0.3480,0.7680);
+      \draw[hedgeBZ] (-0.3480,0.7680) -- (-0.3480,-0.4320);
+      \draw[hedgeBZ] (-0.8520,-0.7680) -- (-0.3480,-0.4320);
+      \draw[sedgeBZ] (-0.8520,0.4320) -- (-0.3480,0.7680);
+      \draw[sedgeBZ] (0.3480,-0.7680) -- (0.8520,-0.4320);
+      \draw[sedgeBZ] (0.3480,0.4320) -- (0.8520,0.7680);
+      % Labels
+      \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
+      \node[bzlabel] at (0.6000,0.0000) {$X$};
+      \node[bzlabel] at (0.6000,0.6000) {$M$};
+      \node[bzlabel] at (0.8520,0.7680) [above right=-1pt] {$R$};
+    \end{tikzpicture}
+    \caption{sc}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.33\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+      % fcc BZ: truncated octahedron
+      \draw[hedgeBZ] (-0.4620,-0.8580) -- (-0.2310,-1.2540);
+      \draw[hedgeBZ] (-0.4620,-0.8580) -- (-1.0120,-0.3080);
+      \draw[hedgeBZ] (-0.4620,-0.8580) -- (0.0880,-0.3080);
+      \draw[sedgeBZ] (0.4620,-0.2420) -- (0.2310,-0.9460);
+      \draw[sedgeBZ] (0.4620,-0.2420) -- (-0.0880,0.3080);
+      \draw[sedgeBZ] (0.4620,-0.2420) -- (1.0120,0.3080);
+      \draw[hedgeBZ] (-0.4620,0.2420) -- (-0.2310,0.9460);
+      \draw[hedgeBZ] (-0.4620,0.2420) -- (-1.0120,-0.3080);
+      \draw[hedgeBZ] (-0.4620,0.2420) -- (0.0880,-0.3080);
+      \draw[sedgeBZ] (0.4620,0.8580) -- (0.2310,1.2540);
+      \draw[sedgeBZ] (0.4620,0.8580) -- (-0.0880,0.3080);
+      \draw[sedgeBZ] (0.4620,0.8580) -- (1.0120,0.3080);
+      \draw[sedgeBZ] (-0.2310,-1.2540) -- (-0.5500,-1.1000);
+      \draw[sedgeBZ] (-0.2310,-1.2540) -- (0.5500,-1.1000);
+      \draw[hedgeBZ] (-0.2310,0.9460) -- (-0.5500,1.1000);
+      \draw[hedgeBZ] (-0.2310,0.9460) -- (0.5500,1.1000);
+      \draw[sedgeBZ] (0.2310,-0.9460) -- (-0.5500,-1.1000);
+      \draw[sedgeBZ] (0.2310,-0.9460) -- (0.5500,-1.1000);
+      \draw[sedgeBZ] (0.2310,1.2540) -- (-0.5500,1.1000);
+      \draw[sedgeBZ] (0.2310,1.2540) -- (0.5500,1.1000);
+      \draw[hedgeBZ] (-1.0120,-0.3080) -- (-1.3310,-0.1540);
+      \draw[sedgeBZ] (-0.0880,0.3080) -- (-0.8690,0.1540);
+      \draw[hedgeBZ] (0.0880,-0.3080) -- (0.8690,-0.1540);
+      \draw[sedgeBZ] (1.0120,0.3080) -- (1.3310,0.1540);
+      \draw[sedgeBZ] (-1.3310,-0.1540) -- (-1.1000,-0.5500);
+      \draw[sedgeBZ] (-1.3310,-0.1540) -- (-1.1000,0.5500);
+      \draw[hedgeBZ] (0.8690,-0.1540) -- (1.1000,-0.5500);
+      \draw[hedgeBZ] (0.8690,-0.1540) -- (1.1000,0.5500);
+      \draw[sedgeBZ] (-0.8690,0.1540) -- (-1.1000,-0.5500);
+      \draw[sedgeBZ] (-0.8690,0.1540) -- (-1.1000,0.5500);
+      \draw[sedgeBZ] (1.3310,0.1540) -- (1.1000,-0.5500);
+      \draw[sedgeBZ] (1.3310,0.1540) -- (1.1000,0.5500);
+      \draw[sedgeBZ] (-0.5500,-1.1000) -- (-1.1000,-0.5500);
+      \draw[sedgeBZ] (-0.5500,1.1000) -- (-1.1000,0.5500);
+      \draw[sedgeBZ] (0.5500,-1.1000) -- (1.1000,-0.5500);
+      \draw[sedgeBZ] (0.5500,1.1000) -- (1.1000,0.5500);
+      % Labels
+      \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
+      \node[bzlabel] at (1.15,0.0000) [right=-1pt] {$X$};
+      \node[bzlabel] at (0.78,0.70) [above right=-2pt] {$L$};
+      \node[bzlabel] at (1.1000,0.5500) [right=-1pt] {$W$};
+      \node[bzlabel] at (0.90,0.90) [above=-1pt] {$K$};
+    \end{tikzpicture}
+    \caption{fcc}
+  \end{subfigure}\hfill
+  %
+  \begin{subfigure}[t]{0.30\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+      % bcc BZ: rhombic dodecahedron
+      \draw[sedgeBZ] (-0.7810,-0.7040) -- (-1.1000,0.0000);
+      \draw[sedgeBZ] (-0.7810,-0.7040) -- (0.0000,-1.1000);
+      \draw[hedgeBZ] (-0.7810,-0.7040) -- (-0.4620,-0.3080);
+      \draw[sedgeBZ] (-0.3190,-0.3960) -- (-1.1000,0.0000);
+      \draw[sedgeBZ] (-0.3190,-0.3960) -- (0.0000,-1.1000);
+      \draw[sedgeBZ] (-0.3190,-0.3960) -- (0.4620,0.3080);
+      \draw[sedgeBZ] (-0.7810,0.3960) -- (-1.1000,0.0000);
+      \draw[sedgeBZ] (-0.7810,0.3960) -- (0.0000,1.1000);
+      \draw[hedgeBZ] (-0.7810,0.3960) -- (-0.4620,-0.3080);
+      \draw[sedgeBZ] (-0.3190,0.7040) -- (-1.1000,0.0000);
+      \draw[sedgeBZ] (-0.3190,0.7040) -- (0.0000,1.1000);
+      \draw[sedgeBZ] (-0.3190,0.7040) -- (0.4620,0.3080);
+      \draw[hedgeBZ] (0.3190,-0.7040) -- (1.1000,0.0000);
+      \draw[hedgeBZ] (0.3190,-0.7040) -- (0.0000,-1.1000);
+      \draw[hedgeBZ] (0.3190,-0.7040) -- (-0.4620,-0.3080);
+      \draw[sedgeBZ] (0.7810,-0.3960) -- (1.1000,0.0000);
+      \draw[sedgeBZ] (0.7810,-0.3960) -- (0.0000,-1.1000);
+      \draw[sedgeBZ] (0.7810,-0.3960) -- (0.4620,0.3080);
+      \draw[hedgeBZ] (0.3190,0.3960) -- (1.1000,0.0000);
+      \draw[hedgeBZ] (0.3190,0.3960) -- (0.0000,1.1000);
+      \draw[hedgeBZ] (0.3190,0.3960) -- (-0.4620,-0.3080);
+      \draw[sedgeBZ] (0.7810,0.7040) -- (1.1000,0.0000);
+      \draw[sedgeBZ] (0.7810,0.7040) -- (0.0000,1.1000);
+      \draw[sedgeBZ] (0.7810,0.7040) -- (0.4620,0.3080);
+      % Labels
+      \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
+      \node[bzlabel] at (0.55,0.55) [above right=-2pt] {$N$};
+      \node[bzlabel] at (0.7810,0.7040) [above right=-1pt] {$P$};
+      \node[bzlabel] at (1.1000,0.0000) [right=-1pt] {$H$};
+    \end{tikzpicture}
+    \caption{bcc}
+  \end{subfigure}
+\end{figure}
+\end{document}

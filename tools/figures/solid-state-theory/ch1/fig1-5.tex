@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm]{geometry}
+\usepackage[usenames,svgnames,table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,math,backgrounds,calc,angles,quotes}
+\usepackage{caption}
+\usepackage{subcaption}
+\renewcommand\thesubfigure{\alph{subfigure}}
+\DeclareCaptionLabelFormat{subcustom}{\textbf{\textcolor{maincolor}{(#2)}}}
+\captionsetup[sub]{labelformat=subcustom}
+\input{Colors.tex}% from the notes folder (TEXINPUTS)
+\pagestyle{empty}
+\newcommand{\cell}[6]{% standard parallelepiped; hidden vertex = pB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](p0)--(pB)--(pAB);\draw[hedge](pB)--(pBC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](pC)--(pBC)--(pABC)--(pAC);
+  \draw[sedge](pA)--(pAB)--(pABC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\newcommand{\cellhex}[6]{% hexagonal cell; hidden vertex = pAB
+  \coordinate(p0)at(0,0);\coordinate(pA)at(#1,#2);
+  \coordinate(pB)at(#3,#4);\coordinate(pC)at(#5,#6);
+  \coordinate(pAB)at($(pA)+(pB)$);\coordinate(pAC)at($(pA)+(pC)$);
+  \coordinate(pBC)at($(pB)+(pC)$);\coordinate(pABC)at($(pAB)+(pC)$);
+  \draw[hedge](pA)--(pAB)--(pB);\draw[hedge](pAB)--(pABC);
+  \draw[sedge](p0)--(pA)--(pAC)--(pC)--cycle;
+  \draw[sedge](p0)--(pB)--(pBC)--(pC);
+  \draw[sedge](pAC)--(pABC)--(pBC);
+  \foreach\v in{p0,pA,pB,pC,pAB,pAC,pBC,pABC}\node[cdot]at(\v){};%
+}
+\begin{document}
+\begin{figure}[h]
+  \centering
+  \tikzset{
+    cdot/.style={circle, fill=black, inner sep=0pt, minimum size=2.5pt},
+    sedge/.style={line width=0.4pt},
+    hedge/.style={line width=0.4pt, dashed, dash pattern=on 1.8pt off 1.2pt},
+    clabel/.style={font=\footnotesize, anchor=north},
+  }%
+  \begin{tikzpicture}
+    % 4 columns x 4 rows; high symmetry -> low symmetry
+    % Col x: 0, 3.0, 6.0, 9.0 | Row y: 0, -2.8, -5.6, -8.4
+    %
+    % --- Row 0: cubic P, cubic I, cubic F, tetragonal P ---
+    \begin{scope}[shift={(0,0)}]
+      \cell{0.85}{0}{0.38}{0.24}{0}{0.85}
+      \node[clabel] at (0.6,-0.15) {cubic P};
+    \end{scope}
+    \begin{scope}[shift={(3.0,0)}]
+      \cell{0.85}{0}{0.38}{0.24}{0}{0.85}
+      \node[cdot] at ($(p0)!0.5!(pABC)$) {};
+      \node[clabel] at (0.6,-0.15) {cubic I};
+    \end{scope}
+    \begin{scope}[shift={(6.0,0)}]
+      \cell{0.85}{0}{0.38}{0.24}{0}{0.85}
+      \node[cdot] at ($(p0)!0.5!(pAB)$) {};
+      \node[cdot] at ($(pC)!0.5!(pABC)$) {};
+      \node[cdot] at ($(p0)!0.5!(pAC)$) {};
+      \node[cdot] at ($(pB)!0.5!(pABC)$) {};
+      \node[cdot] at ($(p0)!0.5!(pBC)$) {};
+      \node[cdot] at ($(pA)!0.5!(pABC)$) {};
+      \node[clabel] at (0.6,-0.15) {cubic F};
+    \end{scope}
+    \begin{scope}[shift={(9.0,0)}]
+      \cell{0.70}{0}{0.31}{0.20}{0}{1.05}
+      \node[clabel] at (0.5,-0.15) {tetra P};
+    \end{scope}
+    %
+    % --- Row 1: tetragonal I, orthorhombic P, C, I ---
+    \begin{scope}[shift={(0,-2.8)}]
+      \cell{0.70}{0}{0.31}{0.20}{0}{1.05}
+      \node[cdot] at ($(p0)!0.5!(pABC)$) {};
+      \node[clabel] at (0.5,-0.15) {tetra I};
+    \end{scope}
+    \begin{scope}[shift={(3.0,-2.8)}]
+      \cell{0.95}{0}{0.35}{0.22}{0}{0.65}
+      \node[clabel] at (0.65,-0.15) {ortho P};
+    \end{scope}
+    \begin{scope}[shift={(6.0,-2.8)}]
+      \cell{0.95}{0}{0.35}{0.22}{0}{0.65}
+      \node[cdot] at ($(p0)!0.5!(pAB)$) {};
+      \node[cdot] at ($(pC)!0.5!(pABC)$) {};
+      \node[clabel] at (0.65,-0.15) {ortho C};
+    \end{scope}
+    \begin{scope}[shift={(9.0,-2.8)}]
+      \cell{0.95}{0}{0.35}{0.22}{0}{0.65}
+      \node[cdot] at ($(p0)!0.5!(pABC)$) {};
+      \node[clabel] at (0.65,-0.15) {ortho I};
+    \end{scope}
+    %
+    % --- Row 2: orthorhombic F, rhombohedral P, hexagonal P, monoclinic P ---
+    \begin{scope}[shift={(0,-5.6)}]
+      \cell{0.95}{0}{0.35}{0.22}{0}{0.65}
+      \node[cdot] at ($(p0)!0.5!(pAB)$) {};
+      \node[cdot] at ($(pC)!0.5!(pABC)$) {};
+      \node[cdot] at ($(p0)!0.5!(pAC)$) {};
+      \node[cdot] at ($(pB)!0.5!(pABC)$) {};
+      \node[cdot] at ($(p0)!0.5!(pBC)$) {};
+      \node[cdot] at ($(pA)!0.5!(pABC)$) {};
+      \node[clabel] at (0.65,-0.15) {ortho F};
+    \end{scope}
+    \begin{scope}[shift={(3.0,-5.6)}]
+      \cell{0.85}{0}{0.50}{0.30}{0.15}{0.85}
+      \node[clabel] at (0.75,-0.15) {rhombo P};
+    \end{scope}
+    \begin{scope}[shift={(6.25,-5.6)}]
+      \cellhex{0.75}{0}{-0.25}{0.45}{0}{1.10}
+      \node[clabel] at (0.25,-0.15) {hex P};
+    \end{scope}
+    \begin{scope}[shift={(9.0,-5.6)}]
+      \cell{0.90}{0}{0.35}{0.22}{0.20}{0.85}
+      \node[clabel] at (0.73,-0.15) {mono P};
+    \end{scope}
+    %
+    % --- Row 3: monoclinic C, triclinic P ---
+    \begin{scope}[shift={(0,-8.4)}]
+      \cell{0.90}{0}{0.35}{0.22}{0.20}{0.85}
+      \node[cdot] at ($(p0)!0.5!(pAB)$) {};
+      \node[cdot] at ($(pC)!0.5!(pABC)$) {};
+      \node[clabel] at (0.63,-0.15) {mono C};
+    \end{scope}
+    \begin{scope}[shift={(3.0,-8.4)}]
+      \cell{0.90}{0}{0.45}{0.28}{0.18}{0.78}
+      \node[clabel] at (0.77,-0.15) {tricl P};
+    \end{scope}
+  \end{tikzpicture}
+\end{figure}
+\end{document}
