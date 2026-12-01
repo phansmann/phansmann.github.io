@@ -1,5 +1,5 @@
 ---
-title: "The Born–Oppenheimer Approximation I: the exact nuclear equations"
+title: "The Born-Oppenheimer Approximation I: the exact nuclear equations"
 section: "2.2"
 description: "The electronic problem at frozen nuclei, the expansion of the full wavefunction in electronic eigenstates, and the exact coupled equations for the nuclear wavefunctions."
 minutes: 25
@@ -28,7 +28,7 @@ $$
 
 for the full collection of nuclear and electronic coordinates, respectively.
 
-The defining feature of $H_0$ is that the nuclear positions $\{\vb R\}$ enter only through the potentials $V_{K\text{-}K}$ and $V_{e\text{-}K}$ — never through derivatives $\nabla_{\vb R_k}$. In other words, with respect to the nuclear coordinates $H_0$ is purely *multiplicative*. If we provisionally drop $T_K$ altogether (the leading order in our expansion in $m/M_k$), the Schrödinger equation associated with $H_0$ is a differential equation in the electronic coordinates $\{\vb r\}$ *alone*; the nuclear coordinates appear only as **parameters**. Physically, $H_0$ describes $N_e$ interacting electrons moving in the **static potential** of an arbitrary, but **frozen**, configuration of nuclei.
+The defining feature of $H_0$ is that the nuclear positions $\{\vb R\}$ enter only through the potentials $V_{K\text{-}K}$ and $V_{e\text{-}K}$, never through derivatives $\nabla_{\vb R_k}$. In other words, with respect to the nuclear coordinates $H_0$ is purely *multiplicative*. If we provisionally drop $T_K$ altogether (the leading order in our expansion in $m/M_k$), the Schrödinger equation associated with $H_0$ is a differential equation in the electronic coordinates $\{\vb r\}$ *alone*; the nuclear coordinates appear only as **parameters**. Physically, $H_0$ describes $N_e$ interacting electrons moving in the **static potential** of an arbitrary, but **frozen**, configuration of nuclei.
 
 ## 2.2.1 The electronic problem at fixed nuclei
 
@@ -69,7 +69,7 @@ $$
 \end{align}
 $$
 
-The functions $\chi_\alpha(\{\vb R\})$ play the role of **nuclear wavefunctions**, one for each electronic channel $\alpha$. They are not just numbers: they carry all the information about the nuclear motion. The expansion (2.16) is, at this stage, exact — we have not yet made any approximation. Inserting it into (2.15) and using $H = H_0 + T_K$ together with (2.13) we obtain
+The functions $\chi_\alpha(\{\vb R\})$ play the role of **nuclear wavefunctions**, one for each electronic channel $\alpha$. They are not just numbers: they carry all the information about the nuclear motion. The expansion (2.16) is, at this stage, exact: we have not yet made any approximation. Inserting it into (2.15) and using $H = H_0 + T_K$ together with (2.13) we obtain
 
 $$
 \begin{align}
@@ -87,7 +87,7 @@ T_K \;=\; -\,\sum_{k} \frac{\hbar^{2}}{2 M_k}\,\nabla^{2}_{\vb R_k} \tag{2.18}
 \end{align}
 $$
 
-is a *differential operator* acting on the nuclear coordinates and that — crucially — the electronic basis functions $\phi_\alpha(\{\vb r\};\{\vb R\})$ themselves depend parametrically on $\{\vb R\}$. The action of $T_K$ in (2.17) therefore generates derivatives of the $\phi_\alpha$ as well, by the product rule. The price we will have to pay for the convenient expansion (2.16) is precisely these “geometric” derivative terms, which couple different electronic channels $\alpha$ to one another through the nuclear motion.
+is a *differential operator* acting on the nuclear coordinates and that, crucially, the electronic basis functions $\phi_\alpha(\{\vb r\};\{\vb R\})$ themselves depend parametrically on $\{\vb R\}$. The action of $T_K$ in (2.17) therefore generates derivatives of the $\phi_\alpha$ as well, by the product rule. The price we will have to pay for the convenient expansion (2.16) is precisely these “geometric” derivative terms, which couple different electronic channels $\alpha$ to one another through the nuclear motion.
 
 ## 2.2.3 Deriving the coupled nuclear equations
 
@@ -136,7 +136,7 @@ $$
 
 Note the operator-valued character of the second term in (2.22): the trailing $\nabla_{\vb R_k}$ acts on whatever stands to the right, i.e. on $\chi_\alpha(\{\vb R\})$ when (2.21) is evaluated.
 
-Equation (2.21) is still *exact* — no approximation has been made. It is a set of *coupled differential equations* for the nuclear wavefunctions $\{\chi_\beta(\{\vb R\})\}$, one for each electronic channel $\beta$. The coupling between different channels is mediated entirely by $A_{\beta\alpha}$.
+Equation (2.21) is still *exact*: no approximation has been made. It is a set of *coupled differential equations* for the nuclear wavefunctions $\{\chi_\beta(\{\vb R\})\}$, one for each electronic channel $\beta$. The coupling between different channels is mediated entirely by $A_{\beta\alpha}$.
 
 ## References
 

@@ -5,7 +5,7 @@ description: "The many-electron ground state of non-interacting electrons, the F
 minutes: 12
 weight: 70
 ---
-So far we have studied the single-particle eigenstates of $H$. We now return to the full $N_e$-electron problem — still *non-interacting* — and ask how the electrons fill the available bands.
+So far we have studied the single-particle eigenstates of $H$. We now return to the full $N_e$-electron problem, still *non-interacting*, and ask how the electrons fill the available bands.
 
 ## 4.5.1 The many-electron ground state
 
@@ -27,7 +27,7 @@ n_{n\vb k\sigma} \;\in\; \{0,\, 1\} . \tag{4.59}
 \end{align}
 $$
 
-The many-body eigenstates of $\mathcal H$ are uniquely specified by the set of occupation numbers $\{n_{n\vb k\sigma}\}$ (Slater determinants — see [Chapter 5](../../05-electron-electron-interaction/) for a systematic treatment). The total energy is simply
+The many-body eigenstates of $\mathcal H$ are uniquely specified by the set of occupation numbers $\{n_{n\vb k\sigma}\}$ (Slater determinants, see [Chapter 5](../../05-electron-electron-interaction/) for a systematic treatment). The total energy is simply
 
 $$
 \begin{align}
@@ -47,13 +47,13 @@ $$
 \end{align}
 $$
 
-Because of the spin degeneracy (and assuming no spin–orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $N_{\mathrm{at}}$ atoms and each atom contributes $Z_e'$ valence electrons, then $N_e = Z_e' N_{\mathrm{at}} N$, and one fills $Z_e' N_{\mathrm{at}}/2$ bands per spin direction.
+Because of the spin degeneracy (and assuming no spin-orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $N_{\mathrm{at}}$ atoms and each atom contributes $Z_e'$ valence electrons, then $N_e = Z_e' N_{\mathrm{at}} N$, and one fills $Z_e' N_{\mathrm{at}}/2$ bands per spin direction.
 
 ## 4.5.3 Metals, semiconductors, and insulators
 
 There are two qualitatively different scenarios:
 
-1. **$E_F$ lies inside a band gap.** All bands below the gap are completely filled; all bands above are completely empty. An infinitesimal electric field cannot excite electrons across the gap, so the system is insulating at $T = 0$. If the gap $\Delta$ is small ($\Delta \lesssim 2$ eV), thermal excitation at room temperature promotes a small but relevant number of carriers into the conduction band — this is a **semiconductor**. If $\Delta \gtrsim 4$ eV, the material is an **insulator**.
+1. **$E_F$ lies inside a band gap.** All bands below the gap are completely filled; all bands above are completely empty. An infinitesimal electric field cannot excite electrons across the gap, so the system is insulating at $T = 0$. If the gap $\Delta$ is small ($\Delta \lesssim 2$ eV), thermal excitation at room temperature promotes a small but relevant number of carriers into the conduction band: this is a **semiconductor**. If $\Delta \gtrsim 4$ eV, the material is an **insulator**.
 
 2. **$E_F$ lies inside a band (or bands overlap at $E_F$).** The highest occupied band is only partially filled. There are empty states at energies infinitesimally above the occupied states, so an arbitrarily weak electric field can accelerate electrons and create a current. The system is a **metal**.
 

@@ -5,7 +5,7 @@ description: "Reciprocal basis vectors and the reciprocal lattice, the first Bri
 minutes: 25
 weight: 40
 ---
-To every Bravais lattice we can associate a second lattice – its **reciprocal lattice** – which lives in $k$-space (momentum space) and which will be the natural arena for almost everything we do later (band structures, phonon dispersions, scattering experiments, $\ldots$).
+To every Bravais lattice we can associate a second lattice, its **reciprocal lattice**, which lives in $k$-space (momentum space) and which will be the natural arena for almost everything we do later (band structures, phonon dispersions, scattering experiments, $\ldots$).
 
 ## 1.2.1 Definition via dual basis vectors
 
@@ -45,7 +45,7 @@ $$
 
 ## 1.2.2 Geometric meaning: lattice planes and Miller indices
 
-The reciprocal lattice vectors are not only an algebraic device – they have a direct geometric interpretation in real space. Consider a family of *parallel lattice planes* in the Bravais lattice, separated by a distance $d$, and let $\hat{\vb n}$ be the unit normal to these planes. We claim that to every such family there corresponds a reciprocal lattice vector
+The reciprocal lattice vectors are not only an algebraic device: they have a direct geometric interpretation in real space. Consider a family of *parallel lattice planes* in the Bravais lattice, separated by a distance $d$, and let $\hat{\vb n}$ be the unit normal to these planes. We claim that to every such family there corresponds a reciprocal lattice vector
 
 $$
 \vb G \;=\; \frac{2\pi}{d}\,\hat{\vb n}. \tag{1.12}
@@ -63,7 +63,7 @@ $$
 \vb G\cdot(\vb R_1-\vb R_2) \;=\; \frac{2\pi}{d}\cdot \ell d \;=\; 2\pi\,\ell . \tag{1.14}
 $$
 
-Since the origin can always be taken to lie in one of the planes, this gives $\vb G\cdot \vb R = 2\pi\ell$ for every lattice point $\vb R$ – i.e. exactly the property Eq. (1.10) that characterises a reciprocal lattice vector. So $\vb G = (2\pi/d)\hat{\vb n}$ is indeed a reciprocal lattice vector.
+Since the origin can always be taken to lie in one of the planes, this gives $\vb G\cdot \vb R = 2\pi\ell$ for every lattice point $\vb R$, i.e. exactly the property Eq. (1.10) that characterises a reciprocal lattice vector. So $\vb G = (2\pi/d)\hat{\vb n}$ is indeed a reciprocal lattice vector.
 
 **Miller indices.** The shortest reciprocal lattice vector associated with a given family of lattice planes has the form
 

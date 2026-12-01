@@ -5,7 +5,7 @@ description: "Fourier series of lattice-periodic functions over reciprocal latti
 minutes: 25
 weight: 50
 ---
-Many physical quantities in a crystal – the effective single-particle potential $V(\vb r)$ seen by an electron, the electron density $\rho(\vb r)$, the local magnetization, etc. – inherit the symmetry of the underlying lattice. They satisfy
+Many physical quantities in a crystal (the effective single-particle potential $V(\vb r)$ seen by an electron, the electron density $\rho(\vb r)$, the local magnetization, etc.) inherit the symmetry of the underlying lattice. They satisfy
 
 $$
 f(\vb r) \;=\; f(\vb r + \vb R)\qquad\text{for all } \vb R \in\text{Bravais lattice}. \tag{1.16}

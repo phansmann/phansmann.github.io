@@ -5,7 +5,7 @@ description: "Bands from atomic orbitals: the overlap matrix and the generalised
 minutes: 25
 weight: 60
 ---
-The nearly-free-electron approach starts from delocalised plane waves and treats the periodic potential as a perturbation. We now take the **opposite perspective**: we start from isolated atoms with well-localised wave functions and ask what happens when these atoms are brought together to form a crystal. This is the **tight-binding** (or LCAO — linear combination of atomic orbitals) approach. It is particularly natural for systems with narrow bands derived from $d$- or $f$-orbitals, and it provides the conceptual foundation for the Hubbard model and other lattice Hamiltonians in condensed matter theory.
+The nearly-free-electron approach starts from delocalised plane waves and treats the periodic potential as a perturbation. We now take the **opposite perspective**: we start from isolated atoms with well-localised wave functions and ask what happens when these atoms are brought together to form a crystal. This is the **tight-binding** (or LCAO, linear combination of atomic orbitals) approach. It is particularly natural for systems with narrow bands derived from $d$- or $f$-orbitals, and it provides the conceptual foundation for the Hubbard model and other lattice Hamiltonians in condensed matter theory.
 
 ## 4.4.1 Isolated atoms and the lattice Hamiltonian
 
@@ -144,7 +144,7 @@ This is a cosine band of width $W = 4|\beta|$, centred at $\varepsilon_s + \alph
 
 ## 4.4.6 Wannier functions
 
-The atomic orbitals $\varphi_n(\vb r - \vb R)$ provide a localised but *non-orthogonal* basis. There exists, however, an **orthonormal** set of localised functions — the **Wannier functions** — defined as the Fourier transform of the Bloch states:
+The atomic orbitals $\varphi_n(\vb r - \vb R)$ provide a localised but *non-orthogonal* basis. There exists, however, an **orthonormal** set of localised functions, the **Wannier functions**, defined as the Fourier transform of the Bloch states:
 
 $$
 \begin{align}
@@ -164,7 +164,7 @@ $$
 \end{align}
 $$
 
-The Wannier functions are localised around the lattice site $\vb R$, and their spatial extent depends on the smoothness of $u_{n\vb k}$ as a function of $\vb k$. There is a gauge freedom in the definition — the Bloch states $\psi_{n\vb k}$ can be multiplied by a $\vb k$-dependent phase $e^{i\theta_n(\vb k)}$ without changing any observable. This freedom can be exploited to construct **maximally localised Wannier functions** (the Marzari–Vanderbilt procedure), which have become a standard tool in modern electronic structure calculations.
+The Wannier functions are localised around the lattice site $\vb R$, and their spatial extent depends on the smoothness of $u_{n\vb k}$ as a function of $\vb k$. There is a gauge freedom in the definition: the Bloch states $\psi_{n\vb k}$ can be multiplied by a $\vb k$-dependent phase $e^{i\theta_n(\vb k)}$ without changing any observable. This freedom can be exploited to construct **maximally localised Wannier functions** (the Marzari-Vanderbilt procedure), which have become a standard tool in modern electronic structure calculations.
 
 ## 4.4.7 Hopping integrals and the tight-binding Hamiltonian
 
@@ -190,7 +190,7 @@ For the 1D chain this gives $\varepsilon(k) = \bar\varepsilon - 2t\cos(ka)$ (wit
 
 {{< box type="insight" >}}
 
-The passage from atomic orbitals to Wannier functions to a tight-binding Hamiltonian is the conceptual bridge between quantum chemistry and lattice models. In quantum chemistry, one speaks of molecular orbitals formed from linear combinations of atomic orbitals; in solid-state physics, the same construction on a periodic lattice gives Bloch bands built from Wannier functions. The hopping integral $t$ is the solid-state analogue of the resonance integral in molecular orbital theory. The single-band Hubbard model — arguably the most important model in strongly correlated electron physics — is nothing but the tight-binding Hamiltonian (4.57) supplemented by an on-site Coulomb repulsion $U$. We will construct this model explicitly in [Chapter 5](../../05-electron-electron-interaction/).
+The passage from atomic orbitals to Wannier functions to a tight-binding Hamiltonian is the conceptual bridge between quantum chemistry and lattice models. In quantum chemistry, one speaks of molecular orbitals formed from linear combinations of atomic orbitals; in solid-state physics, the same construction on a periodic lattice gives Bloch bands built from Wannier functions. The hopping integral $t$ is the solid-state analogue of the resonance integral in molecular orbital theory. The single-band Hubbard model, arguably the most important model in strongly correlated electron physics, is nothing but the tight-binding Hamiltonian (4.57) supplemented by an on-site Coulomb repulsion $U$. We will construct this model explicitly in [Chapter 5](../../05-electron-electron-interaction/).
 
 {{< /box >}}
 

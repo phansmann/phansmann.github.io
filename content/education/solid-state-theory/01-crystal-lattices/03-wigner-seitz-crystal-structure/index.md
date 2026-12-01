@@ -19,11 +19,11 @@ Equivalently, it is the set of all points in space closer to the chosen lattice 
 
 Examples in two and three dimensions are collected in Figure 1.6. Particularly noteworthy are the 3D Wigner-Seitz cells of the bcc and fcc lattices: a truncated octahedron and a rhombic dodecahedron, respectively.
 
-{{< fig src="fig1-6.svg" caption="**Figure 1.6:** Wigner-Seitz cells for selected lattices. Top: 2D examples — the WS cell of a rectangular lattice is a rectangle, that of a hexagonal (triangular) lattice a regular hexagon. Bottom: 3D examples — the bcc WS cell is a truncated octahedron (14 faces: 8 hexagons, 6 squares), the fcc WS cell a rhombic dodecahedron (12 rhombic faces)." alt="Top row: a rectangular lattice with a rectangle drawn around one lattice point, and a triangular lattice with a regular hexagon drawn around one lattice point. Bottom row: wire-frame drawings of a truncated octahedron for bcc and of a rhombic dodecahedron for fcc, hidden edges dashed." width="680" >}}
+{{< fig src="fig1-6.svg" caption="**Figure 1.6:** Wigner-Seitz cells for selected lattices. Top: 2D examples. The WS cell of a rectangular lattice is a rectangle, that of a hexagonal (triangular) lattice a regular hexagon. Bottom: 3D examples. The bcc WS cell is a truncated octahedron (14 faces: 8 hexagons, 6 squares), the fcc WS cell a rhombic dodecahedron (12 rhombic faces)." alt="Top row: a rectangular lattice with a rectangle drawn around one lattice point, and a triangular lattice with a regular hexagon drawn around one lattice point. Bottom row: wire-frame drawings of a truncated octahedron for bcc and of a rhombic dodecahedron for fcc, hidden edges dashed." width="680" >}}
 
 ## 1.1.5 From lattices to crystal structures: the structure basis
 
-Importantly, a *Bravais lattice* is a purely geometrical concept: a set of points. The actual **crystal structure** of a real solid is obtained by attaching to every lattice point a fixed group of atoms – the so-called **structure basis**. If the basis consists of $s$ atoms at relative positions $\vb R_\mu$ ($\mu=1,\ldots,s$) inside the unit cell, then the position of atom $\mu$ in the unit cell labelled by $\vb n$ is
+Importantly, a *Bravais lattice* is a purely geometrical concept: a set of points. The actual **crystal structure** of a real solid is obtained by attaching to every lattice point a fixed group of atoms, the so-called **structure basis**. If the basis consists of $s$ atoms at relative positions $\vb R_\mu$ ($\mu=1,\ldots,s$) inside the unit cell, then the position of atom $\mu$ in the unit cell labelled by $\vb n$ is
 
 $$
 \vb R_{\vb n,\mu} \;=\; \vb R_{\vb n} \;+\; \vb R_\mu . \tag{1.7}
@@ -36,7 +36,7 @@ A few classic examples (all built on cubic Bravais lattices) are:
 - **Diamond** (Figure 1.9, left): face-centered cubic + basis $\{\vb R_\text{C}=(0,0,0),\;\vb R_\text{C}=(\tfrac14,\tfrac14,\tfrac14)\}$.
 - **Zinc blende** (Figure 1.9, right): face-centered cubic + basis $\{\vb R_\text{Zn}=(0,0,0),\;\vb R_\text{S}=(\tfrac14,\tfrac14,\tfrac14)\}$.
 
-Note that CsCl is *not* a bcc Bravais lattice – the central atom is chemically distinct from the corner atoms, so it cannot be reached by a lattice translation. The same warning applies to NaCl, diamond, and zinc blende: they are all crystal structures built on a Bravais lattice plus a non-trivial basis.
+Note that CsCl is *not* a bcc Bravais lattice: the central atom is chemically distinct from the corner atoms, so it cannot be reached by a lattice translation. The same warning applies to NaCl, diamond, and zinc blende: they are all crystal structures built on a Bravais lattice plus a non-trivial basis.
 
 {{< fig src="fig1-7.svg" caption="**Figure 1.7:** The CsCl crystal structure: a simple cubic Bravais lattice with a two-atom basis (Cs at the origin, Cl at the cube center)." alt="A cube with filled circles (Cs) at the eight corners and an open circle (Cl) at the centre." width="240" >}}
 

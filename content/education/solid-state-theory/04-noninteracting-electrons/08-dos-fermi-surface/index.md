@@ -5,7 +5,7 @@ description: "The electronic density of states, its band-edge and van Hove singu
 minutes: 20
 weight: 80
 ---
-The band structure $\varepsilon_n(\vb k)$ contains the full information about the single-particle spectrum, but for many purposes this is more information than needed. Two derived quantities — the density of states and the Fermi surface — turn out to be central for thermodynamics, transport, and spectroscopy.
+The band structure $\varepsilon_n(\vb k)$ contains the full information about the single-particle spectrum, but for many purposes this is more information than needed. Two derived quantities, the density of states and the Fermi surface, turn out to be central for thermodynamics, transport, and spectroscopy.
 
 ## 4.6.1 Electronic density of states
 
@@ -54,7 +54,7 @@ $$
 \end{align}
 $$
 
-In three dimensions, the DOS rises as a square root above the band edge — the same behaviour as for free electrons. In one dimension, there is an *inverse* square-root divergence, characteristic of the van Hove singularity at the band edge of 1D systems.
+In three dimensions, the DOS rises as a square root above the band edge, the same behaviour as for free electrons. In one dimension, there is an *inverse* square-root divergence, characteristic of the van Hove singularity at the band edge of 1D systems.
 
 ## 4.6.3 Van Hove singularities
 
@@ -93,7 +93,7 @@ $$
 
 The geometry of the Fermi surface encodes essentially all low-energy physics of the metal: transport coefficients, specific heat, magnetic susceptibility, superconducting pairing, and many other properties are determined by the states near $S_F$.
 
-For free electrons, the Fermi surface is simply a sphere of radius $k_F = (3\pi^2 n_e)^{1/3}$ (in 3D), where $n_e$ is the electron density. In the presence of a lattice potential, the Fermi surface is deformed by the band structure and can develop a highly complex topology, especially when it approaches or intersects Brillouin zone boundaries. The 2D tight-binding band on a square lattice provides a nice illustration: at low filling the Fermi surface is approximately circular (free-electron-like), but at half filling ($E_F = 0$) it becomes a perfect square rotated by 45${}^\circ$ — a phenomenon known as **Fermi surface nesting** that plays a key role in magnetic and charge-density-wave instabilities.
+For free electrons, the Fermi surface is simply a sphere of radius $k_F = (3\pi^2 n_e)^{1/3}$ (in 3D), where $n_e$ is the electron density. In the presence of a lattice potential, the Fermi surface is deformed by the band structure and can develop a highly complex topology, especially when it approaches or intersects Brillouin zone boundaries. The 2D tight-binding band on a square lattice provides a nice illustration: at low filling the Fermi surface is approximately circular (free-electron-like), but at half filling ($E_F = 0$) it becomes a perfect square rotated by 45${}^\circ$, a phenomenon known as **Fermi surface nesting** that plays a key role in magnetic and charge-density-wave instabilities.
 
 {{< sim name="hamiltonian-builder" widget="true" caption=`Band structure, density of states and Fermi surface of a tight-binding model with one $s$ orbital per site. It opens on the square lattice with nearest-neighbour hopping. At filling $n = 1$ (half filling, $E_F = 0$) the Fermi surface is the square rotated by 45° of Sec. 4.6.4, and the density of states shows the logarithmic van Hove peak of the saddle points at $(\pi/a, 0)$ and $(0, \pi/a)$ (Problem 4.3). At low filling the Fermi surface becomes nearly circular. The chain shows the inverse square-root singularities of Eq. (4.67) at the band edges, the simple cubic lattice the square-root onset of Sec. 4.6.2. Conventions: the widget uses $\varepsilon(\vb k) = \sum_{\vb R} t(\vb R)\,e^{i\vb k\cdot\vb R}$ as in Eqs. (4.56) and (4.57), with $t_1 < 0$ for $s$ orbitals and energies in units of $\abs{t_1}$. Eq. (4.67) and Problem 4.3 write the same band as $-2t\cos(ka)$ with $t > 0$, so the default $t_1 = -1$ of the widget is $t = 1$ there. The density of states of the widget is per spin and unit cell, half of $\rho(E)$ in Eq. (4.62), which counts both spins.` >}}
 

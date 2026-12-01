@@ -7,7 +7,7 @@ weight: 60
 ---
 The first thing to be introduced is the term “configuration.” Let us take an isolated atom: the quantum-mechanical wavefunction of this entity can be disassembled down to the elementary particles (which are entangled). To understand physics at the energy scales we are interested in, however, we can treat some of the participants by means of a single-particle picture and integrate them out. The nucleus, as well as the core electrons, can be treated as underlying vegetables (depending on the experiments we are doing, however, we have to dig them out again!). By this reasoning we define as a certain “atomic configuration” that part of the wavefunction we want to treat fully, and usually we describe it by means of the number of electrons in the specific subspace of the atomic Hamiltonian. For an isolated atom we find, due to the spherical symmetry, the angular momentum to be a conserved quantity and hence a good quantum number to label our states. So when we take, e.g., the transition metals in the third period we coin the configuration as $3d^{n_e}$, where $n_e$ is the number of electrons.[^2]
 
-The first thing we might wonder about is the size of the Hilbert space of a given configuration – this is easy combinatorics respecting the Pauli principle. We can start with $3d^2$: for the first electron we have 10 possibilities and for the second we have 9 left. However, we cannot distinguish between them so that we find $(10\cdot 9)/2 = 45$ states for the $3d^2$ configuration, all of which are degenerate from the single-particle point of view.
+The first thing we might wonder about is the size of the Hilbert space of a given configuration: this is easy combinatorics respecting the Pauli principle. We can start with $3d^2$: for the first electron we have 10 possibilities and for the second we have 9 left. However, we cannot distinguish between them so that we find $(10\cdot 9)/2 = 45$ states for the $3d^2$ configuration, all of which are degenerate from the single-particle point of view.
 
 The next thing we wonder about is the effect of Coulomb interaction and how it will lift this degeneracy:
 
@@ -15,7 +15,7 @@ $$
 V^C = \sum_{1\le i<j\le n_e}\frac{e^2}{\abs{\vb{r}_i - \vb{r}_j}} . \tag{20}
 $$
 
-The single-particle part of our problem (the central potential of nucleus and core states – not shown here) is invariant under rotations of single electrons (it is just $n$ single-particle spherically symmetric Schrödinger equations), so the orbital angular momentum of each electron is a conserved quantity. However, term (20) (being a two-electron correlator) destroys this invariance and only the total orbital angular momentum $\vb{L} = \sum_i\vb{l}_i$ is a conserved quantity. Concomitantly (due to the conditions on the full electronic wavefunction) also only the total spin $\vb{S} = \sum_i\vb{s}_i$ is a meaningful quantum number:
+The single-particle part of our problem (the central potential of nucleus and core states, not shown here) is invariant under rotations of single electrons (it is just $n$ single-particle spherically symmetric Schrödinger equations), so the orbital angular momentum of each electron is a conserved quantity. However, term (20) (being a two-electron correlator) destroys this invariance and only the total orbital angular momentum $\vb{L} = \sum_i\vb{l}_i$ is a conserved quantity. Concomitantly (due to the conditions on the full electronic wavefunction) also only the total spin $\vb{S} = \sum_i\vb{s}_i$ is a meaningful quantum number:
 
 $$
 \left[V^C, \vb{L}^2\right] = \left[V^C, \vb{S}^2\right] = 0 . \tag{21}
@@ -27,13 +27,13 @@ $$
 \left[V^C, L^\pm\right] = \left[V^C, S^\pm\right] = 0 , \tag{22}
 $$
 
-which means that the energy of the eigenstates of (20) cannot depend on $L_z$ or $S_z$. Hence, we have found out – just by symmetry arguments – how the Coulomb interaction will qualitatively split the states. The resulting eigenstates are coined historically as “terms,” each of which is $(2L+1)(2S+1)$-fold degenerate and labeled (just like the atomic shells) as ${}^{(2S+1)}N(L)$ where $N(L = \{0,1,2,3,4,5,6,7\}) = \{S, P, D, F, G, H, I, K\}$. A single electron in the $d$-shell will have only one term: ${}^2D$.
+which means that the energy of the eigenstates of (20) cannot depend on $L_z$ or $S_z$. Hence, we have found out, just by symmetry arguments, how the Coulomb interaction will qualitatively split the states. The resulting eigenstates are coined historically as “terms,” each of which is $(2L+1)(2S+1)$-fold degenerate and labeled (just like the atomic shells) as ${}^{(2S+1)}N(L)$ where $N(L = \{0,1,2,3,4,5,6,7\}) = \{S, P, D, F, G, H, I, K\}$. A single electron in the $d$-shell will have only one term: ${}^2D$.
 
 An important side remark should be made already at this point: the Coulomb interaction can, in general, *not* be expressed as a linear combination of $\vb{L}^2$ and $\vb{S}^2$! The reason is that the term labeling is not a unique identification of the eigenstate. In other words: there will be eigenstates which have the same term labeling but completely different energies.[^3] Yet in other words: the eigenstates differ in more than just their total orbital and spin angular momentum. Before coming back to this very important point (which will actually lead us to the Kanamori scheme) we shall make a more rigorous treatment of (20).
 
 ## 3.1 Details of the full Coulomb interaction in spherical symmetry
 
-(Watch out: $n$ is the principal quantum number and $n_e$ is the number of electrons – if there is doubt it is probably my typo!)
+(Watch out: $n$ is the principal quantum number and $n_e$ is the number of electrons. If there is doubt it is probably my typo!)
 
 At the end of the day one has to calculate the matrix elements of the Coulomb interaction:
 
@@ -68,7 +68,7 @@ It is specifically the powerful “selection rules” of this angular part that 
 
 {{< fig src="l6-multipoles.svg" width="720" caption="The multipole orders $\lambda$ of the expansion (24), drawn as polar plots of $\vert P_\lambda(\cos\theta)\vert$ in a plane containing the axis (blue positive, amber negative). For a $d$ shell the angular integral (26) vanishes for odd $\lambda$ (parity) and for $\lambda > 2l = 4$ (triangle rule of the Clebsch-Gordan coefficients), so only $F^0$, $F^2$ and $F^4$ remain. The spherical monopole shifts the whole configuration, the quadrupole and the hexadecapole split it." alt="Seven polar plots of Legendre polynomials for lambda from 0 to 6. The orders 0, 2 and 4 are coloured and labelled F0, F2 and F4, the odd orders and order 6 are grey and struck out." >}}
 
-Moreover, the angular integrals can be expressed (via the Wigner $3j$-symbols) as the product of Clebsch–Gordan coefficients times a reduced matrix element:
+Moreover, the angular integrals can be expressed (via the Wigner $3j$-symbols) as the product of Clebsch-Gordan coefficients times a reduced matrix element:
 
 $$
 G(l,\lambda;\,m_1,m_2,m_3,m_4,\kappa) = \langle l,\lambda,m_1,\kappa\vert l,m_4\rangle\cdot\langle l,\lambda,m_3,\kappa\vert l,m_2\rangle\cdot M(l,\lambda)/4\pi , \tag{27}
@@ -96,9 +96,9 @@ $$
 
 Some final words on topics which are extremely important but will not be discussed (for now) in detail:
 
-- Slater integrals can be calculated with atomic wavefunctions from Hartree–Fock calculations.
-- The operator (29) is completely particle–hole symmetric → same term splitting for $n$ electrons or $n$ holes.
-- Local spin–orbit coupling is a simple (single-particle) operator that can be approximately expressed quite easily by means of $\vb{l}\cdot\vb{s}$. It breaks the particle–hole symmetry.
+- Slater integrals can be calculated with atomic wavefunctions from Hartree-Fock calculations.
+- The operator (29) is completely particle-hole symmetric → same term splitting for $n$ electrons or $n$ holes.
+- Local spin-orbit coupling is a simple (single-particle) operator that can be approximately expressed quite easily by means of $\vb{l}\cdot\vb{s}$. It breaks the particle-hole symmetry.
 
 [^2]: Looking at Cr and Cu atoms it is clear that the $3d^{n_e}$ nomenclature is not sufficient since the actual ground-state wavefunction has significant $4s$ character. However, in solids the $4s$ electrons hybridize with lattice neighbors so strongly that they are nowhere near the Fermi energy anymore.
 

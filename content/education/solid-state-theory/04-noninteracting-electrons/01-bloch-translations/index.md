@@ -56,9 +56,9 @@ T_{\vb R}\,T_{\vb R'} \;=\; e^{(i/\hbar)\vb R\cdot\hat{\vb p}}\,e^{(i/\hbar)\vb 
 \end{align}
 $$
 
-because the components of $\hat{\vb p}$ commute among themselves, $[\hat p_i,\hat p_j]=0$ — there is no Baker–Campbell–Hausdorff subtlety.
+because the components of $\hat{\vb p}$ commute among themselves, $[\hat p_i,\hat p_j]=0$. There is no Baker-Campbell-Hausdorff subtlety.
 
-To check that $T_{\vb R}$ commutes with $H$, apply $T_{\vb R}\,H$ to an arbitrary $\psi$. By definition (4.3), $T_{\vb R}$ replaces every $\vb r$ in the function on its right by $\vb r+\vb R$ — including the $\vb r$ inside $H$ itself:
+To check that $T_{\vb R}$ commutes with $H$, apply $T_{\vb R}\,H$ to an arbitrary $\psi$. By definition (4.3), $T_{\vb R}$ replaces every $\vb r$ in the function on its right by $\vb r+\vb R$, including the $\vb r$ inside $H$ itself:
 
 $$
 \begin{align}
@@ -116,7 +116,7 @@ This is the **Bloch condition**. Note that the electron density $|\psi(\vb r)|^2
 
 ## 4.1.2 Periodic boundary conditions and $\vb k$-quantisation
 
-To work with normalisable states while preserving translational symmetry, we impose **Born–von Kármán boundary conditions** (exactly as for phonons). In a $d$-dimensional crystal spanned by primitive vectors $\vb a_\alpha$ with $N_\alpha$ unit cells along direction $\alpha$:
+To work with normalisable states while preserving translational symmetry, we impose **Born-von Kármán boundary conditions** (exactly as for phonons). In a $d$-dimensional crystal spanned by primitive vectors $\vb a_\alpha$ with $N_\alpha$ unit cells along direction $\alpha$:
 
 $$
 \begin{align}

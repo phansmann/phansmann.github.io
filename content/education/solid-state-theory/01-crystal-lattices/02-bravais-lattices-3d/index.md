@@ -7,7 +7,7 @@ weight: 20
 ---
 ## 1.1.3 Conventional vs. primitive cells: the cubic example
 
-A subtlety occurs already in the simplest 3D system. For the cubic system, the symmetry classification yields three Bravais lattices: simple cubic (sc), body-centered cubic (bcc), and face-centered cubic (fcc). For sc, the conventional cube is also a primitive cell. For bcc and fcc, however, the *conventional* (cubic) unit cell is *not* the smallest possible unit cell – it contains 2 (bcc) or 4 (fcc) lattice points. The conventional cell is preferred whenever one wants the cubic symmetry of the lattice to be manifest in the cell itself.
+A subtlety occurs already in the simplest 3D system. For the cubic system, the symmetry classification yields three Bravais lattices: simple cubic (sc), body-centered cubic (bcc), and face-centered cubic (fcc). For sc, the conventional cube is also a primitive cell. For bcc and fcc, however, the *conventional* (cubic) unit cell is *not* the smallest possible unit cell: it contains 2 (bcc) or 4 (fcc) lattice points. The conventional cell is preferred whenever one wants the cubic symmetry of the lattice to be manifest in the cell itself.
 
 **Table 1.1:** The seven crystal systems in three dimensions. Standard crystallographic notation: $a,b,c$ are the conventional cell edge lengths and $\alpha=\angle(b,c)$, $\beta=\angle(a,c)$, $\gamma=\angle(a,b)$ the inter-axial angles. Systems are ordered from highest to lowest symmetry.
 
@@ -43,5 +43,5 @@ in agreement with the fact that the conventional cubic cell of volume $a^3$ cont
 {{< fig src="fig1-5.svg" caption="**Figure 1.5:** The 14 Bravais lattices in three dimensions, ordered from highest to lowest symmetry. P = primitive, I = body-centred (*Innenzentriert*), F = face-centred (*Flächenzentriert*), C = base-centred. Dashed edges indicate hidden lines. The corresponding lattice-parameter constraints are listed in Table 1.1." alt="Fourteen unit cells drawn in perspective with lattice points at the corners and, where present, at the body centre, the face centres or the centres of two opposite faces: cubic P, I and F, tetragonal P and I, orthorhombic P, C, I and F, rhombohedral P, hexagonal P, monoclinic P and C, triclinic P." width="520" >}}
 
 {{< box type="insight" title="Watch out!" >}}
-Not every centering yields a new Bravais lattice. A face-centred tetragonal cell, for instance, is equivalent to a body-centred tetragonal cell rotated $45^\circ$ in the base plane with $a'=a/\!\sqrt{2}$ — no new lattice. Analogous reductions eliminate base-centred cubic (→ tetragonal I) and base-centred tetragonal (→ orthorhombic P). The 14 entries in Table 1.1 are exactly those that survive.
+Not every centering yields a new Bravais lattice. A face-centred tetragonal cell, for instance, is equivalent to a body-centred tetragonal cell rotated $45^\circ$ in the base plane with $a'=a/\!\sqrt{2}$: no new lattice. Analogous reductions eliminate base-centred cubic (→ tetragonal I) and base-centred tetragonal (→ orthorhombic P). The 14 entries in Table 1.1 are exactly those that survive.
 {{< /box >}}

@@ -5,7 +5,7 @@ description: "Particle-hole transformation of an open shell, the local spin-orbi
 minutes: 15
 weight: 90
 ---
-## 7.1 Particle–hole symmetry
+## 7.1 Particle-hole symmetry
 
 With the quantum numbers $l_z = m$ and $s_z = \mu$ the operators for total spin and total orbital momentum can be written as
 
@@ -50,9 +50,9 @@ The result of this transformation is that eigenstates of an $N_e$-electron syste
 
 {{< fig src="l9-particle-hole.svg" width="700" caption="The configurations $d^n$ with their number of states $\binom{10}{n}$ and their Hund's-rule ground term. The complete term lists of $d^n$ and $d^{10-n}$ coincide (checked for every $n$ by counting states with given $M_L$ and $M_S$), as the particle-hole transformation (43) to (47) demands." alt="Bar chart of the number of states of d0 to d10, symmetric about d5 with 252 states, with the ground terms below and arcs linking d n with d 10 minus n." >}}
 
-## 7.2 Local spin–orbit coupling
+## 7.2 Local spin-orbit coupling
 
-In first quantization the spin–orbit coupling for $n_e$ electrons in a certain shell is given by
+In first quantization the spin-orbit coupling for $n_e$ electrons in a certain shell is given by
 
 $$
 \hat H_{\mathrm{SO}} = \sum_{j=1}^{n_e}\xi(r_j)\,\vb{l}_j\cdot\vb{s}_j . \tag{48}
@@ -79,7 +79,7 @@ $$
 \hat H_{\mathrm{SO}} = \sum_{m,\sigma}\zeta\,m\sigma\,c^\dagger_{m,\sigma}c_{m,\sigma} + \frac12\zeta\sqrt{(l+m+1)(l-m)}\left(c^\dagger_{m+1,\downarrow}c_{m,\uparrow} + c^\dagger_{m,\uparrow}c_{m+1,\downarrow}\right) . \tag{52}
 $$
 
-This is the spin–orbit operator in second quantization. As mentioned, this operator breaks the particle–hole symmetry.
+This is the spin-orbit operator in second quantization. As mentioned, this operator breaks the particle-hole symmetry.
 
 {{< fig src="l9-spin-orbit.svg" width="660" caption="Spin-orbit splitting of one $d$ electron and of one $d$ hole, from diagonalizing Eq. (52) for $\zeta>0$. The barycentre stays at zero, but for the hole the order is reversed and the sextet becomes the ground state: spin-orbit coupling breaks the particle-hole symmetry." alt="Two level diagrams. For d1 a ten-fold level splits into j equals 5/2 at plus zeta and j equals 3/2 at minus 3/2 zeta, the latter being the ground state. For d9 the order is reversed, with J equals 5/2 at minus zeta as the ground state." >}}
 
@@ -93,7 +93,7 @@ $$
 
 where $C_k^m(\theta,\varphi) = \sqrt{4\pi/(2k+1)}\,Y_k^m(\theta,\varphi)$ are renormalized spherical harmonics.
 
-The potential of all surrounding charges on the site of the central atom is known as the *Madelung potential*. Calculation of the Madelung potential is usually performed via Ewald summation techniques. However, such summations completely fail to capture all the processes that contribute to the effective potential and are quantitatively usually completely wrong – the real value of such summations is that the point-group symmetry can be determined numerically. That is, such a summation tells us which of the prefactors $\tilde A_{k,m}$ are zero by symmetry – the remaining ones are then parameters.
+The potential of all surrounding charges on the site of the central atom is known as the *Madelung potential*. Calculation of the Madelung potential is usually performed via Ewald summation techniques. However, such summations completely fail to capture all the processes that contribute to the effective potential and are quantitatively usually completely wrong. The real value of such summations is that the point-group symmetry can be determined numerically. That is, such a summation tells us which of the prefactors $\tilde A_{k,m}$ are zero by symmetry. The remaining ones are then parameters.
 
 In second quantization:
 
@@ -109,7 +109,7 @@ $$
 
 This term is only non-zero for certain conditions: $C[k,l_a,m_a,l_b,m_b]\neq0$ when $\abs{l_a - l_b}\le k\le l_a + l_b$ and $(k + l_a + l_b)$ is even.
 
-The prefactors $A_{k,m_a-m_b}$ in (54) contain the radial integral $\langle R_{n_al_a}\vert r^k\vert R_{n_bl_b}\rangle$ which can be estimated, e.g., using the Hartree–Fock approximation for the free atom or the radial integral of projected DFT Wannier functions:
+The prefactors $A_{k,m_a-m_b}$ in (54) contain the radial integral $\langle R_{n_al_a}\vert r^k\vert R_{n_bl_b}\rangle$ which can be estimated, e.g., using the Hartree-Fock approximation for the free atom or the radial integral of projected DFT Wannier functions:
 
 $$
 A_{k,m_a-m_b} = \langle R_{n_al_a}\vert r^k\vert R_{n_bl_b}\rangle\cdot\tilde A_{k,m_a-m_b} . \tag{56}
@@ -124,5 +124,5 @@ Although the number of fitting parameters is limited through $l_a + l_b\ge k$, t
 This section provides an outline of how to compute ionic susceptibilities from the multiplet structure developed in the preceding sections:
 
 - Start from the spherical case.
-- Evaluate expectation values of $\vb{M} = \vb{L} + 2\vb{S}$ and $\vb{J} = \vb{L} + \vb{S}$, connected by the Wigner–Eckart theorem, which yields the $g$-factors.
+- Evaluate expectation values of $\vb{M} = \vb{L} + 2\vb{S}$ and $\vb{J} = \vb{L} + \vb{S}$, connected by the Wigner-Eckart theorem, which yields the $g$-factors.
 - Go to the CF case and define the $g$-factors for the irreducible representations of a given point group.

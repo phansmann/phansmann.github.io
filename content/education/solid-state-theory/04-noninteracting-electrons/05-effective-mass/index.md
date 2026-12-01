@@ -5,7 +5,7 @@ description: "The k·p expansion around the Gamma point, the effective mass tens
 minutes: 12
 weight: 50
 ---
-In the previous section we expanded around $V = 0$ (weak potential). We now take a complementary perspective and expand around a specific $\vb k$-point in the Brillouin zone — typically the $\Gamma$-point $\vb k = \vb 0$ — to study the *local curvature* of the bands.
+In the previous section we expanded around $V = 0$ (weak potential). We now take a complementary perspective and expand around a specific $\vb k$-point in the Brillouin zone, typically the $\Gamma$-point $\vb k = \vb 0$, to study the *local curvature* of the bands.
 
 ## 4.3.1 $\vb k \cdot \vb p$ perturbation theory
 
@@ -18,7 +18,7 @@ $$
 \end{align}
 $$
 
-For $\vb k = \vb 0$, the term $\hbar\vb k \cdot \vb p/m$ vanishes, and we denote the resulting eigenvalues and eigenstates by $\varepsilon_n(\vb 0)$ and $u_{n\vb 0}(\vb r) \equiv |n\vb 0\rangle$. For small $\vb k$, the terms $\hbar\vb k \cdot \vb p/m$ and $\hbar^2 k^2/(2m)$ act as perturbations. Applying second-order Rayleigh–Schrödinger perturbation theory (noting that the first-order correction from $\vb k \cdot \vb p$ vanishes in crystals with inversion symmetry), one obtains
+For $\vb k = \vb 0$, the term $\hbar\vb k \cdot \vb p/m$ vanishes, and we denote the resulting eigenvalues and eigenstates by $\varepsilon_n(\vb 0)$ and $u_{n\vb 0}(\vb r) \equiv |n\vb 0\rangle$. For small $\vb k$, the terms $\hbar\vb k \cdot \vb p/m$ and $\hbar^2 k^2/(2m)$ act as perturbations. Applying second-order Rayleigh-Schrödinger perturbation theory (noting that the first-order correction from $\vb k \cdot \vb p$ vanishes in crystals with inversion symmetry), one obtains
 
 $$
 \begin{align}
@@ -48,7 +48,7 @@ $$
 \end{align}
 $$
 
-If $m^*$ is diagonal and isotropic, $m^*_{n,\alpha\beta} = m^*_n\,\delta_{\alpha\beta}$, then (4.34) reduces to $\varepsilon_n(\vb k) \approx \varepsilon_n(\vb 0) + \hbar^2 k^2/(2m^*_n)$: a free-particle dispersion with renormalised mass. The effective mass can differ drastically from the free-electron mass — it can be much larger, much smaller, or even **negative**. A negative effective mass corresponds to a band with downward curvature and is the origin of the **hole** concept: an empty state near the top of an otherwise filled band behaves like a positively charged particle with positive effective mass $|m^*|$.
+If $m^*$ is diagonal and isotropic, $m^*_{n,\alpha\beta} = m^*_n\,\delta_{\alpha\beta}$, then (4.34) reduces to $\varepsilon_n(\vb k) \approx \varepsilon_n(\vb 0) + \hbar^2 k^2/(2m^*_n)$: a free-particle dispersion with renormalised mass. The effective mass can differ drastically from the free-electron mass: it can be much larger, much smaller, or even **negative**. A negative effective mass corresponds to a band with downward curvature and is the origin of the **hole** concept: an empty state near the top of an otherwise filled band behaves like a positively charged particle with positive effective mass $|m^*|$.
 
 ## 4.3.2 Group velocity
 

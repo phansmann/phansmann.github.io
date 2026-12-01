@@ -35,7 +35,7 @@ $$
 \chi(\alpha) = e^{-il\alpha}\sum_{n=0}^{2l}\left(e^{i\alpha}\right)^n = \frac{\sin\!\left(\left(l+\frac12\right)\alpha\right)}{\sin(\alpha/2)} . \tag{9}
 $$
 
-Since we need only the trace, we can express all other rotations by means of eq. (7) combined with a unitary transformation to the desired axis. (Note that these unitary transformations are not necessarily symmetry operations of the group – nonetheless they are unitary and will not change the character.) Evaluating for specific cases:
+Since we need only the trace, we can express all other rotations by means of eq. (7) combined with a unitary transformation to the desired axis. (Note that these unitary transformations are not necessarily symmetry operations of the group. Nonetheless they are unitary and will not change the character.) Evaluating for specific cases:
 
 $$
 \chi(C^2) = (-1)^l , \qquad \chi(C^4) = \begin{cases} \phantom{-}1 & \text{for } l = 0, 1, 4, 5, \ldots \\ -1 & \text{for } l = 2, 3, 6, 7, \ldots \end{cases} \tag{10}

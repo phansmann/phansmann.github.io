@@ -5,7 +5,7 @@ description: "Free-electron bands folded into the Brillouin zone, perturbation t
 minutes: 20
 weight: 40
 ---
-In this section we treat the periodic potential $V(\vb r)$ as a small perturbation. This is the **nearly-free-electron** (or **almost-free-electron**) approximation. While this may seem unrealistic — the atomic potentials are not weak — the approach is remarkably successful in describing many metals and semiconductors, because the true effective potential seen by conduction electrons (after screening and orthogonalisation effects) is often indeed quite shallow. More importantly, the nearly-free-electron picture gives the most transparent explanation for the origin of **energy gaps**.
+In this section we treat the periodic potential $V(\vb r)$ as a small perturbation. This is the **nearly-free-electron** (or **almost-free-electron**) approximation. While this may seem unrealistic (the atomic potentials are not weak), the approach is remarkably successful in describing many metals and semiconductors, because the true effective potential seen by conduction electrons (after screening and orthogonalisation effects) is often indeed quite shallow. More importantly, the nearly-free-electron picture gives the most transparent explanation for the origin of **energy gaps**.
 
 ## 4.2.1 Free-electron bands in the Brillouin zone
 
@@ -38,7 +38,7 @@ $$
 \end{align}
 $$
 
-As long as the band $\vb G_0$ is well separated in energy from all other bands, i.e. $|\varepsilon^{(0)}_{\vb k - \vb G_0} - \varepsilon^{(0)}_{\vb k - \vb G}| \gg |V_{\vb G_0 - \vb G}|$ for all $\vb G \neq \vb G_0$, standard Rayleigh–Schrödinger perturbation theory gives the energy to second order:
+As long as the band $\vb G_0$ is well separated in energy from all other bands, i.e. $|\varepsilon^{(0)}_{\vb k - \vb G_0} - \varepsilon^{(0)}_{\vb k - \vb G}| \gg |V_{\vb G_0 - \vb G}|$ for all $\vb G \neq \vb G_0$, standard Rayleigh-Schrödinger perturbation theory gives the energy to second order:
 
 $$
 \begin{align}

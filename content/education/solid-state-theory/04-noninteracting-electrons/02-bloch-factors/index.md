@@ -33,7 +33,7 @@ where $\vb k$ is a wave vector from the first Brillouin zone, $n$ is the **band 
 
 {{< /box >}}
 
-The Bloch state (4.13) is a plane wave $e^{i\vb k \cdot \vb r}$ *modulated* by the lattice-periodic Bloch factor $u_{n\vb k}$. The quantum numbers are $\vb k$ (crystal momentum) and $n$ (band index). Unlike the phonon branch index $j$, which runs from $1$ to $dN_{\mathrm{at}}$, the band index $n$ is unbounded — the eigenstates of the periodic boundary-value problem on the unit cell form a complete, countably infinite set.
+The Bloch state (4.13) is a plane wave $e^{i\vb k \cdot \vb r}$ *modulated* by the lattice-periodic Bloch factor $u_{n\vb k}$. The quantum numbers are $\vb k$ (crystal momentum) and $n$ (band index). Unlike the phonon branch index $j$, which runs from $1$ to $dN_{\mathrm{at}}$, the band index $n$ is unbounded: the eigenstates of the periodic boundary-value problem on the unit cell form a complete, countably infinite set.
 
 {{< fig src="fig4-1.svg" width="540" alt="Three stacked curves over a row of ion positions: a lattice-periodic function peaked at the ions, a slow cosine envelope, and their product, a fast periodic structure modulated by the slow envelope." caption=`**Figure 4.1:** Factorisation of the Bloch state $\psi_{\vb k}(\vb r) = e^{i\vb k \cdot \vb r}\,u_{\vb k}(\vb r)$ in one dimension. *Top:* the lattice-periodic Bloch factor $u_{\vb k}(\vb r)$, peaked near the ion cores (grey dots) and strictly periodic with the lattice period $a$. *Middle:* the slow plane-wave envelope $e^{i\vb k \cdot \vb r}$, with wavelength $2\pi/k \gg a$ in the long-wavelength limit considered here. *Bottom:* their product, the Bloch state $\psi_{\vb k}(\vb r)$. The fast atomic-scale structure of $u_{\vb k}$ is preserved, modulated by the slow plane-wave envelope (light dashed).` >}}
 
@@ -63,7 +63,7 @@ $$
 \end{align}
 $$
 
-which equals $\hbar\vb k\,\psi_{n\vb k}$ only when $u_{n\vb k}$ is constant — i.e. for free electrons. The eigenvalue $e^{i\vb k\cdot\vb R}$ on $\psi_{n\vb k}$ comes from the *full operator action* of the exponential, which shifts the argument of $\psi_{n\vb k}$ via Taylor's theorem; it does not require the state to carry a definite physical momentum.
+which equals $\hbar\vb k\,\psi_{n\vb k}$ only when $u_{n\vb k}$ is constant, i.e. for free electrons. The eigenvalue $e^{i\vb k\cdot\vb R}$ on $\psi_{n\vb k}$ comes from the *full operator action* of the exponential, which shifts the argument of $\psi_{n\vb k}$ via Taylor's theorem; it does not require the state to carry a definite physical momentum.
 
 {{< /box >}}
 
@@ -115,4 +115,4 @@ $$
 
 The band index $n$ ranges over a *countably infinite* set, because the boundary-value problem (4.14) on a single unit cell has infinitely many discrete eigenvalues (the unit cell is bounded but the function space on it is infinite-dimensional). This is in marked contrast with the phonon branch index $j = 1,\dots,d\,N_{\mathrm{at}}$, which is bounded by the number of vibrational degrees of freedom per cell.
 
-The analogy with the phonon chapter extends to the crystal momentum itself: in a finite crystal $\vb k$ takes exactly $N$ discrete values per Brillouin zone — one per unit cell — exactly as the phonon momentum $\vb q$. In the thermodynamic limit $N\to\infty$, the $\vb k$-mesh becomes dense and the band energies $\varepsilon_n(\vb k)$ may be regarded as continuous functions of $\vb k$, just as the phonon dispersions $\omega_j(\vb q)$ do.
+The analogy with the phonon chapter extends to the crystal momentum itself: in a finite crystal $\vb k$ takes exactly $N$ discrete values per Brillouin zone, one per unit cell, exactly as the phonon momentum $\vb q$. In the thermodynamic limit $N\to\infty$, the $\vb k$-mesh becomes dense and the band energies $\varepsilon_n(\vb k)$ may be regarded as continuous functions of $\vb k$, just as the phonon dispersions $\omega_j(\vb q)$ do.

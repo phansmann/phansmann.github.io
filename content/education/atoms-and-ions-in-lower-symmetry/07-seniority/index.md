@@ -29,7 +29,7 @@ We start with a term in the configuration $3d^{n_e}$ and calculate the expectati
 
 i) If this expectation value is zero, there are no electron $L = S = 0$ pairs in the state and the seniority quantum number is $v_s = n_e$.
 
-ii) If it is not zero, there exists an equivalent term for the configuration $3d^{n_e-2}$ which is connected to our starting state by applying $P_l$. Then we start over with this new term of the $3d^{n_e-2}$ configuration and again calculate the expectation value of $\hat Q$ – if it is zero the seniority of our initial state is $v_s = n_e - 2$, if not... well, you got it.
+ii) If it is not zero, there exists an equivalent term for the configuration $3d^{n_e-2}$ which is connected to our starting state by applying $P_l$. Then we start over with this new term of the $3d^{n_e-2}$ configuration and again calculate the expectation value of $\hat Q$. If it is zero the seniority of our initial state is $v_s = n_e - 2$, if not... well, you got it.
 
 Long story short: as stated above, the seniority is just the number of unpaired electrons in a given eigenstate.
 
@@ -49,7 +49,7 @@ This means that within an invariant subspace of $\vb{L}^2$, $V^C$ and $\hat Q$ s
 
 However, all is not lost. While not being exactly a good quantum number, the seniority is not as bad as it sounds, and the concept of electron $L = S = 0$ pairs is reasonable enough to distinguish equivalent terms by means of $\hat Q$.
 
-Remember that we are still talking about a completely spherical problem – as we saw in [section 2](../02-point-groups/), the cubic crystal field will save us some trouble as it will make $v_s$ a good quantum number, so we can write the Coulomb interaction on the invariant $t_{2g}$ and also $e_g$ subspace as a linear combination of $\hat Q$ and $\vb{S}^2$.
+Remember that we are still talking about a completely spherical problem. As we saw in [section 2](../02-point-groups/), the cubic crystal field will save us some trouble as it will make $v_s$ a good quantum number, so we can write the Coulomb interaction on the invariant $t_{2g}$ and also $e_g$ subspace as a linear combination of $\hat Q$ and $\vb{S}^2$.
 
 As a final remark of this section, the (rather pathological) fact should be mentioned that, for the $d$-shell, when the Slater integrals $F^4$ and $F^2$ fulfill the (unphysical) relation $F^4/F^2 = 9/5$, we find $\left[V^C, \hat Q\right] = 0$. While this excited me at first, I think it is not really relevant...
 

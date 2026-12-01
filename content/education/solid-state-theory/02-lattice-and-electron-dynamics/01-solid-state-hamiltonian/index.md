@@ -52,7 +52,7 @@ V_{e\text{-}K} \;=\; \sum_{i,k} v_{e\text{-}K}\bigl(\vb r_i - \vb R_k\bigr) . \t
 \end{align}
 $$
 
-Since we are dealing with bare nuclei and bare electrons — no screening, no pseudopotentials, no effective interactions — the elementary pair potentials carry the familiar $1/|\vb r|$ form,
+Since we are dealing with bare nuclei and bare electrons (no screening, no pseudopotentials, no effective interactions) the elementary pair potentials carry the familiar $1/|\vb r|$ form,
 
 $$
 \begin{align}
@@ -64,7 +64,7 @@ $$
 
 $V_{e\text{-}e}$ and $V_{K\text{-}K}$ are repulsive, $V_{e\text{-}K}$ is attractive. Note also what is *not* in this Hamiltonian: no spin-orbit coupling, no relativistic kinematics, no external electromagnetic field, no internal nuclear structure - at the moment there is no need to overcomplicate things.
 
-The Hamiltonian (2.2)–(2.5) looks innocent but is in fact totally unmanageable: it acts on a Hilbert space whose dimension grows exponentially in $N_K + N_e \sim 10^{23}$. No analytic treatment, and no honest numerical one, of the full problem is conceivable. Progress requires identifying a small parameter and organising the calculation as an expansion around the limit in which that parameter vanishes.
+The Hamiltonian (2.2) to (2.5) looks innocent but is in fact totally unmanageable: it acts on a Hilbert space whose dimension grows exponentially in $N_K + N_e \sim 10^{23}$. No analytic treatment, and no honest numerical one, of the full problem is conceivable. Progress requires identifying a small parameter and organising the calculation as an expansion around the limit in which that parameter vanishes.
 
 ## 2.1.1 Atomic units and the small parameter $m/M_k$
 

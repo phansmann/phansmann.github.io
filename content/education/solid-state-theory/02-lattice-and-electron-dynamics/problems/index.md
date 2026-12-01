@@ -6,7 +6,7 @@ minutes: 120
 weight: 900
 ---
 
-{{< box type="exercise" title="Problem 2.1: Born–Oppenheimer approximation for the hydrogen molecule ion H$_2^+$ (after Czycholl, Problem 3.2)" >}}
+{{< box type="exercise" title="Problem 2.1: Born-Oppenheimer approximation for the hydrogen molecule ion H$_2^+$ (after Czycholl, Problem 3.2)" >}}
 
 Consider a one-dimensional model of H$_2^+$: two protons of mass $M$ at positions $R_1 = -a$ and $R_2 = +a$ (so that the internuclear distance is $d = 2a$), and a single electron at position $x$. The Hamiltonian is
 
@@ -49,7 +49,7 @@ with $V(x_i) = \bigl(|x_i - a| + \delta\bigr)^{-1} + \bigl(|x_i + a| + \delta\bi
 
 **(c) Electronic eigenvalues and wavefunctions.** Diagonalise $\mathsf{H}$ numerically for $a = 1$ and $a = 7$. In each case plot the four lowest eigenstates $\psi_n(x)$ and report $E_1,\ldots,E_4$. Discuss the physical interpretation of the two lowest states (bonding and antibonding character, even/odd symmetry).
 
-**(d) Adiabatic potential for the protons.** According to the Born–Oppenheimer approximation, once the electronic eigenvalue $E_n(a)$ is known as a function of the nuclear separation $d = 2a$, the **adiabatic potential energy surface** for the protons is
+**(d) Adiabatic potential for the protons.** According to the Born-Oppenheimer approximation, once the electronic eigenvalue $E_n(a)$ is known as a function of the nuclear separation $d = 2a$, the **adiabatic potential energy surface** for the protons is
 
 $$
 \begin{align}
