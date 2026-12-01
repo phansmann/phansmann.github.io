@@ -1,0 +1,56 @@
+% target: content/education/models-and-their-genealogy/02-itinerant-electrons/zsa.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 2: the Zaanen-Sawatzky-Allen classification of Sec. 2.4.1.2,
+% drawn in the electron picture (energy upward, schematic densities of states to the right).
+% Left: U_d < Delta, the gap lies between the lower and the upper Hubbard band (Mott-Hubbard insulator).
+% Right: Delta < U_d, the gap lies between the O p band and the upper Hubbard band (charge-transfer insulator).
+% U_d is drawn as the distance of the two Hubbard bands, Delta as the distance of the O p band from the
+% upper Hubbard band. Positions are schematic.
+\tikzset{
+  occ/.style={line width=0.6pt},
+  hd/.style={font=\small, anchor=south, align=center},
+  sz/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.7pt},
+}
+% \band{centre}{width}{height}{colour}{fill percentage}{label}
+\newcommand{\band}[6]{%
+  \fill[#4!#5] (0,#1-2*#2) -- plot[domain=-2*#2:2*#2, samples=40, smooth] ({#3*exp(-(\x/#2)^2)}, {#1+\x}) -- (0,#1+2*#2) -- cycle;
+  \draw[occ, #4!60!black] plot[domain=-2*#2:2*#2, samples=40, smooth] ({#3*exp(-(\x/#2)^2)}, {#1+\x});
+  \node[font=\small, anchor=west] at (#3+0.08,#1) {#6};}
+\begin{document}
+\begin{tikzpicture}
+  % ---------------- Mott-Hubbard ----------------
+  \begin{scope}
+    \draw[axis] (0,-0.8) -- (0,4.4) node[above, font=\small] {$E$};
+    \band{0}{0.28}{1.5}{famber}{45}{O $p$ band}
+    \band{1.2}{0.22}{0.9}{fteal}{45}{lower Hubbard band}
+    \band{3.2}{0.22}{0.9}{fteal}{12}{upper Hubbard band}
+    \fill[fgrey!12] (-0.05,1.62) rectangle (2.3,2.78);
+    \node[font=\small, fgrey!80!black] at (1.45,2.2) {gap};
+    \draw[sz, fred] (-0.4,1.2) -- node[left, font=\small] {$U_d$} (-0.4,3.2);
+    \draw[sz, fblue] (-1.2,0) -- node[left, font=\small] {$\Delta$} (-1.2,3.2);
+    \draw[fgrey!60, densely dotted] (-1.3,0) -- (0,0) (-1.3,3.2) -- (0,3.2) (-0.5,1.2) -- (0,1.2);
+    \node[hd] at (0.9,4.85) {Mott-Hubbard insulator\\$U_d < \Delta$};
+  \end{scope}
+  % ---------------- charge transfer ----------------
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[axis] (0,-0.8) -- (0,4.4) node[above, font=\small] {$E$};
+    \band{0}{0.22}{0.9}{fteal}{45}{lower Hubbard band}
+    \band{1.4}{0.28}{1.5}{famber}{45}{O $p$ band}
+    \band{3.2}{0.22}{0.9}{fteal}{12}{upper Hubbard band}
+    \fill[fgrey!12] (-0.05,1.98) rectangle (2.3,2.78);
+    \node[font=\small, fgrey!80!black] at (1.45,2.38) {gap};
+    \draw[sz, fred] (-1.2,0) -- node[left, font=\small] {$U_d$} (-1.2,3.2);
+    \draw[sz, fblue] (-0.4,1.4) -- node[left, font=\small] {$\Delta$} (-0.4,3.2);
+    \draw[fgrey!60, densely dotted] (-1.3,0) -- (0,0) (-1.3,3.2) -- (0,3.2) (-0.5,1.4) -- (0,1.4);
+    \node[hd] at (0.9,4.85) {charge-transfer insulator\\$\Delta < U_d$};
+  \end{scope}
+  % legend
+  \begin{scope}[shift={(2.4,-2.2)}]
+    \fill[fteal!45] (0,0.9) rectangle (0.35,1.15); \draw[fteal!60!black, line width=0.4pt] (0,0.9) rectangle (0.35,1.15);
+    \node[font=\footnotesize, anchor=west] at (0.4,1.02) {occupied};
+    \fill[fteal!12] (2.2,0.9) rectangle (2.55,1.15); \draw[fteal!60!black, line width=0.4pt] (2.2,0.9) rectangle (2.55,1.15);
+    \node[font=\footnotesize, anchor=west] at (2.6,1.02) {empty};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

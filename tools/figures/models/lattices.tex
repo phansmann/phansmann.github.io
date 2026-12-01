@@ -1,0 +1,115 @@
+% target: content/education/models-and-their-genealogy/02-itinerant-electrons/lattices.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 2: one lattice sketch per model of itinerant electrons.
+% (a) Hubbard (2.5): one orbital per site, nearest-neighbour t, on-site U.
+% (b) extended Hubbard (2.71): plus V_1 between neighbouring sites.
+% (c) multi-orbital Hubbard (2.69): several orbitals per site, hopping t^{lambda lambda'}_{ij}, Kanamori U, U', J_H.
+% (d) charge-transfer (Emery) model (2.70): Cu d (teal) and O p (amber), t_pd, t_pp, U_d, Delta = eps_p - eps_d.
+% (e) Anderson impurity model (2.38): one correlated level d hybridised (V) with a band eps_k.
+% (f) periodic Anderson model (2.78): one f orbital per site hybridised (V) with the conduction electron of that site.
+\tikzset{
+  site/.style={circle, draw=fteal!70!black, fill=fteal!18, line width=0.6pt, minimum size=17pt, inner sep=0pt},
+  osite/.style={circle, draw=famber!80!black, fill=famber!20, line width=0.6pt, minimum size=12pt, inner sep=0pt},
+  fsite/.style={circle, draw=famber!80!black, fill=famber!25, line width=0.6pt, minimum size=13pt, inner sep=0pt},
+  bond/.style={fgrey!70, line width=0.8pt},
+  hop/.style={->, fblue, line width=0.9pt},
+  int/.style={fred, font=\small},
+  ttl/.style={font=\small, anchor=south},
+  spinup/.style={-{Stealth[length=1.3mm]}, line width=0.7pt},
+  orb/.style={line width=1.3pt, fteal!70!black},
+  vone/.style={fred, line width=0.9pt, decorate, decoration={snake, amplitude=0.9pt, segment length=4pt}},
+}
+\newcommand{\updown}[1]{%
+  \draw[spinup] ($(#1)+(-0.09,-0.13)$) -- ++(0,0.26);
+  \draw[spinup] ($(#1)+(0.09,0.13)$) -- ++(0,-0.26);}
+\newcommand{\up}[1]{\draw[spinup] ($(#1)+(0,-0.13)$) -- ++(0,0.26);}
+\newcommand{\down}[1]{\draw[spinup] ($(#1)+(0,0.13)$) -- ++(0,-0.26);}
+\begin{document}
+\begin{tikzpicture}
+  % ---------------- (a) Hubbard ----------------
+  \begin{scope}
+    \foreach \x in {0,1.2,2.4} \draw[bond] (\x,0) -- (\x,1.2);
+    \foreach \y in {0,1.2} \draw[bond] (0,\y) -- (2.4,\y);
+    \foreach \x in {0,1.2,2.4} \foreach \y in {0,1.2} \node[site] (a\x\y) at (\x,\y) {};
+    \up{0,1.2} \down{1.2,1.2} \up{2.4,0} \down{0,0}
+    \updown{2.4,1.2}
+    \node[int, anchor=west] at (2.62,1.2) {$U$};
+    \draw[hop] (1.12,0.22) to[bend left=35] node[above, font=\small] {$t$} (0.08,0.22);
+    \up{1.2,0}
+    \node[ttl] at (1.2,1.75) {(a) Hubbard (2.5)};
+  \end{scope}
+  % ---------------- (b) extended Hubbard ----------------
+  \begin{scope}[shift={(4.6,0)}]
+    \foreach \x in {0,1.2,2.4} \draw[bond] (\x,0) -- (\x,1.2);
+    \foreach \y in {0,1.2} \draw[bond] (0,\y) -- (2.4,\y);
+    \foreach \x in {0,1.2,2.4} \foreach \y in {0,1.2} \node[site] at (\x,\y) {};
+    \up{0,1.2} \down{1.2,1.2} \up{2.4,0} \down{0,0} \up{1.2,0}
+    \updown{2.4,1.2}
+    \node[int, anchor=west] at (2.62,1.2) {$U$};
+    \draw[vone] (1.2,0.42) -- (1.2,0.78);
+    \node[int, anchor=west] at (1.26,0.6) {$V_1$};
+    \draw[hop] (1.12,-0.22) to[bend left=35] node[below, font=\small] {$t$} (0.08,-0.22);
+    \node[ttl] at (1.2,1.75) {(b) extended Hubbard (2.71)};
+  \end{scope}
+  % ---------------- (c) multi-orbital Hubbard ----------------
+  \begin{scope}[shift={(9.9,0)}]
+    \foreach \x/\n in {0/i,2.2/j} {
+      \draw[fteal!70!black, fill=fteal!8, rounded corners=4pt, line width=0.5pt] (\x-0.55,-0.1) rectangle (\x+0.55,1.3);
+      \draw[orb] (\x-0.35,0.35) -- (\x+0.35,0.35);
+      \draw[orb] (\x-0.35,0.85) -- (\x+0.35,0.85);
+      \node[font=\small, anchor=north] at (\x,-0.12) {$\n$};
+    }
+    \node[font=\scriptsize, anchor=east] at (-0.6,0.35) {$\lambda=1$};
+    \node[font=\scriptsize, anchor=east] at (-0.6,0.85) {$\lambda=2$};
+    \up{-0.12,0.85} \up{0.12,0.35}
+    \up{2.2,0.85}
+    \draw[hop, <->] (0.4,0.85) -- node[above, font=\small] {$t^{22}_{ij}$} (1.8,0.85);
+    \draw[hop, <->] (0.4,0.35) -- (1.8,0.80);
+    \node[font=\small, fblue, anchor=north] at (1.25,0.5) {$t^{12}_{ij}$};
+    \node[int, anchor=north] at (0,-0.5) {$U,\ U',\ J_{\mathrm H}$};
+    \node[ttl] at (1.1,1.75) {(c) multi-orbital Hubbard (2.69)};
+  \end{scope}
+  % ---------------- (d) Emery ----------------
+  \begin{scope}[shift={(0.2,-4.2)}]
+    \draw[bond] (-0.5,0) -- (2.9,0) (-0.5,2.0) -- (2.9,2.0) (0,-0.5) -- (0,2.5) (2.4,-0.5) -- (2.4,2.5);
+    \draw[fgrey, dashed, line width=0.6pt] (1.2,0) -- (0,1.0);
+    \node[font=\small, fgrey!80!black, anchor=south west] at (0.62,0.5) {$t_{pp}$};
+    \foreach \x in {0,2.4} \foreach \y in {0,2.0} \node[site] at (\x,\y) {};
+    \foreach \p in {(1.2,0),(1.2,2.0),(0,1.0),(2.4,1.0)} \node[osite] at \p {};
+    \updown{0,2.0} \up{2.4,2.0} \down{0,0} \up{2.4,0}
+    \node[int, anchor=south east] at (-0.1,2.1) {$U_d$};
+    \draw[hop] (2.15,1.95) to[bend right=30] node[above, font=\small] {$t_{pd}$} (1.38,2.2);
+    \node[font=\scriptsize, fteal!60!black, anchor=north east] at (-0.2,-0.2) {Cu $d$};
+    \node[font=\scriptsize, famber!80!black, anchor=north] at (1.2,-0.18) {O $p$};
+    \node[font=\small, anchor=west] at (2.6,0.45) {$\Delta = \varepsilon_p - \varepsilon_d$};
+    \node[ttl] at (1.2,2.55) {(d) charge transfer (2.70)};
+  \end{scope}
+  % ---------------- (e) Anderson impurity ----------------
+  \begin{scope}[shift={(5.8,-4.2)}]
+    \shade[top color=fblue!8, bottom color=fblue!30, rounded corners=6pt] (-0.2,0) rectangle (2.8,0.9);
+    \draw[fblue!70!black, rounded corners=6pt, line width=0.5pt] (-0.2,0) rectangle (2.8,0.9);
+    \node[font=\small, fblue!70!black] at (1.3,0.3) {band $\varepsilon_{\vb k}$};
+    \node[site] (d) at (1.3,1.95) {};
+    \up{1.3,1.95}
+    \node[font=\small, anchor=west] at (1.55,1.95) {$d$: $\varepsilon_d$, $U$};
+    \foreach \x in {0.3,0.8,1.8,2.3} \draw[fgrey, line width=0.6pt] (d) -- (\x,0.9);
+    \node[font=\small, fgrey!70!black, anchor=east] at (0.62,1.45) {$V$};
+    \node[ttl] at (1.3,2.55) {(e) Anderson impurity (2.38)};
+  \end{scope}
+  % ---------------- (f) periodic Anderson ----------------
+  \begin{scope}[shift={(10.6,-4.2)}]
+    \draw[bond] (-0.3,0.3) -- (3.0,0.3);
+    \foreach \x in {0,0.9,1.8,2.7} {
+      \draw[fgrey, line width=0.6pt] (\x,0.3) -- (\x,1.55);
+      \node[site, minimum size=13pt] at (\x,0.3) {};
+      \node[fsite] at (\x,1.55) {};
+      \up{\x,1.55}
+    }
+    \node[font=\small, anchor=west] at (2.9,1.55) {$f$: $\varepsilon_f$, $U$};
+    \node[font=\small, anchor=east] at (0,0.93) {$V$};
+    \node[font=\small, anchor=north] at (1.35,0.05) {conduction band $\varepsilon_{\vb k}$};
+    \node[ttl] at (1.35,2.55) {(f) periodic Anderson (2.78)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,59 @@
+% target: content/education/models-and-their-genealogy/04-spin-models/anisotropy.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 4.
+% (a) The XXZ model (2.74) in the plane of its two couplings: Heisenberg (2.37) on the diagonal J_perp = J_z,
+%     XY model on the axis J_z = 0, Ising model (2.75) on the axis J_perp = 0 (Sec. 2.4.2.3).
+% (b) Kitaev model (2.76) on the honeycomb lattice: each of the three bonds of a site couples a different
+%     spin component, K S^gamma_i S^gamma_j on the bonds of direction gamma = x, y, z (Sec. 2.4.2.4).
+\tikzset{
+  bx/.style={fblue, line width=1.6pt},
+  by/.style={famber, line width=1.6pt},
+  bz/.style={fred, line width=1.6pt},
+  sa/.style={circle, fill=black, inner sep=0pt, minimum size=4.5pt},
+  sb/.style={circle, draw=black, fill=white, line width=0.6pt, inner sep=0pt, minimum size=4.5pt},
+}
+\begin{document}
+\begin{tikzpicture}
+  % ---------------- (a) XXZ plane ----------------
+  \begin{scope}
+    \draw[axis] (-2.2,0) -- (2.6,0) node[right, font=\small, text=black] {$J_\perp$};
+    \draw[axis] (0,-2.2) -- (0,2.6) node[above, font=\small, text=black] {$J_z$};
+    \draw[fteal!70!black, line width=1.6pt] (-2.0,-2.0) -- (2.2,2.2);
+    \node[font=\small, fteal!60!black, anchor=west, align=left] at (2.25,2.1) {Heisenberg\\[-1pt]{\footnotesize $J_\perp = J_z$, SU(2)}};
+    \draw[fblue, line width=1.6pt] (-2.0,0) -- (2.4,0);
+    \node[font=\small, fblue, anchor=north west, align=left] at (1.0,-0.08) {XY\\[-1pt]{\footnotesize $J_z = 0$, U(1)}};
+    \draw[fred, line width=1.6pt] (0,-2.0) -- (0,2.4);
+    \node[font=\small, fred, anchor=east, align=right] at (-0.1,1.7) {Ising\\[-1pt]{\footnotesize $J_\perp = 0$, $\mathbb{Z}_2$: $\hat S^z\to-\hat S^z$}};
+    \fill[fgrey!80!black] (1.8,0.8) circle (2pt);
+    \node[font=\small, fgrey!80!black, anchor=west, align=left] at (1.9,0.8) {XXZ\\[-1pt]{\footnotesize U(1)}};
+    \node[font=\small, anchor=south] at (0.2,3.0) {(a) XXZ model (2.74)};
+  \end{scope}
+  % ---------------- (b) Kitaev honeycomb ----------------
+  \begin{scope}[shift={(7.6,0.2)}]
+    \begin{scope}
+      \clip (0,0) circle (2.15);
+      \foreach \i in {-3,...,3} \foreach \j in {-3,...,3} {
+        \pgfmathsetmacro{\x}{0.6928*\i + 0.3464*\j}
+        \pgfmathsetmacro{\y}{0.6*\j}
+        \draw[bz] (\x,\y) -- ++(0,0.4);
+        \draw[bx] (\x,\y) -- ++(0.3464,-0.2);
+        \draw[by] (\x,\y) -- ++(-0.3464,-0.2);
+      }
+      \foreach \i in {-3,...,3} \foreach \j in {-3,...,3} {
+        \pgfmathsetmacro{\x}{0.6928*\i + 0.3464*\j}
+        \pgfmathsetmacro{\y}{0.6*\j}
+        \node[sa] at (\x,\y) {};
+        \node[sb] at (\x,\y+0.4) {};
+      }
+    \end{scope}
+    \draw[fgrey!60, line width=0.4pt] (0,0) circle (2.15);
+    \begin{scope}[shift={(2.6,0.6)}]
+      \draw[bx] (0,0.6) -- (0.5,0.6) node[right, font=\small, text=black] {$x$ bonds: $K\hat S^x_i\hat S^x_j$};
+      \draw[by] (0,0) -- (0.5,0) node[right, font=\small, text=black] {$y$ bonds: $K\hat S^y_i\hat S^y_j$};
+      \draw[bz] (0,-0.6) -- (0.5,-0.6) node[right, font=\small, text=black] {$z$ bonds: $K\hat S^z_i\hat S^z_j$};
+    \end{scope}
+    \node[font=\small, anchor=south] at (1.6,2.8) {(b) Kitaev model on the honeycomb lattice (2.76)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

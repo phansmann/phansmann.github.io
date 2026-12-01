@@ -1,0 +1,61 @@
+% target: content/education/models-and-their-genealogy/03-downfolding/df-heisenberg.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 3: Hubbard -> Heisenberg (Sec. 2.2).
+% Left: the blocks Q_m of the half-filled Hubbard model by doublon number m, at the energies m U of the
+% atomic limit (not to scale). Kept: P = Q_0 (one electron per site, 2^N spin states). Eliminated: Q = Q_1 + Q_2 + ...
+% The hopping connects neighbouring blocks only (2.13), P T P = 0 (2.14), and moves doublons inside Q_1.
+% The virtual path P -> Q_1 -> P (hop, pay U, hop back) gives H_eff = -P T^2 P / U (2.21).
+% Right: the result on one bond, J (S_i.S_j - 1/4) with J = 4 t^2/U (2.37): singlet at -J, triplet at 0.
+\tikzset{
+  blk/.style={rounded corners=4pt, line width=0.6pt},
+  keep/.style={blk, draw=fteal!70!black, fill=fteal!14},
+  elim/.style={blk, draw=fgrey, fill=fgrey!12},
+  st/.style={circle, draw=fgrey!80!black, fill=white, line width=0.4pt, minimum size=11pt, inner sep=0pt},
+  spinup/.style={-{Stealth[length=1.1mm]}, line width=0.6pt},
+  hopv/.style={-{Stealth[length=2mm]}, fblue, line width=1pt},
+  lab/.style={font=\small, anchor=west},
+}
+\newcommand{\up}[1]{\draw[spinup] ($(#1)+(0,-0.11)$) -- ++(0,0.22);}
+\newcommand{\down}[1]{\draw[spinup] ($(#1)+(0,0.11)$) -- ++(0,-0.22);}
+\newcommand{\updown}[1]{\draw[spinup] ($(#1)+(-0.07,-0.11)$) -- ++(0,0.22); \draw[spinup] ($(#1)+(0.07,0.11)$) -- ++(0,-0.22);}
+% \chain{y}{spec}: four sites at x = 0.5..2.0, spec = u, d, b (both) or o (empty)
+\newcommand{\chainsites}[1]{\foreach \x in {0.5,1.0,1.5,2.0} \node[st] at (\x,#1) {};}
+\begin{document}
+\begin{tikzpicture}
+  % energy axis
+  \draw[axis] (-0.6,-0.7) -- (-0.6,5.0) node[above, font=\small] {energy};
+  \foreach \y/\l in {0/0, 2.2/U, 4.0/2U} \draw[fgrey, line width=0.5pt] (-0.68,\y) -- (-0.52,\y) node[left=3pt, font=\small, text=black] {$\l$};
+  % blocks
+  \draw[keep] (0,-0.45) rectangle (4.6,0.45);
+  \draw[elim] (0,1.75) rectangle (4.6,2.65);
+  \draw[elim] (0,3.55) rectangle (4.6,4.45);
+  \node[font=\small, fgrey!80!black] at (2.3,4.85) {$\vdots$};
+  % sites in each block
+  \chainsites{0}   \up{0.5,0} \down{1.0,0} \up{1.5,0} \down{2.0,0}
+  \chainsites{2.2} \up{0.5,2.2} \updown{1.0,2.2} \down{2.0,2.2}
+  \chainsites{4.0} \updown{0.5,4.0} \updown{1.5,4.0}
+  % labels inside blocks
+  \node[lab] at (2.35,0.12) {$\hat P = \hat Q_0$: spins};
+  \node[lab, font=\footnotesize] at (2.35,-0.2) {$2^N$ states, kept};
+  \node[lab] at (2.35,2.32) {$\hat Q_1$: one pair};
+  \node[lab, font=\footnotesize] at (2.35,2.0) {eliminated};
+  \node[lab] at (2.35,4.12) {$\hat Q_2$: two pairs};
+  \node[lab, font=\footnotesize] at (2.35,3.8) {eliminated};
+  % hopping between blocks
+  \draw[hopv] (6.0,0.45) -- node[left, font=\small] {$t$} (6.0,1.75);
+  \draw[hopv] (6.3,1.75) -- node[right, font=\small] {$t$} (6.3,0.45);
+  \draw[fgrey, line width=0.7pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (6.15,2.65) -- node[right, font=\small] {$\hat T$} (6.15,3.55);
+  \draw[fgrey, line width=0.6pt, ->] (4.6,2.4) arc (90:-90:0.2) node[pos=0.5, right, font=\footnotesize] {$\hat Q_1\hat T\hat Q_1$};
+  \node[font=\footnotesize, fteal!60!black, anchor=north] at (2.3,-0.5) {$\hat P\hat T\hat P = 0$};
+  % result on a bond
+  \begin{scope}[shift={(9.6,0)}]
+    \draw[axis] (-0.3,-0.9) -- (-0.3,1.2);
+    \draw[level, fred] (0,-0.7) -- (1.2,-0.7) node[lab] {singlet: $-J$};
+    \draw[level, fteal!70!black] (0,0.5) -- (1.2,0.5) node[lab] {triplet: $0$};
+    \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.6pt] (0.6,-0.62) -- node[right, font=\small] {$J$} (0.6,0.42);
+    \node[font=\small, anchor=south, align=center] at (1.1,1.35) {one bond, $\hat P\mathcal H$\\[1pt] $J = 4t^2/U$};
+  \end{scope}
+  \draw[-{Stealth[length=2.4mm]}, fred, line width=1.2pt] (6.9,0) -- node[above, font=\small, text=black] {$-\tfrac{1}{U}\hat P\hat T^2\hat P$} (8.9,0);
+\end{tikzpicture}
+\end{document}

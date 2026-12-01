@@ -1,0 +1,65 @@
+% target: content/education/models-and-their-genealogy/03-downfolding/df-kondo.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 3: Anderson impurity -> Kondo (Sec. 2.3).
+% Left: the blocks P_m of the Anderson model by impurity occupation n_d (2.42)-(2.44). Kept: P = P_1 (local moment
+% plus free band). Eliminated: Q = P_0 + P_2, which lie above P_1 by at least |eps_d| and U + eps_d (2.48).
+% Every block carries the free band H_c (drawn as a gradient strip), so the kept block is gapless.
+% H_V connects P_1 with P_0 and P_2 only (2.46): no matrix elements between P_0 and P_2.
+% Right: the hierarchy of scales. Approximation A (2.41)/(2.54): Gamma << |eps_d|, U + eps_d.
+% Approximation B (2.66): band energies (cutoff D) << |eps_d|, U + eps_d. Kondo scale T_K ~ D exp(-1/rho J) (Sec. 2.3.9).
+% Vertical positions are schematic, not to scale.
+\tikzset{
+  blk/.style={rounded corners=4pt, line width=0.6pt},
+  keep/.style={blk, draw=fteal!70!black, fill=fteal!14},
+  elim/.style={blk, draw=fgrey, fill=fgrey!12},
+  st/.style={circle, draw=fgrey!80!black, fill=white, line width=0.4pt, minimum size=12pt, inner sep=0pt},
+  spinup/.style={-{Stealth[length=1.1mm]}, line width=0.6pt},
+  hopv/.style={-{Stealth[length=2mm]}, fblue, line width=1pt},
+  lab/.style={font=\small, anchor=west},
+  sc/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, line width=0.6pt},
+}
+\newcommand{\up}[1]{\draw[spinup] ($(#1)+(0,-0.12)$) -- ++(0,0.24);}
+\newcommand{\updown}[1]{\draw[spinup] ($(#1)+(-0.07,-0.12)$) -- ++(0,0.24); \draw[spinup] ($(#1)+(0.07,0.12)$) -- ++(0,-0.24);}
+% \bandstrip{x}{y}: the free band inside a block
+\newcommand{\bandstrip}[2]{\shade[left color=fblue!35, right color=fblue!5] (#1,#2-0.13) rectangle ++(0.9,0.26);}
+\begin{document}
+\begin{tikzpicture}
+  \draw[axis] (-0.5,-0.7) -- (-0.5,4.0) node[above, font=\small] {energy};
+  % kept block P_1
+  \draw[keep] (0,-0.45) rectangle (6.6,0.45);
+  \node[st] at (0.4,0) {}; \up{0.4,0}
+  \node[font=\small] at (0.85,0) {$+$}; \bandstrip{1.15}{0}
+  \node[lab] at (2.2,0.12) {$\hat P = \hat P_1$: moment $+$ band};
+  \node[lab, font=\footnotesize] at (2.2,-0.2) {kept, gapless: $\hat H_{PP}\neq0$};
+  % eliminated block P_0
+  \draw[elim] (0,1.75) rectangle (3.0,2.55);
+  \node[st] at (0.4,2.15) {};
+  \node[font=\small] at (0.85,2.15) {$+$}; \bandstrip{1.15}{2.15}
+  \node[font=\small, anchor=west, align=left] at (2.1,2.15) {$\hat P_0$};
+  % eliminated block P_2
+  \draw[elim] (3.6,2.75) rectangle (6.6,3.55);
+  \node[st] at (4.0,3.15) {}; \updown{4.0,3.15}
+  \node[font=\small] at (4.45,3.15) {$+$}; \bandstrip{4.75}{3.15}
+  \node[font=\small, anchor=west] at (5.7,3.15) {$\hat P_2$};
+  % costs
+  \draw[sc, fred] (-0.2,0.0) -- node[left, font=\small] {$\abs{\varepsilon_d}$} (-0.2,2.15);
+  \draw[fgrey!60, densely dotted] (-0.3,2.15) -- (0,2.15) (6.6,3.15) -- (7.2,3.15) (6.6,0) -- (7.2,0);
+  \draw[sc, fred] (7.05,0.0) -- node[right, font=\small] {$U + \varepsilon_d$} (7.05,3.15);
+  % hybridisation
+  \draw[hopv, <->] (1.5,0.45) -- node[right, font=\small] {$V$} (1.5,1.75);
+  \draw[hopv, <->] (5.1,0.45) -- node[right, font=\small] {$V$} (5.1,2.75);
+  \draw[fgrey, line width=0.6pt] (3.0,2.35) -- (3.6,2.95);
+  \node[fred, font=\small] at (3.3,2.65) {$\times$};
+  \node[font=\footnotesize, fgrey!80!black, anchor=south] at (1.5,2.6) {eliminated};
+  \node[font=\footnotesize, fgrey!80!black, anchor=south] at (5.1,3.6) {eliminated};
+  % scale hierarchy
+  \begin{scope}[shift={(9.8,0)}]
+    \node[font=\small, anchor=south] at (1.0,3.4) {energy scales};
+    \draw[axis] (0,-0.2) -- (0,3.3);
+    \foreach \y/\t in {2.8/{$\abs{\varepsilon_d},\ U + \varepsilon_d$: charge fluctuations}, 1.6/{$D$: band cutoff, Approximation B}, 0.2/{$T_K \sim D\,e^{-1/\rho J}$, Kondo scale}}
+      {\draw[fgrey, line width=0.6pt] (-0.1,\y) -- (0.1,\y); \node[lab] at (0.2,\y) {\t};}
+    \node[font=\small, anchor=west, align=left] at (-0.2,-0.75) {Approximation A:\ $\Gamma = \pi\rho V^2 \ll \abs{\varepsilon_d},\ U + \varepsilon_d$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

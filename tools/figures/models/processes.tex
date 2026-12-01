@@ -1,0 +1,70 @@
+% target: content/education/models-and-their-genealogy/05-interaction-operators/processes.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 5: the processes contained in the three interaction operators.
+% (a) density-density: the first line of the Kanamori interaction (1.78), only n n terms: U for two electrons
+%     in one orbital, U' for antiparallel and U' - J_H for parallel spins in two different orbitals. No arrows.
+% (b) Kanamori (1.78): in addition the spin flip and the pair hopping, both with amplitude J_H
+%     (signs as in (1.78): - J_H for the spin flip, + J_H for the pair hopping).
+% (c) full Coulomb interaction of a d shell (1.75): every process with m1 + m2 = m3 + m4 (L_z conserved),
+%     weighted by F^0, F^2, F^4. Example drawn: (m = 2, m = -1) -> (m = 1, m = 0); its matrix element
+%     sqrt(6) (-F^2/49 + 5 F^4/441) is non-zero (checked with Eq. (1.75)).
+\tikzset{
+  orb/.style={line width=1.4pt, fteal!70!black},
+  spinup/.style={-{Stealth[length=1.3mm]}, line width=0.7pt},
+  proc/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, fred, line width=1pt},
+  en/.style={font=\small, anchor=north},
+  ttl/.style={font=\small, anchor=south},
+}
+\newcommand{\up}[1]{\draw[spinup] ($(#1)+(0,-0.02)$) -- ++(0,0.3);}
+\newcommand{\down}[1]{\draw[spinup] ($(#1)+(0,0.28)$) -- ++(0,-0.3);}
+% \two{x}{y}: orbitals alpha (left) and alpha' (right) of width 0.5 at height y
+\newcommand{\two}[2]{\fill[flight, rounded corners=3pt] (#1-0.1,#2-0.12) rectangle (#1+1.35,#2+0.42);
+  \draw[orb] (#1,#2) -- ++(0.5,0); \draw[orb] (#1+0.75,#2) -- ++(0.5,0);}
+\begin{document}
+\begin{tikzpicture}
+  % ---------------- (a) density-density ----------------
+  \begin{scope}
+    \two{0}{0} \up{0.18,0} \down{0.32,0}
+    \node[en] at (0.62,-0.08) {$U$};
+    \two{1.8}{0} \up{2.05,0} \down{2.8,0}
+    \node[en] at (2.42,-0.08) {$U'$};
+    \two{3.6}{0} \up{3.85,0} \up{4.6,0}
+    \node[en] at (4.22,-0.08) {$U' - J_{\mathrm H}$};
+    \node[font=\scriptsize, fgrey!80!black] at (0.25,0.62) {$\alpha$};
+    \node[font=\scriptsize, fgrey!80!black] at (1.0,0.62) {$\alpha'$};
+    \node[ttl] at (2.4,1.0) {(a) density-density: only $\hat n\hat n$ terms};
+  \end{scope}
+  % ---------------- (b) Kanamori ----------------
+  \begin{scope}[shift={(0,-2.6)}]
+    % spin flip
+    \two{0}{0} \up{0.25,0} \down{1.0,0}
+    \two{2.3}{0} \down{2.55,0} \up{3.3,0}
+    \draw[proc] (1.4,0.15) -- node[above, font=\small, text=black] {$J_{\mathrm H}$} (2.05,0.15);
+    \node[en] at (1.72,-0.25) {spin flip};
+    % pair hopping
+    \two{4.4}{0} \up{4.58,0} \down{4.72,0}
+    \two{6.7}{0} \up{7.63,0} \down{7.77,0}
+    \draw[proc] (5.8,0.15) -- node[above, font=\small, text=black] {$J_{\mathrm H}$} (6.45,0.15);
+    \node[en] at (6.12,-0.25) {pair hopping};
+    \node[ttl] at (4.0,0.75) {(b) Kanamori: $\hat n\hat n$ terms of (a) plus};
+  \end{scope}
+  % ---------------- (c) full Coulomb, d shell ----------------
+  \begin{scope}[shift={(10.0,-2.6)}]
+    \foreach \m/\x in {-2/0, -1/0.7, 0/1.4, 1/2.1, 2/2.8} {
+      \draw[orb] (\x,0) -- ++(0.5,0);
+      \node[font=\scriptsize, anchor=north] at (\x+0.25,-0.05) {$\m$};
+    }
+    \node[font=\scriptsize, anchor=north east] at (-0.05,-0.05) {$m =$};
+    % before: electrons in m = 2 and m = -1 (dark), after: m = 1 and m = 0 (red)
+    \up{3.05,0} \down{0.95,0}
+    \draw[spinup, fred] ($(2.35,0)+(0,-0.02)$) -- ++(0,0.3);
+    \draw[spinup, fred] ($(1.65,0)+(0,0.28)$) -- ++(0,-0.3);
+    \draw[->, fred, line width=0.8pt] (2.95,0.45) to[bend right=40] (2.45,0.45);
+    \draw[->, fred, line width=0.8pt] (1.05,0.45) to[bend left=40] (1.55,0.45);
+    \node[font=\small, align=center, anchor=north] at (1.65,-0.5) {$m_1 + m_2 = m_3 + m_4$\\[1pt]weights $F^0, F^2, F^4$};
+    \node[ttl, align=center] at (1.65,2.0) {(c) full Coulomb interaction};
+    \node[font=\footnotesize, align=center, anchor=south] at (1.65,1.0) {e.g.\ $(2,-1)\to(1,0)$\\[-1pt]and all other $L_z$-conserving\\[-1pt]processes of the $d$ shell};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+% target: content/education/models-and-their-genealogy/04-spin-models/double-exchange.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 4: double exchange (Sec. 2.4.3.3).
+% Large amber arrows: classical local spins S = 3/2 (t_2g) on two sites, enclosing the angle theta_ij.
+% Small blue arrow: the mobile e_g electron, whose spin follows the local spin for J_H >> |t|.
+% Its hopping is reduced to t cos(theta_ij / 2) (Anderson and Hasegawa 1955): t for parallel spins, 0 for antiparallel.
+\tikzset{
+  st/.style={circle, draw=fteal!70!black, fill=fteal!14, line width=0.6pt, minimum size=30pt, inner sep=0pt},
+  core/.style={-{Stealth[length=2.6mm]}, famber!90!black, line width=2.2pt},
+  el/.style={-{Stealth[length=1.5mm]}, fblue, line width=0.9pt},
+  hop/.style={->, fblue, line width=0.9pt},
+}
+% \pair{x shift}{angle of second spin from vertical}{label}
+\newcommand{\pair}[3]{%
+  \begin{scope}[shift={(#1,0)}]
+    \node[st] (a) at (0,0) {};
+    \node[st] (b) at (1.6,0) {};
+    \draw[core] (0,-0.42) -- (0,0.42);
+    \draw[core] ($(1.6,0)+({0.42*sin(#2)},{-0.42*cos(#2)})$) -- ($(1.6,0)+({-0.42*sin(#2)},{0.42*cos(#2)})$);
+    \draw[el] (0.3,-0.2) -- (0.3,0.2);
+    \draw[hop] (0.35,0.55) to[bend left=35] (1.3,0.55);
+    \node[font=\small, anchor=north] at (0.8,-0.75) {#3};
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}
+  \pair{0}{0}{$\theta_{ij} = 0$: hopping $t$}
+  \pair{3.6}{60}{$t\cos(\theta_{ij}/2)$}
+  \pair{7.2}{180}{$\theta_{ij} = \pi$: hopping $0$}
+  % angle mark in the middle pair
+  \draw[fgrey, line width=0.5pt] (5.2,0) -- (5.2,0.62);
+  \draw[fgrey, line width=0.5pt] (5.2,0.5) arc (90:150:0.5);
+  \node[font=\footnotesize, fgrey!80!black] at (5.0,0.78) {$\theta_{ij}$};
+  \node[font=\small, anchor=west, align=left] at (9.6,0.0) {\textcolor{famber!90!black}{local spin $S = \tfrac32$}\\[1pt]\textcolor{fblue}{$e_g$ electron}\\[1pt]$J_{\mathrm H}\gg\abs{t}$};
+\end{tikzpicture}
+\end{document}

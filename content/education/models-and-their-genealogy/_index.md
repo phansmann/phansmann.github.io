@@ -13,4 +13,4 @@ cascade:
   - target: {kind: page}
     layout: "lesson"
 ---
-MODELS INTRODUCTION PLACEHOLDER
+This special topic condenses [Chapter 2](../quantum-field-theory-in-condensed-matter/02-models/) of the course Quantum Field Theory in Condensed Matter into short, visual episodes. It sets the effective Hamiltonians of that chapter into relation: every model descends from the general lattice Hamiltonian by truncation, by a special case, or by downfolding the charge fluctuations at strong coupling. For the Hubbard-type models it then compares the interaction operators, from the density-density form via the Kanamori interaction to the full Coulomb interaction of a shell with its Slater integrals. The lattices, tight-binding bands, densities of states and Fermi surfaces behind these models can be built and explored in the [Playground](/playground/), which is to be extended to interaction operators.

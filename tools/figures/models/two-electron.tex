@@ -1,0 +1,55 @@
+% target: content/education/models-and-their-genealogy/05-interaction-operators/two-electron.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Topic "Models and Their Genealogy", episode 5: two electrons in two equivalent orbitals (Exercise 1.5).
+% Left, density-density (first line of (1.78)), diagonal in the occupation-number basis:
+%   U' - J_H (2: up-up and down-down in different orbitals), U' (2: antiparallel in different orbitals),
+%   U (2: both electrons in one orbital).
+% Right, Kanamori (1.78): triplet U' - J_H (3), singlets U' + J_H, U - J_H, U + J_H (Exercise 1.5 (c)).
+% The spin flip mixes the two antiparallel states (U' -> U' - J_H and U' + J_H), the pair hopping mixes the two
+% doubly occupied states (U -> U - J_H and U + J_H). Drawn for U' = U - 2 J_H with U = 4, J_H = 0.7
+% (then U' + J_H = U - J_H), 1.4 cm per unit. Checked by exact diagonalisation.
+\def\s{1.4}
+\tikzset{
+  lv/.style={line width=1.6pt},
+  conn/.style={fgrey, dashed, line width=0.5pt},
+  lab/.style={font=\small, anchor=west},
+  labl/.style={font=\small, anchor=east},
+  hd/.style={font=\small, anchor=south, align=center},
+}
+\begin{document}
+\begin{tikzpicture}
+  % energies relative to U' - J_H = 1.9
+  \def\ea{0}            % U' - J_H
+  \def\eb{0.7*\s}       % U'
+  \def\ec{2.1*\s}       % U
+  \def\ed{1.4*\s}       % U' + J_H = U - J_H
+  \def\ee{2.8*\s}       % U + J_H
+  % density-density
+  \draw[lv, fteal!70!black] (0,\ea) -- (1.4,\ea);
+  \draw[lv, fteal!70!black] (0,\eb) -- (1.4,\eb);
+  \draw[lv, fteal!70!black] (0,\ec) -- (1.4,\ec);
+  \node[labl] at (-0.1,\ea) {$U' - J_{\mathrm H}$ (2): parallel spins, $\alpha\neq\alpha'$};
+  \node[labl] at (-0.1,\eb) {$U'$ (2): antiparallel spins, $\alpha\neq\alpha'$};
+  \node[labl] at (-0.1,\ec) {$U$ (2): both in one orbital};
+  \node[hd] at (0.7,\ee+0.35) {density-density};
+  % Kanamori
+  \begin{scope}[shift={(3.4,0)}]
+    \draw[lv, fred] (0,\ea) -- (1.4,\ea);
+    \draw[lv, fblue] (0,\ed) -- (1.4,\ed);
+    \draw[lv, fblue] (0,\ee) -- (1.4,\ee);
+    \node[lab] at (1.5,\ea) {triplet, $U' - J_{\mathrm H}$ (3)};
+    \node[lab, align=left] at (1.5,\ed) {two singlets, $U' + J_{\mathrm H}$ and $U - J_{\mathrm H}$};
+    \node[lab] at (1.5,\ee) {singlet, $U + J_{\mathrm H}$ (1)};
+    \node[hd] at (0.7,\ee+0.35) {Kanamori};
+  \end{scope}
+  % connections
+  \draw[conn] (1.4,\ea) -- (3.4,\ea);
+  \draw[conn] (1.4,\eb) -- (3.4,\ea);
+  \draw[conn] (1.4,\eb) -- (3.4,\ed);
+  \node[font=\footnotesize, fgrey!80!black, fill=white, inner sep=1pt] at (2.4,\eb-0.05) {spin flip};
+  \draw[conn] (1.4,\ec) -- (3.4,\ed);
+  \draw[conn] (1.4,\ec) -- (3.4,\ee);
+  \node[font=\footnotesize, fgrey!80!black, fill=white, inner sep=1pt] at (2.4,\ec+0.05) {pair hopping};
+\end{tikzpicture}
+\end{document}
