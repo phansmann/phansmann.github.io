@@ -71,8 +71,6 @@ $$
 
 where $\varepsilon_\alpha$ are the principal curvatures (obtained by diagonalising the Hessian[^1]). If all three $\varepsilon_\alpha$ are positive, $\omega_c$ is a minimum and $n(\omega) \propto \sqrt{\omega - \omega_c}$ for $\omega > \omega_c$. If all three are negative, it is a maximum with $n(\omega) \propto \sqrt{\omega_c - \omega}$ for $\omega < \omega_c$. At saddle points (mixed signs), $n(\omega)$ shows the characteristic kink rather than a divergence in 3D.
 
-{{< sim name="hamiltonian-builder" widget="true" caption="Iso-energy lines and density of states of a tight-binding band, the electronic twin of Fig. 3.8 (electrons follow in Chapter 4). Select the square lattice with a nearest-neighbour hopping $t_1 < 0$: the band $\varepsilon(\vb k) = 2t_1(\cos k_x a + \cos k_y a)$ equals $2\abs{t_1}\,\omega^2(\vb k) - 4\abs{t_1}$ with the dispersion $\omega(\vb q)$ of Fig. 3.8, so the Fermi line at the chemical potential $\mu$ is an iso-frequency contour. Move $\mu$ through the band centre $\mu = 0$, which corresponds to $\omega_{\mathrm{saddle}} = \sqrt 2$: the contour changes its topology and the density of states shows the logarithmic Van Hove singularity. The widget counts states per energy, that is per $\omega^2$. The saddle point and the maximum appear in the same way in $n(\omega)$, the band bottom does not, because $n(\omega) = 2\omega\,\tilde n(\omega^2)$ vanishes linearly at $\omega = 0$ in two dimensions." >}}
-
 ### Density of states of the Debye and Einstein models
 
 The Debye model ($\omega = \bar c_s\,|\vb q|$ with a spherical cutoff at $q_D$) gives a smooth, power-law density of states. In $d = 3$, with three acoustic branches:
