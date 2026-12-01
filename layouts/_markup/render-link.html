@@ -1,0 +1,13 @@
+{{- /* Relative links are made absolute against the page that owns the text, so they still work
+     when the text is shown on another page (include shortcode). Everything else is unchanged. */}}
+{{- $d := .Destination }}
+{{- if and $d (not (strings.HasPrefix $d "/")) (not (strings.HasPrefix $d "#")) (not (strings.Contains $d ":")) }}
+  {{- $frag := "" }}
+  {{- with index (split $d "#") 1 }}{{ $frag = printf "#%s" . }}{{ end }}
+  {{- $path := index (split $d "#") 0 }}
+  {{- $abs := path.Join .Page.RelPermalink $path }}
+  {{- if strings.HasSuffix $path "/" }}{{ $abs = printf "%s/" $abs }}{{ end }}
+  {{- $d = printf "%s%s" $abs $frag }}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

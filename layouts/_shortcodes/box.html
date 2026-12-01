@@ -7,7 +7,7 @@
 {{- $re := `(?s)<details class="reveal">.*?</details>|<figure class="(?:nfig|nvideo)">.*?</figure>` }}
 {{- $blocks := findRE $re .Inner }}
 {{- $texts := split (replaceRE $re "\x00" .Inner) "\x00" }}
-<div class="box box-{{ $type }}">
+<div class="box box-{{ $type }}"{{ if eq (.Get "only") "course" }} data-course-only{{ end }}>
   {{- $head := .Get "title" | default (index $labels $type) }}
   {{- with $head }}<p class="box-title">{{ $.Page.RenderString . }}</p>{{ end }}
   {{- range $i, $t := $texts }}

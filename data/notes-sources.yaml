@@ -1,0 +1,21 @@
+# Which version of a set of lecture notes the web lessons were converted from.
+# The notes are a git repository synced with Overleaf (local clone, not part of this site).
+# After a revision of the notes: diff from `commit` to the new version, update the affected lessons,
+# then the derived pages (see tools/notes-update.md), and set `commit` and `converted` here.
+qft:
+  title: "Quantum Field Theory in Condensed Matter"
+  course: "/education/quantum-field-theory-in-condensed-matter"
+  commit: "aef5d6a"          # notes repository, 2026-12-01 14:56
+  converted: "2026-12-01"
+  pdf: "notes.pdf (compiled from the same version)"
+  chapters:
+    "Contents/Introduction.tex": "_index.md (Introduction)"
+    "Contents/Chapter1_SecondQuantization.tex": "01-second-quantization"
+    "Contents/Chapter2_Models.tex": "02-models"
+    "Contents/Chapter3_GreensFunctions.tex": "03-greens-functions"
+    "Contents/Chapter4_FermiLiquid.tex": "04-fermi-liquid"
+  derived:
+    - page: "/education/analytic-functions-as-conformal-maps"
+      kind: "include"        # shows the course lessons 3.5.1 to 3.5.6 directly, updates itself
+    - page: "/education/models-and-their-genealogy"
+      kind: "condensed"      # rewritten summary of Chapter 2 and Sec. 1.6, update by hand

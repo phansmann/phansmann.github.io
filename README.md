@@ -41,6 +41,9 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   chapter, one page bundle per lesson (`section`, `minutes`, `weight`), `problems/`, and `quiz.md` with
   `layout: "quiz"` (questions in the front matter). The lecture notes go next to it as `notes.pdf`.
 - A topic (crash course, spin-off, special) sets `layout: "topic"` and holds its lessons directly.
+- Lessons converted from LaTeX notes: the version is recorded in `data/notes-sources.yaml`, and
+  `tools/notes-update.md` describes how to carry a revision of the notes over. Pages that repeat course
+  text show it with `{{< include "/education/..." "3.5.6" >}}` instead of copying it.
 - Shortcodes: `box` (key, remark, example, insight, side, exercise), `reveal` (fold-out answer), `fig`,
   `video`, `sim` (interactive figure; `widget="true"` gives the script an empty div).
 - Formulas: `$...$` inline, `$$...$$` display, numbered with `\tag{}`. A line inside `$$...$$` must not

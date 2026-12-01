@@ -55,6 +55,6 @@ Follow the black line $y = 1/2$ in Fig. 3.7 from left to right. For $x\to-\infty
 
 - T. Needham, *Visual Complex Analysis* (Oxford University Press, Oxford, 1997).
 
-{{< box type="side" title="See also" >}}
+{{< box type="side" title="See also" only="course" >}}
 This material is also available as a stand-alone spin-off, [Analytic Functions as Conformal Maps](../../../analytic-functions-as-conformal-maps/), and the same picture applied to the Riemann zeta function is the special topic [The Riemann Zeta Function and Its Zeros](../../../riemann-zeta-function/).
 {{< /box >}}

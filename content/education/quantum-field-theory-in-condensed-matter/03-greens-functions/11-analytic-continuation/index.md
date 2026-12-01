@@ -69,6 +69,6 @@ If $G(i\omega_n)$ is known in closed form, as in Eq. (3.31) or Eq. (3.42), the c
 
 {{< sim name="continuation" widget="true" caption="**Interactive:** the two Green's functions of Fig. 3.9, $G_A$ (two peaks) and $G_B$ (three peaks), on the line $z = \omega + iy$. Near the real axis they differ strongly. At the Matsubara frequencies the difference is below a typical statistical error $\sigma$. Drag in the lower plot to change $y$, and change $\beta$ and $\sigma$. Note that $G_B$ was fitted at $\beta = 10$." >}}
 
-{{< box type="side" title="See also" >}}
+{{< box type="side" title="See also" only="course" >}}
 This material is also available as a stand-alone spin-off, [Analytic Functions as Conformal Maps](../../../analytic-functions-as-conformal-maps/), and the same picture applied to the Riemann zeta function is the special topic [The Riemann Zeta Function and Its Zeros](../../../riemann-zeta-function/).
 {{< /box >}}

@@ -1,0 +1,29 @@
+{{- /* Show the rendered text of another page, so derived pages stay identical to their source.
+     {{< include "/education/<course>/<chapter>/<lesson>" >}}             whole lesson
+     {{< include "/education/<course>/<chapter>/<lesson>" "3.5.6" >}}     only the "## 3.5.6 ..." part(s);
+                                                                          several numbers separated by spaces
+     Links in the source are made absolute by _markup/render-link.html, so they keep working here.
+     Elements marked data-course-only (box shortcode with only="course") are left out.
+     Interactive figures and formula styles of the source are registered on this page. */}}
+{{- $src := site.GetPage (.Get 0) }}
+{{- if not $src }}{{ errorf "include: page %q not found (in %s)" (.Get 0) .Page.File.Path }}{{ end }}
+{{- $html := string $src.Content }}
+{{- with .Get 1 }}
+  {{- $want := split . " " }}
+  {{- $parts := split $html "<h2" }}
+  {{- $out := "" }}
+  {{- range $i, $p := $parts }}
+    {{- if $i }}
+      {{- $title := index (findRE `^[^>]*>([^<]*)` $p 1) 0 | default "" }}
+      {{- $keep := false }}
+      {{- range $want }}{{ if in (replaceRE `^[^>]*>` "" $title) (printf "%s " .) }}{{ $keep = true }}{{ end }}{{ end }}
+      {{- if $keep }}{{ $out = printf "%s<h2%s" $out $p }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- if not $out }}{{ errorf "include: no section %q in %s" . (.Get 0) }}{{ end }}
+  {{- $html = $out }}
+{{- end }}
+{{- $html = replaceRE `(?s)<div class="box[^"]*" data-course-only>.*?</div>\s*` "" $html }}
+{{- with $src.Store.Get "sims" }}{{ range $k, $_ := . }}{{ $.Page.Store.SetInMap "sims" $k true }}{{ end }}{{ end }}
+{{- with $src.Store.Get "katexStyles" }}{{ range $k, $v := . }}{{ $.Page.Store.SetInMap "katexStyles" $k $v }}{{ end }}{{ end }}
+{{- $html | safeHTML -}}
