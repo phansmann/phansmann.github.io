@@ -1,0 +1,9 @@
+{{- /* Figure from the lesson folder: {{< fig src="name.svg" caption="..." alt="..." width="600" >}}
+     Figures from the notes have black lines, so they sit on a light card in both themes. */}}
+{{- $src := .Get "src" }}
+{{- with .Page.Resources.Get $src }}
+<figure class="nfig">
+  <img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" | default "" }}" loading="lazy"{{ with $.Get "width" }} width="{{ . }}"{{ end }}>
+  {{- with $.Get "caption" }}<figcaption>{{ $.Page.RenderString . }}</figcaption>{{ end }}
+</figure>
+{{- else }}{{ errorf "fig: %q not found next to %s" $src .Page.File.Path }}{{ end }}

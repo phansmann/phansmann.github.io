@@ -1,0 +1,40 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/06-coulomb-interaction-open-shell/l6-multipoles.svg
+% Multipole orders lambda = 0..6 of the expansion Eq. (24): polar plots r = |P_lambda(cos theta)| in a plane
+% containing the symmetry axis (blue: P > 0, amber: P < 0). For a d shell (l = 2) the angular integral (26)
+% vanishes unless lambda is even (parity) and lambda <= 2l (triangle rule): only F^0, F^2, F^4 remain.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[
+  lpos/.style={fill=fblue!55, draw=fblue!80!black, line width=0.4pt},
+  lneg/.style={fill=famber!60, draw=famber!80!black, line width=0.4pt},
+  gpos/.style={fill=fgrey!25, draw=fgrey!60, line width=0.4pt},
+  gneg/.style={fill=fgrey!12, draw=fgrey!60, line width=0.4pt},
+  lcap/.style={font=\footnotesize, align=center, anchor=north}]
+  \def\R{0.72}
+  % Legendre polynomials in c = cos(theta)
+  \pgfmathdeclarefunction{Pl}{2}{%
+    \pgfmathparse{(#1==0)*1 + (#1==1)*(#2) + (#1==2)*(3*(#2)^2-1)/2 + (#1==3)*(5*(#2)^3-3*(#2))/2
+      + (#1==4)*(35*(#2)^4-30*(#2)^2+3)/8 + (#1==5)*(63*(#2)^5-70*(#2)^3+15*(#2))/8
+      + (#1==6)*(231*(#2)^6-315*(#2)^4+105*(#2)^2-5)/16}}
+  \foreach \lam/\ok in {0/1,1/0,2/1,3/0,4/1,5/0,6/0} {
+    \begin{scope}[xshift=2.0*\lam cm]
+      \ifnum\ok=1 \def\sp{lpos}\def\sn{lneg}\else \def\sp{gpos}\def\sn{gneg}\fi
+      \draw[fgrey!50, very thin] (0,-1.0) -- (0,1.0);
+      \fill[\sp] plot[domain=0:360, samples=181, smooth] ({\R*max(Pl(\lam,cos(\x)),0)*sin(\x)}, {\R*max(Pl(\lam,cos(\x)),0)*cos(\x)}) -- cycle;
+      \fill[\sn] plot[domain=0:360, samples=181, smooth] ({\R*max(-Pl(\lam,cos(\x)),0)*sin(\x)}, {\R*max(-Pl(\lam,cos(\x)),0)*cos(\x)}) -- cycle;
+      \draw[\sp, fill=none] plot[domain=0:360, samples=181, smooth] ({\R*max(Pl(\lam,cos(\x)),0)*sin(\x)}, {\R*max(Pl(\lam,cos(\x)),0)*cos(\x)});
+      \draw[\sn, fill=none] plot[domain=0:360, samples=181, smooth] ({\R*max(-Pl(\lam,cos(\x)),0)*sin(\x)}, {\R*max(-Pl(\lam,cos(\x)),0)*cos(\x)});
+      \node[font=\small] at (0,1.3) {$\lambda=\lam$};
+    \end{scope}
+  }
+  % captions under the shapes
+  \node[lcap] at (0,-1.15) {$F^0$\\[1pt]monopole:\\shifts the\\configuration};
+  \node[lcap] at (4,-1.15) {$F^2$\\[1pt]quadrupole:\\splits it};
+  \node[lcap] at (8,-1.15) {$F^4$\\[1pt]hexadecapole:\\splits it};
+  \foreach \lam in {1,3,5} \node[lcap, fgrey] at (2*\lam,-1.15) {odd $\lambda$:\\$l+\lambda+l$\\odd, zero};
+  \node[lcap, fgrey] at (12,-1.15) {$\lambda>2l$:\\triangle rule,\\zero};
+  % strike-through marks for the forbidden orders
+  \foreach \lam in {1,3,5,6} \draw[fred!70, line width=0.9pt] ({2*\lam-0.55},-0.75) -- ({2*\lam+0.55},0.75);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="course-hero">
+  {{- with .Params.poster }}{{ with resources.Get . }}{{ with . | minify | fingerprint }}<img src="{{ .RelPermalink }}" alt="" width="400" height="600">{{ end }}{{ end }}{{ end }}
+  <div>
+    <div class="kicker">{{ with .Params.code }}{{ . }} · {{ end }}{{ .Params.semester }}{{ with .Params.status }} · {{ . }}{{ end }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{- with .Resources.Get "notes.pdf" }}
+    <p><a class="btn" href="{{ .RelPermalink }}" download>Lecture notes (PDF{{ with $.Params.notesVersion }}, version of {{ . }}{{ end }})</a></p>
+    <p class="fine">© Philipp Hansmann. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to share unchanged, non-commercially, with credit to the author.</p>
+    {{- else }}
+    <p class="fine">Lecture notes: {{ .Params.notesStatus | default "coming soon." }}</p>
+    {{- end }}
+  </div>
+</div>
+<article class="page course">
+  {{ .Content }}
+  {{ partial "chapter-list.html" . }}
+</article>
+{{ end }}

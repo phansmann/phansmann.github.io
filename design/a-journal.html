@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design A: Journal</title>
+<style>
+:root{--ink:#1d1d1f;--muted:#62625f;--paper:#fbfaf7;--rule:#e2ddd2;--accent:#8a1c1c;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+a{color:var(--accent)}
+.mock{font:12px var(--sans);background:#f3eee2;color:var(--muted);text-align:center;padding:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:16px;flex-wrap:wrap;gap:12px}
+.brand{font-size:21px}
+.brand small{display:block;font:12px/1.4 var(--sans);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav a{font:14px var(--sans);color:var(--ink);text-decoration:none;margin-left:22px}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:72px 0 56px;align-items:center}
+h1{font-weight:400;font-size:44px;line-height:1.12;margin:0 0 20px;letter-spacing:-.01em}
+.lede{color:#3a3a38;font-size:20px;margin:0}
+figure{margin:0}
+canvas.sim{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;border:1px solid var(--rule)}
+figcaption{font:13px/1.5 var(--sans);color:var(--muted);margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+input[type=range]{accent-color:var(--accent);width:150px}
+button{font:13px var(--sans);background:none;border:1px solid var(--rule);padding:3px 10px;border-radius:3px;cursor:pointer}
+section{padding:48px 0;border-top:1px solid var(--rule)}
+h2{font-weight:400;font-size:28px;margin:0 0 26px}
+h2 .no{font:13px var(--sans);color:var(--accent);margin-right:12px;letter-spacing:.06em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+h3{font-size:20px;font-weight:400;margin:0 0 6px}
+.cols p{margin:0;color:#3a3a38;font-size:16.5px}
+ol.pubs{padding-left:0;list-style:none;margin:0}
+ol.pubs li{padding:12px 0;border-bottom:1px dotted var(--rule)}
+ol.pubs .meta{font:13px var(--sans);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid var(--rule);padding:18px;background:#fff}
+.card .k{font:11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.card h3{font-size:18px;margin-top:6px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font:13px var(--sans);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero,.cols{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}nav a{margin:0 16px 0 0}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="mock">Design mockup A: "Journal". All text is placeholder. <a href="index.html">Back to overview</a></div>
+<header><div class="wrap">
+  <div class="brand">Hansmann Group<small>Theory of correlated electrons</small></div>
+  <nav><a href="#">Research</a><a href="#">Publications</a><a href="#">Software</a><a href="#">Teaching</a><a href="#">Positions</a><a href="#">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Electrons that cannot be understood one at a time.</h1>
+      <p class="lede">We develop many-body methods for strongly correlated materials and molecules: dynamical mean-field theory, configuration interaction, and neural-network solvers.</p>
+    </div>
+    <figure>
+      <canvas class="sim" id="ising" width="160" height="160"></canvas>
+      <figcaption>
+        <span>2D Ising model, live Metropolis Monte Carlo.</span>
+        <label>T/J <input type="range" id="T" min="1.0" max="4.0" step="0.01" value="2.27"> <span id="Tv">2.27</span></label>
+        <span id="mag"></span>
+        <button id="reset">Randomise</button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2><span class="no">01</span>Research</h2>
+    <div class="cols">
+      <div><h3>Correlated materials</h3><p>Transition-metal compounds from first principles to effective low-energy models.</p></div>
+      <div><h3>Dynamical mean-field theory</h3><p>Local quantum fluctuations, spectral functions and the Mott transition.</p></div>
+      <div><h3>Neural-network solvers</h3><p>Configuration interaction with learned basis selection for impurity and molecular problems.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>Selected publications</h2>
+    <ol class="pubs">
+      <li>Placeholder title of a recent paper on spectral functions<div class="meta">A. Author, B. Author, P. Hansmann · Journal (2026) · arXiv · DOI</div></li>
+      <li>Placeholder title of a methods paper<div class="meta">C. Author, P. Hansmann · Journal (2025) · arXiv · DOI</div></li>
+      <li>Placeholder title of a materials paper<div class="meta">D. Author et al. · Journal (2024) · arXiv · DOI</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>Teaching: interactive simulations</h2>
+    <div class="cards">
+      <div class="card"><div class="k">Statistical physics</div><h3>Ising model</h3><p>Phase transition and critical slowing down.</p></div>
+      <div class="card"><div class="k">Solid-state physics</div><h3>Tight-binding bands</h3><p>Dispersions and Fermi surfaces.</p></div>
+      <div class="card"><div class="k">Quantum mechanics</div><h3>Wave packets</h3><p>Tunnelling through 1D barriers.</p></div>
+      <div class="card"><div class="k">Solid-state physics</div><h3>Phonons</h3><p>Normal modes of a diatomic chain.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Department of Physics · address placeholder</span><span><a href="#">Impressum</a> · <a href="#">Privacy</a></span></div></footer>
+
+<script>
+(() => {
+  const N = 160, cv = document.getElementById('ising'), ctx = cv.getContext('2d');
+  const img = ctx.createImageData(N, N), s = new Int8Array(N * N);
+  const Tin = document.getElementById('T'), Tv = document.getElementById('Tv'), mag = document.getElementById('mag');
+  const randomise = () => { for (let k = 0; k < N * N; k++) s[k] = Math.random() < .5 ? 1 : -1; };
+  randomise();
+  let w4 = 0, w8 = 0;
+  const setT = () => { const b = 1 / +Tin.value; w4 = Math.exp(-4 * b); w8 = Math.exp(-8 * b); Tv.textContent = (+Tin.value).toFixed(2); };
+  setT(); Tin.oninput = setT; document.getElementById('reset').onclick = randomise;
+  function sweep() {
+    for (let n = 0; n < N * N; n++) {
+      const i = (Math.random() * N) | 0, j = (Math.random() * N) | 0, k = i * N + j;
+      const nb = s[((i + 1) % N) * N + j] + s[((i + N - 1) % N) * N + j] + s[i * N + (j + 1) % N] + s[i * N + (j + N - 1) % N];
+      const dE = 2 * s[k] * nb;
+      if (dE <= 0 || Math.random() < (dE === 4 ? w4 : w8)) s[k] = -s[k];
+    }
+  }
+  function draw() {
+    let m = 0;
+    for (let k = 0; k < N * N; k++) {
+      m += s[k];
+      const up = s[k] > 0, o = 4 * k;
+      img.data[o] = up ? 29 : 251; img.data[o + 1] = up ? 29 : 250; img.data[o + 2] = up ? 31 : 247; img.data[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    mag.textContent = 'm = ' + (m / (N * N)).toFixed(2);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+  if (reduce) { for (let t = 0; t < 200; t++) sweep(); draw(); return; }
+  (function loop() { if (visible) { sweep(); sweep(); draw(); } requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>

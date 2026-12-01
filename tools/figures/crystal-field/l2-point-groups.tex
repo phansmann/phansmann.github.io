@@ -1,0 +1,104 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/02-point-groups/l2-point-groups.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Figure 1 of lesson 02: point groups of the first kind, C3, D4, T, O, with principal axes.
+% Orthographic view from polar angle 72 deg, azimuth 118 deg (tikz-3dplot convention).
+% Hidden edges were determined from the outward face normals (face visible if n.v > 0,
+% v = (sin t sin p, -sin t cos p, cos t)), back edges are dashed.
+% C3: pyramid of height 2 on an equilateral triangle (circumradius 1).
+% D4: square prism 1.24 x 1.24 x 1.7.  T: regular tetrahedron (edge sqrt(3)*1.05).
+% O: regular octahedron (vertices at distance 1, turned by 40 deg about z).
+\tdplotsetmaincoords{72}{118}
+\tikzset{
+  solidfill/.style={fill=fblue!9},
+  front/.style={black!85, line width=0.7pt},
+  back/.style={black!55, dashed, line width=0.5pt},
+  axin/.style={fred, dashed, line width=0.9pt},
+  axout/.style={fred, line width=0.9pt, -{Stealth[length=2.6mm]}},
+  axlab/.style={fred, right, font=\large},
+  name/.style={font=\large},
+}
+\begin{document}
+\begin{tikzpicture}[scale=1.15]
+% ---- C3 pyramid
+\begin{scope}[xshift=0cm]
+\begin{scope}[tdplot_main_coords]
+\fill[solidfill] (-0.423,-0.906,0.000) -- (0.996,0.087,0.000) -- (0.000,0.000,2.000) -- cycle;
+\fill[solidfill] (0.996,0.087,0.000) -- (-0.574,0.819,0.000) -- (0.000,0.000,2.000) -- cycle;
+\draw[front] (-0.423,-0.906,0.000) -- (0.996,0.087,0.000);
+\draw[front] (0.996,0.087,0.000) -- (-0.574,0.819,0.000);
+\draw[back] (-0.423,-0.906,0.000) -- (-0.574,0.819,0.000);
+\draw[front] (0.996,0.087,0.000) -- (0.000,0.000,2.000);
+\draw[front] (-0.423,-0.906,0.000) -- (0.000,0.000,2.000);
+\draw[front] (-0.574,0.819,0.000) -- (0.000,0.000,2.000);
+\draw[axin] (0,0,0) -- (0,0,2.0);
+\draw[axout] (0,0,2.0) -- (0,0,2.5) node[axlab] {$C_3$};
+\end{scope}
+\node[name] at (0,-1.6) {$C_3$};
+\end{scope}
+% ---- D4 prism
+\begin{scope}[xshift=3.1cm]
+\begin{scope}[tdplot_main_coords]
+\fill[solidfill] (-0.620,-0.620,1.700) -- (0.620,-0.620,1.700) -- (0.620,0.620,1.700) -- (-0.620,0.620,1.700) -- cycle;
+\fill[solidfill] (0.620,-0.620,0.000) -- (0.620,0.620,0.000) -- (0.620,0.620,1.700) -- (0.620,-0.620,1.700) -- cycle;
+\fill[solidfill] (0.620,0.620,0.000) -- (-0.620,0.620,0.000) -- (-0.620,0.620,1.700) -- (0.620,0.620,1.700) -- cycle;
+\draw[back] (-0.620,-0.620,0.000) -- (0.620,-0.620,0.000);
+\draw[front] (0.620,-0.620,0.000) -- (0.620,0.620,0.000);
+\draw[front] (0.620,0.620,0.000) -- (-0.620,0.620,0.000);
+\draw[back] (-0.620,-0.620,0.000) -- (-0.620,0.620,0.000);
+\draw[front] (-0.620,-0.620,1.700) -- (0.620,-0.620,1.700);
+\draw[front] (0.620,-0.620,1.700) -- (0.620,0.620,1.700);
+\draw[front] (0.620,0.620,1.700) -- (-0.620,0.620,1.700);
+\draw[front] (-0.620,-0.620,1.700) -- (-0.620,0.620,1.700);
+\draw[front] (0.620,-0.620,0.000) -- (0.620,-0.620,1.700);
+\draw[back] (-0.620,-0.620,0.000) -- (-0.620,-0.620,1.700);
+\draw[front] (0.620,0.620,0.000) -- (0.620,0.620,1.700);
+\draw[front] (-0.620,0.620,0.000) -- (-0.620,0.620,1.700);
+\draw[axin] (0,0,0) -- (0,0,1.7);
+\draw[axout] (0,0,1.7) -- (0,0,2.25) node[axlab] {$C_4$};
+\end{scope}
+\node[name] at (0,-1.6) {$D_4$};
+\end{scope}
+% ---- T tetrahedron
+\begin{scope}[xshift=6.2cm]
+\begin{scope}[tdplot_main_coords]
+\fill[solidfill] (0.182,-1.034,0.000) -- (0.804,0.675,0.000) -- (0.000,0.000,1.485) -- cycle;
+\fill[solidfill] (0.804,0.675,0.000) -- (-0.987,0.359,0.000) -- (0.000,0.000,1.485) -- cycle;
+\draw[front] (0.182,-1.034,0.000) -- (0.804,0.675,0.000);
+\draw[front] (0.804,0.675,0.000) -- (-0.987,0.359,0.000);
+\draw[back] (0.182,-1.034,0.000) -- (-0.987,0.359,0.000);
+\draw[front] (0.804,0.675,0.000) -- (0.000,0.000,1.485);
+\draw[front] (0.182,-1.034,0.000) -- (0.000,0.000,1.485);
+\draw[front] (-0.987,0.359,0.000) -- (0.000,0.000,1.485);
+\draw[axin] (0,0,0) -- (0,0,1.485);
+\draw[axout] (0,0,1.485) -- (0,0,2.05) node[axlab] {$C_3$};
+\end{scope}
+\node[name] at (0,-1.6) {$T$};
+\end{scope}
+% ---- O octahedron
+\begin{scope}[xshift=9.3cm]
+\begin{scope}[tdplot_main_coords]
+\fill[solidfill] (0.766,0.643,0.000) -- (-0.643,0.766,0.000) -- (0.000,0.000,1.000) -- cycle;
+\fill[solidfill] (0.766,0.643,0.000) -- (-0.643,0.766,0.000) -- (0.000,0.000,-1.000) -- cycle;
+\fill[solidfill] (0.766,0.643,0.000) -- (0.643,-0.766,0.000) -- (0.000,0.000,1.000) -- cycle;
+\fill[solidfill] (0.766,0.643,0.000) -- (0.643,-0.766,0.000) -- (0.000,0.000,-1.000) -- cycle;
+\draw[front] (0.766,0.643,0.000) -- (-0.643,0.766,0.000);
+\draw[front] (-0.643,0.766,0.000) -- (0.000,0.000,1.000);
+\draw[front] (0.766,0.643,0.000) -- (0.000,0.000,1.000);
+\draw[front] (-0.643,0.766,0.000) -- (0.000,0.000,-1.000);
+\draw[front] (0.766,0.643,0.000) -- (0.000,0.000,-1.000);
+\draw[front] (0.766,0.643,0.000) -- (0.643,-0.766,0.000);
+\draw[front] (0.643,-0.766,0.000) -- (0.000,0.000,1.000);
+\draw[front] (0.643,-0.766,0.000) -- (0.000,0.000,-1.000);
+\draw[back] (-0.766,-0.643,0.000) -- (-0.643,0.766,0.000);
+\draw[back] (-0.766,-0.643,0.000) -- (0.000,0.000,1.000);
+\draw[back] (-0.766,-0.643,0.000) -- (0.000,0.000,-1.000);
+\draw[back] (-0.766,-0.643,0.000) -- (0.643,-0.766,0.000);
+\draw[axin] (0,0,-1) -- (0,0,1);
+\draw[axout] (0,0,1) -- (0,0,1.6) node[axlab] {$C_4$};
+\draw[fred, line width=0.9pt] (0,0,-1) -- (0,0,-1.35);
+\end{scope}
+\node[name] at (0,-1.6) {$O$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

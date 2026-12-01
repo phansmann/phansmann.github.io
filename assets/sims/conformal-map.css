@@ -1,0 +1,7 @@
+figure[data-sim="conformal-map"] .cm-wrap { display: grid; grid-template-columns: 1fr; gap: 12px; }
+figure[data-sim="conformal-map"] .cm-wrap.cm-row { grid-template-columns: 56fr 44fr; }
+figure[data-sim="conformal-map"].sim .widget canvas { width: 100%; max-width: none; aspect-ratio: auto; display: block; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); }
+figure[data-sim="conformal-map"].sim .widget canvas.cm-z { touch-action: none; cursor: crosshair; }
+figure[data-sim="conformal-map"].sim .widget canvas.cm-z.cm-grab { cursor: grab; }
+figure[data-sim="conformal-map"].sim .widget canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+figure[data-sim="conformal-map"] .cm-readout { font: 13.5px/1.5 var(--sans); color: var(--body); margin: 10px 0 0; min-height: 3em; }

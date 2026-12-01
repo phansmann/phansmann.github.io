@@ -1,0 +1,29 @@
+/* Fermi-liquid quasi-particle dynamics widget. Every rule scoped to this figure. */
+figure[data-sim="fl-qp-dynamics"] .widget { font: 13px/1.45 var(--sans); color: var(--body); }
+figure[data-sim="fl-qp-dynamics"] .flw-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; align-items: end; margin-bottom: 12px; }
+figure[data-sim="fl-qp-dynamics"] .flw-ctl { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+figure[data-sim="fl-qp-dynamics"] .flw-lab { display: flex; justify-content: space-between; gap: 8px; }
+figure[data-sim="fl-qp-dynamics"] .flw-lab output { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+figure[data-sim="fl-qp-dynamics"] .flw-ctl input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
+figure[data-sim="fl-qp-dynamics"] .flw-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+figure[data-sim="fl-qp-dynamics"] .pill[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+figure[data-sim="fl-qp-dynamics"] .flw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+figure[data-sim="fl-qp-dynamics"] .flw-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; }
+figure[data-sim="fl-qp-dynamics"] .flw-panel h4 { font: 600 13px/1.4 var(--sans); color: var(--ink); margin: 0 0 4px; }
+figure.sim.wide[data-sim="fl-qp-dynamics"] canvas, figure.sim[data-sim="fl-qp-dynamics"] canvas { display: block; width: 100%; max-width: none; border: 0; border-radius: 0; background: none; touch-action: pan-y; cursor: ew-resize; }
+figure[data-sim="fl-qp-dynamics"] canvas.flw-plot { height: 240px; }
+figure[data-sim="fl-qp-dynamics"] .flw-read { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+figure[data-sim="fl-qp-dynamics"] .flw-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+figure[data-sim="fl-qp-dynamics"] .flw-legend i { display: inline-block; vertical-align: middle; margin-right: 5px; border-color: currentColor; }
+figure[data-sim="fl-qp-dynamics"] .sw-line { width: 18px; height: 0; border-top: 2px solid; }
+figure[data-sim="fl-qp-dynamics"] .sw-dash { border-top-style: dashed; }
+figure[data-sim="fl-qp-dynamics"] .sw-line.sw-dot { border-top-style: dotted; }
+figure[data-sim="fl-qp-dynamics"] .sw-mut { color: var(--muted); }
+figure[data-sim="fl-qp-dynamics"] .flw-hint { margin: -4px 0 12px; font-size: 12px; color: var(--muted); }
+figure[data-sim="fl-qp-dynamics"] .sw-c1 { color: var(--spin); }
+figure[data-sim="fl-qp-dynamics"] .sw-c2 { color: var(--charge); }
+figure[data-sim="fl-qp-dynamics"] .sw-c3 { color: var(--ink); }
+@media (max-width: 700px) {
+  figure[data-sim="fl-qp-dynamics"] .flw-grid { grid-template-columns: minmax(0, 1fr); }
+  figure[data-sim="fl-qp-dynamics"] canvas.flw-plot { height: 200px; }
+}

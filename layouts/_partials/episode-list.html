@@ -1,0 +1,10 @@
+{{- /* Numbered list of lessons (and a final self-assessment). Context: dict "pages" "prefix". */}}
+<ol class="episodes">
+{{- range $m, $l := .pages }}
+  <li{{ if eq $l.Layout "quiz" }} class="is-quiz"{{ end }}><a href="{{ $l.RelPermalink }}">
+    <span class="ep-no">{{ if eq $l.Layout "quiz" }}✓{{ else }}{{ $l.Params.section | default (add $m 1) }}{{ end }}</span>
+    <span class="ep-title">{{ $l.Title }}{{ with $l.Description }}<small>{{ . }}</small>{{ end }}</span>
+    {{ with $l.Params.minutes }}<span class="ep-min">{{ . }} min</span>{{ end }}
+  </a></li>
+{{- end }}
+</ol>

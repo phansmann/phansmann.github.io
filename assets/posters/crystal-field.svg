@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0f3d3a"/><stop offset=".6" stop-color="#0a2422"/><stop offset="1" stop-color="#040c0b"/></linearGradient><radialGradient id="lig" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3e0"/><stop offset=".5" stop-color="#f4a261"/><stop offset="1" stop-color="#7a3d12"/></radialGradient><radialGradient id="tm" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#e0fbf7"/><stop offset=".5" stop-color="#4fd1c5"/><stop offset="1" stop-color="#125e57"/></radialGradient><radialGradient id="lobe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4fd1c5" stop-opacity=".55"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="600" fill="url(#bg)"/>
+<ellipse cx="252.3" cy="207.5" rx="34" ry="22" fill="url(#lobe)" transform="rotate(-8.2 252.3 207.5)"/>
+<ellipse cx="147.7" cy="222.5" rx="34" ry="22" fill="url(#lobe)" transform="rotate(171.8 147.7 222.5)"/>
+<ellipse cx="175.6" cy="198.8" rx="34" ry="22" fill="url(#lobe)" transform="rotate(-146.5 175.6 198.8)"/>
+<ellipse cx="224.4" cy="231.2" rx="34" ry="22" fill="url(#lobe)" transform="rotate(33.5 224.4 231.2)"/>
+<g stroke="#9ee6dd" stroke-opacity=".45" stroke-width="1.4"><line x1="295.2" y1="201.3" x2="200.0" y2="115.1"/><line x1="295.2" y1="201.3" x2="200.0" y2="314.9"/><line x1="295.2" y1="201.3" x2="155.6" y2="185.6"/><line x1="295.2" y1="201.3" x2="244.4" y2="244.4"/><line x1="104.8" y1="228.7" x2="200.0" y2="115.1"/><line x1="104.8" y1="228.7" x2="200.0" y2="314.9"/><line x1="104.8" y1="228.7" x2="155.6" y2="185.6"/><line x1="104.8" y1="228.7" x2="244.4" y2="244.4"/><line x1="200.0" y1="115.1" x2="155.6" y2="185.6"/><line x1="200.0" y1="115.1" x2="244.4" y2="244.4"/><line x1="200.0" y1="314.9" x2="155.6" y2="185.6"/><line x1="200.0" y1="314.9" x2="244.4" y2="244.4"/></g>
+<g stroke="#9ee6dd" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 4"><line x1="200.0" y1="215.0" x2="295.2" y2="201.3"/><line x1="200.0" y1="215.0" x2="104.8" y2="228.7"/><line x1="200.0" y1="215.0" x2="200.0" y2="115.1"/><line x1="200.0" y1="215.0" x2="200.0" y2="314.9"/><line x1="200.0" y1="215.0" x2="155.6" y2="185.6"/><line x1="200.0" y1="215.0" x2="244.4" y2="244.4"/></g>
+<circle cx="155.6" cy="185.6" r="15.8" fill="url(#lig)"/>
+<circle cx="295.2" cy="201.3" r="16.5" fill="url(#lig)"/>
+<circle cx="200.0" cy="314.9" r="16.6" fill="url(#lig)"/>
+<circle cx="200.0" cy="215.0" r="24.0" fill="url(#tm)"/>
+<circle cx="200.0" cy="115.1" r="17.4" fill="url(#lig)"/>
+<circle cx="104.8" cy="228.7" r="17.5" fill="url(#lig)"/>
+<circle cx="244.4" cy="244.4" r="18.2" fill="url(#lig)"/>
+<g stroke-linecap="round">
+<line x1="70" y1="372" x2="150" y2="372" stroke="#e0fbf7" stroke-width="3"/>
+<line x1="150" y1="372" x2="220" y2="352" stroke="#e0fbf7" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="150" y1="372" x2="220" y2="392" stroke="#e0fbf7" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="222" y1="352" x2="258" y2="352" stroke="#f4a261" stroke-width="3"/>
+<line x1="266" y1="352" x2="302" y2="352" stroke="#f4a261" stroke-width="3"/>
+<line x1="222" y1="392" x2="258" y2="392" stroke="#4fd1c5" stroke-width="3"/>
+<line x1="266" y1="392" x2="302" y2="392" stroke="#4fd1c5" stroke-width="3"/>
+<line x1="310" y1="392" x2="346" y2="392" stroke="#4fd1c5" stroke-width="3"/>
+</g></svg>

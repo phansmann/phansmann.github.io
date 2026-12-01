@@ -1,0 +1,6 @@
+{{- /* Returns dict with "published" and "preprints" from the publication data. */}}
+{{- $pub := slice }}{{ $pre := slice }}
+{{- range hugo.Data.publications }}
+  {{- if .preprint }}{{ $pre = $pre | append . }}{{ else }}{{ $pub = $pub | append . }}{{ end }}
+{{- end }}
+{{- return dict "published" $pub "preprints" $pre }}

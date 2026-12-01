@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design B: Dark lab</title>
+<style>
+:root{--bg:#0b0d12;--panel:#131722;--line:#232838;--text:#e7e9ee;--muted:#9097a6;--accent:#7dd3fc;--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--sans)}
+a{color:var(--accent);text-decoration:none}
+.mock{font:12px var(--sans);background:#1a1f2c;color:var(--muted);text-align:center;padding:6px;position:relative;z-index:3}
+.hero{position:relative;min-height:92vh;overflow:hidden;display:flex;flex-direction:column}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,13,18,.92) 0%,rgba(11,13,18,.55) 45%,rgba(11,13,18,.05) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+header,.hero-text,.controls{position:relative;z-index:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;flex-wrap:wrap;gap:12px}
+.brand{font-weight:600;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav a{color:var(--text);margin-left:26px;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;color:var(--accent)}
+.hero-text{margin:auto 0;padding:0 40px;max-width:680px}
+h1{font-size:54px;line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:0 0 22px}
+.lede{font-size:19px;color:#c4c8d2;margin:0 0 28px}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:10px 20px;border-radius:999px;font-size:15px;margin-right:12px}
+.btn.fill{background:var(--accent);color:var(--bg)}
+.controls{padding:0 40px 32px;font:12px var(--mono);color:var(--muted);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.controls input{accent-color:var(--accent);width:140px;vertical-align:middle}
+.controls button{font:12px var(--mono);color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:4px 10px;border-radius:4px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:0 40px}
+section{padding:72px 0}
+.label{font:12px var(--mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:34px;font-weight:600;margin:0 0 32px;letter-spacing:-.01em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:#3a4566}
+.tile h3{margin:0 0 8px;font-size:20px;font-weight:600}
+.tile p{margin:0;color:var(--muted);font-size:15.5px}
+.tile .glyph{height:4px;width:48px;border-radius:2px;margin-bottom:18px}
+.pub{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pub .y{font:14px var(--mono);color:var(--accent)}
+.pub .m{color:var(--muted);font-size:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sim .thumb{height:120px}
+.sim div.t{padding:16px 18px}
+.sim h3{margin:0 0 4px;font-size:17px}
+.sim p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:32px 40px 56px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1180px;margin:0 auto}
+@media(max-width:860px){h1{font-size:38px}.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}nav a{margin:0 16px 0 0}header,.hero-text,.controls,main,footer{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div class="mock">Design mockup B: "Dark lab". All text is placeholder. <a href="index.html">Back to overview</a></div>
+<div class="hero">
+  <canvas id="xy"></canvas>
+  <header>
+    <div class="brand">Hansmann<span>Group</span></div>
+    <nav><a href="#">Research</a><a href="#">Publications</a><a href="#">Software</a><a href="#">Teaching</a><a href="#">Positions</a><a href="#">Contact</a></nav>
+  </header>
+  <div class="hero-text">
+    <h1>Many-body physics, computed.</h1>
+    <p class="lede">Strongly correlated electrons in materials and molecules, from dynamical mean-field theory to neural-network configuration interaction.</p>
+    <a class="btn fill" href="#">Our research</a><a class="btn" href="#">Interactive teaching</a>
+  </div>
+  <div class="controls">
+    <span>BACKGROUND: 2D XY model, live Monte Carlo. Colour = spin angle. Vortices annihilate below T<sub>BKT</sub> ≈ 0.89 J.</span>
+    <label>T/J <input type="range" id="T" min="0.1" max="1.6" step="0.01" value="0.6"> <span id="Tv">0.60</span></label>
+    <button id="quench">Quench</button>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="label">Research</div>
+    <h2>Three directions, one question: what do interactions do?</h2>
+    <div class="grid3">
+      <div class="tile"><div class="glyph" style="background:#7dd3fc"></div><h3>Correlated materials</h3><p>Transition-metal compounds from first principles to effective low-energy models.</p></div>
+      <div class="tile"><div class="glyph" style="background:#c4b5fd"></div><h3>Dynamical mean-field theory</h3><p>Local quantum fluctuations, spectral functions and the Mott transition.</p></div>
+      <div class="tile"><div class="glyph" style="background:#fda4af"></div><h3>Neural-network solvers</h3><p>Configuration interaction with learned basis selection for impurity and molecular problems.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Publications</div>
+    <h2>Recent work</h2>
+    <div class="pub"><div class="y">2026</div><div>Placeholder title of a recent paper on spectral functions<div class="m">A. Author, B. Author, P. Hansmann · Journal · arXiv · DOI</div></div></div>
+    <div class="pub"><div class="y">2025</div><div>Placeholder title of a methods paper<div class="m">C. Author, P. Hansmann · Journal · arXiv · DOI</div></div></div>
+    <div class="pub"><div class="y">2024</div><div>Placeholder title of a materials paper<div class="m">D. Author et al. · Journal · arXiv · DOI</div></div></div>
+  </section>
+
+  <section>
+    <div class="label">Teaching</div>
+    <h2>Simulations you can play with</h2>
+    <div class="grid4">
+      <div class="sim"><div class="thumb" style="background:repeating-conic-gradient(#1f2433 0 25%,#e7e9ee 0 50%) 0 0/14px 14px"></div><div class="t"><h3>Ising model</h3><p>Phase transition in real time.</p></div></div>
+      <div class="sim"><div class="thumb" style="background:radial-gradient(circle at 50% 50%,#7dd3fc55 0 30%,transparent 31%),#131722"></div><div class="t"><h3>Tight-binding bands</h3><p>Dispersions and Fermi surfaces.</p></div></div>
+      <div class="sim"><div class="thumb" style="background:linear-gradient(90deg,transparent 45%,#c4b5fd44 45% 55%,transparent 55%),radial-gradient(ellipse at 25% 60%,#7dd3fc88,transparent 40%),#131722"></div><div class="t"><h3>Wave packets</h3><p>Tunnelling through 1D barriers.</p></div></div>
+      <div class="sim"><div class="thumb" style="background:repeating-linear-gradient(90deg,#fda4af66 0 8px,transparent 8px 22px,#7dd3fc66 22px 28px,transparent 28px 44px),#131722"></div><div class="t"><h3>Phonons</h3><p>Normal modes of a diatomic chain.</p></div></div>
+    </div>
+  </section>
+</main>
+<footer><span>Department of Physics · address placeholder</span><span><a href="#">Impressum</a> · <a href="#">Privacy</a></span></footer>
+
+<script>
+(() => {
+  const N = 128, cv = document.getElementById('xy'), ctx = cv.getContext('2d');
+  cv.width = N; cv.height = Math.round(N * 0.6);
+  const W = cv.width, H = cv.height, th = new Float32Array(W * H);
+  const img = ctx.createImageData(W, H);
+  const pal = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {   // cyclic cosine palette, dark-tuned
+    const t = i / 256, c = x => 255 * (0.42 + 0.38 * Math.cos(2 * Math.PI * (t + x)));
+    pal[3 * i] = c(0.0); pal[3 * i + 1] = c(0.33); pal[3 * i + 2] = c(0.67);
+  }
+  const quench = () => { for (let k = 0; k < W * H; k++) th[k] = 2 * Math.PI * Math.random(); };
+  quench();
+  const Tin = document.getElementById('T'), Tv = document.getElementById('Tv');
+  let T = +Tin.value; Tin.oninput = () => { T = +Tin.value; Tv.textContent = T.toFixed(2); };
+  document.getElementById('quench').onclick = quench;
+  const idx = (i, j) => ((i + H) % H) * W + (j + W) % W;
+  function sweep() {
+    for (let n = 0; n < W * H; n++) {
+      const i = (Math.random() * H) | 0, j = (Math.random() * W) | 0, k = i * W + j;
+      let hx = 0, hy = 0;
+      for (const q of [idx(i + 1, j), idx(i - 1, j), idx(i, j + 1), idx(i, j - 1)]) { hx += Math.cos(th[q]); hy += Math.sin(th[q]); }
+      if (Math.random() < 0.5) {            // over-relaxation: reflect about local field (energy conserving)
+        th[k] = 2 * Math.atan2(hy, hx) - th[k];
+      } else {                               // Metropolis
+        const nt = th[k] + (Math.random() - 0.5) * 2.0;
+        const dE = -(hx * Math.cos(nt) + hy * Math.sin(nt)) + (hx * Math.cos(th[k]) + hy * Math.sin(th[k]));
+        if (dE <= 0 || Math.random() < Math.exp(-dE / T)) th[k] = nt;
+      }
+    }
+  }
+  function draw() {
+    const TP = 2 * Math.PI;
+    for (let k = 0; k < W * H; k++) {
+      let a = th[k] % TP; if (a < 0) a += TP;
+      const p = 3 * (Math.min(255, (a / TP * 256) | 0)), o = 4 * k;
+      img.data[o] = pal[p]; img.data[o + 1] = pal[p + 1]; img.data[o + 2] = pal[p + 2]; img.data[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  let visible = true;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (let t = 0; t < 60; t++) sweep(); draw(); return; }
+  (function loop() { if (visible) { sweep(); draw(); } requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>

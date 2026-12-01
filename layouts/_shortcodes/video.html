@@ -1,0 +1,9 @@
+{{- /* Video from the lesson folder: {{< video src="anim.mp4" poster="anim_poster.png" caption="..." >}} */}}
+{{- $v := .Page.Resources.Get (.Get "src") }}
+{{- if not $v }}{{ errorf "video: %q not found next to %s" (.Get "src") .Page.File.Path }}{{ end }}
+<figure class="nvideo">
+  <video controls muted loop playsinline preload="metadata"{{ with .Get "poster" }}{{ with $.Page.Resources.Get . }} poster="{{ .RelPermalink }}"{{ end }}{{ end }}>
+    <source src="{{ $v.RelPermalink }}" type="video/mp4">
+  </video>
+  {{- with .Get "caption" }}<figcaption>{{ $.Page.RenderString . }}</figcaption>{{ end }}
+</figure>

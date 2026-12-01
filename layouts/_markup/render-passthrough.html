@@ -1,0 +1,19 @@
+{{- /* LaTeX to KaTeX HTML plus MathML at build time. Macros: data/mathmacros.toml. A LaTeX error stops the build.
+     KaTeX writes inline style attributes, which the Content Security Policy forbids. Each distinct
+     declaration becomes a class "ks..." collected in the page Store, and _partials/scripts.html
+     emits the matching rules as a stylesheet file for the page. */}}
+{{- $opts := dict "displayMode" (eq .Type "block") "output" "htmlAndMathml" "throwOnError" true "strict" "ignore" "macros" hugo.Data.mathmacros }}
+{{- if not hugo.Data.mathmacros }}{{ errorf "data/mathmacros.toml did not load (a broken file in data/ stops all data from loading)" }}{{ end }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}{{ errorf "Math error in %s: %s" $.Page.File.Path . }}{{ else }}
+    {{- $html := string .Value }}
+    {{- range uniq (findRE `style="[^"]*"` $html) }}
+      {{- $decl := strings.TrimSuffix `"` (strings.TrimPrefix `style="` .) }}
+      {{- $cls := printf "ks%s" (substr (md5 $decl) 0 8) }}
+      {{- $.Page.Store.SetInMap "katexStyles" $cls $decl }}
+      {{- $html = replace $html (printf `" %s` .) (printf ` %s"` $cls) }}
+      {{- $html = replace $html (printf ` %s` .) (printf ` class="%s"` $cls) }}
+    {{- end }}
+    {{- $html | safeHTML }}
+  {{- end }}
+{{- end -}}

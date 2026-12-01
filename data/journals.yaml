@@ -1,0 +1,22 @@
+# Display name and colour family of each journal name as it appears in data/publications.yaml.
+# Families map to badge colours in assets/css/main.css (.jr-<family>). Unlisted journals use "other".
+"Physical Review B": {family: aps}
+"Physical Review B Condensed Matter and Materials Physics": {name: "Physical Review B", family: aps}
+"Physical Review Letters": {family: aps}
+"Physical Review Materials": {family: aps}
+"Physical Review Research": {family: aps}
+"Physical Review X": {family: aps}
+"Nature Communications": {family: nature}
+"Nature Physics": {family: nature}
+"Communications Physics": {family: nature}
+"Scientific Reports": {family: nature}
+"SciPost Physics Codebases": {family: scipost}
+"Scipost Physics": {name: "SciPost Physics", family: scipost}
+"Journal of Chemical Theory and Computation": {family: acs}
+"ACS Applied Materials and Interfaces": {name: "ACS Applied Materials & Interfaces", family: acs}
+"New Journal of Physics": {family: iop}
+"Journal of Physics Conference Series": {name: "Journal of Physics: Conference Series", family: iop}
+"Journal of Physics Condensed Matter": {name: "Journal of Physics: Condensed Matter", family: iop}
+"Epl": {name: "EPL", family: iop}
+"arXiv preprint": {name: "arXiv preprint", family: arxiv}
+"Proceedings of the National Academy of Sciences of the United States of America": {name: "PNAS", family: other}

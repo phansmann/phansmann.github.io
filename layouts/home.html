@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="hero">
+  <div>
+    <h1>{{ .Params.headline }}</h1>
+    <div class="lede">{{ .Content }}</div>
+  </div>
+  {{ partial "sim.html" (dict "page" . "name" "hydrogen" "caption" .Params.heroCaption) }}
+</div>
+
+{{ with site.GetPage "/research" }}
+<section>
+  <h2><span class="no">01</span><a href="{{ .RelPermalink }}">Research</a></h2>
+  <div class="cols">
+    {{ range .Params.themes }}<div><h3>{{ .title }}</h3><p>{{ .summary }}</p></div>{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with site.GetPage "/publications" }}
+<section>
+  <h2><span class="no">02</span><a href="{{ .RelPermalink }}">Selected publications</a></h2>
+  {{ partial "publist.html" (dict "items" (first 3 (partial "pubs-split.html" .).published)) }}
+</section>
+{{ end }}
+
+{{ with site.GetPage "/education" }}
+<section>
+  <h2><span class="no">03</span><a href="{{ .RelPermalink }}">Education</a></h2>
+  {{ partial "cards.html" .Pages }}
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,17 @@
+{{- /* Boxes of the lecture notes. {{< box type="key|remark|example|insight|side|exercise" title="..." >}} Markdown {{< /box >}}
+     Nested shortcodes (reveal, fig, video) arrive in .Inner as finished HTML. They are cut out and kept as they are,
+     only the Markdown between them goes through RenderString (which would drop raw HTML). */}}
+{{- $type := .Get "type" | default "key" }}
+{{- $labels := dict "remark" "Remark" "example" "Example" "insight" "" "side" "Side remark" "exercise" "Problem" "key" "" }}
+{{- if not (isset $labels $type) }}{{ errorf "box: unknown type %q in %s" $type .Page.File.Path }}{{ end }}
+{{- $re := `(?s)<details class="reveal">.*?</details>|<figure class="(?:nfig|nvideo)">.*?</figure>` }}
+{{- $blocks := findRE $re .Inner }}
+{{- $texts := split (replaceRE $re "\x00" .Inner) "\x00" }}
+<div class="box box-{{ $type }}">
+  {{- $head := .Get "title" | default (index $labels $type) }}
+  {{- with $head }}<p class="box-title">{{ $.Page.RenderString . }}</p>{{ end }}
+  {{- range $i, $t := $texts }}
+  {{- with strings.TrimSpace $t }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end }}
+  {{- with index $blocks $i }}{{ . | safeHTML }}{{ end }}
+  {{- end }}
+</div>

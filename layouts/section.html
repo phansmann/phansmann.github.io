@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="page">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.banner }}{{ with resources.Get . }}{{ with . | minify | fingerprint }}
+  <figure class="page-banner"><img src="{{ .RelPermalink }}" alt="" width="1200" height="300"></figure>
+  {{- end }}{{ end }}{{ end }}
+  {{ .Content }}
+  {{ if eq .Section "publications" }}
+    {{ $p := partial "pubs-split.html" . }}
+    {{ with $p.preprints }}<h2>Preprints</h2>{{ partial "publist.html" (dict "items" .) }}{{ end }}
+    <h2>Peer-reviewed articles</h2>
+    {{ partial "publist.html" (dict "items" $p.published "years" true) }}
+  {{ end }}
+  {{ with .Pages }}{{ partial "cards.html" . }}{{ end }}
+</article>
+{{ end }}

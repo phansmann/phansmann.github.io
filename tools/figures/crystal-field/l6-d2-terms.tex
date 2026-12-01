@@ -1,0 +1,55 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/06-coulomb-interaction-open-shell/l6-d2-terms.svg
+% d^2: 45 states, monopole shift F^0, splitting by F^2, F^4 into the five terms.
+% Energies from Eq. (28) of lesson 06 (numerical diagonalisation on the 45 states) with F^2 = 10 eV,
+% F^4 = 6.25 eV, relative to the configuration average of Eq. (30). They agree with the Racah forms
+% (B = F^2/49 - 5F^4/441 = 0.1332 eV, C = 35F^4/441 = 0.4960 eV).
+% Verification script: scratchpad figs2/verify.py.  1 eV = 1 cm.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[y=1cm, x=1cm,
+  lev/.style={level, fteal!70!black},
+  conn/.style={fgrey, densely dotted, thin},
+  lab/.style={anchor=west, inner sep=1pt},
+  hdr/.style={anchor=south west, font=\footnotesize, fgrey!80!black, inner sep=1pt}]
+  % configuration average (y = 0) and monopole level F^0 (y = +0.5159)
+  \def\avg{0}
+  \def\mono{0.515873}
+  % column 0: no interaction (schematic, not to scale)
+  \draw[level, fgrey] (0,-2.3) -- (1.5,-2.3);
+  \node[below, align=center, font=\footnotesize] at (0.75,-2.3) {no interaction\\45 states};
+  \draw[->, fgrey, thick, decorate, decoration={snake, amplitude=0.6mm, segment length=3mm, post length=2.5mm}]
+     (0.75,-2.2) -- (0.75,\mono-0.1) node[midway, left, align=right, font=\footnotesize, text=black] {$+F^0$\\(monopole,\\not to scale)};
+  % column 1: F^0 only
+  \draw[level, fteal] (0,\mono) -- (1.5,\mono);
+  \node[above, font=\footnotesize, align=center] at (0.75,\mono) {$F^0$ only: 45 states};
+  % configuration average
+  \draw[fred, dashed, thin] (-0.2,\avg) -- (11.7,\avg);
+  \node[anchor=north west, fred, font=\footnotesize, inner sep=2pt] at (3.9,\avg) {$\langle E\rangle$, Eq.\ (30)};
+  \draw[->, fred, thin] (0.15,\mono) -- (0.15,\avg+0.04);
+  \node[anchor=east, fred, font=\footnotesize, inner sep=2pt] at (0.1,0.5*\mono) {$-\tfrac{2}{63}(F^2{+}F^4)$};
+  % multipole annotation
+  \node[font=\footnotesize, align=center, fblue!80!black] at (4.65,3.2) {$F^2$, $F^4$\\split the\\configuration};
+  % column 2: terms (E - <E>)
+  \foreach \E/\name/\deg/\rac/\val/\ly in {
+      -1.244331/{}^3F/21/A-8B/-1.24/-1.244331,
+       0.413832/{}^1D/5/A-3B+2C/+0.41/0.30,
+       0.753968/{}^3P/9/A+7B/+0.75/0.80,
+       1.346372/{}^1G/9/A+4B+2C/+1.35/1.35,
+       5.158730/{}^1S/1/A+14B+7C/+5.16/5.158730} {
+    \draw[conn] (1.5,\mono) -- (3.9,\E);
+    \draw[lev] (3.9,\E) -- (5.4,\E);
+    \draw[fgrey, thin] (5.45,\E) -- (5.75,\ly);
+    \node[lab] at (5.8,\ly) {$\name$};
+    \node[lab] at (6.75,\ly) {$\deg$};
+    \node[lab] at (7.7,\ly) {$\rac$};
+    \node[anchor=east, inner sep=1pt] at (11.7,\ly) {$\val$};
+  }
+  \node[hdr] at (5.8,5.5) {term};
+  \node[hdr] at (6.75,5.5) {states};
+  \node[hdr] at (7.7,5.5) {Racah form};
+  \node[hdr, anchor=south east] at (11.7,5.5) {$E-\langle E\rangle$ (eV)};
+  % sum of degeneracies
+  \node[anchor=north west, font=\footnotesize, inner sep=1pt] at (5.8,-1.55) {$21+5+9+9+1=45$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+/* Fermi-liquid phase-space widget. Every rule scoped to this figure. */
+figure[data-sim="fl-phase-space"] .widget { font: 13px/1.45 var(--sans); color: var(--body); }
+figure[data-sim="fl-phase-space"] .flw-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; align-items: end; margin-bottom: 12px; }
+figure[data-sim="fl-phase-space"] .flw-ctl { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+figure[data-sim="fl-phase-space"] .flw-lab { display: flex; justify-content: space-between; gap: 8px; }
+figure[data-sim="fl-phase-space"] .flw-lab output { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+figure[data-sim="fl-phase-space"] .flw-ctl input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
+figure[data-sim="fl-phase-space"] .flw-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+figure[data-sim="fl-phase-space"] .pill[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+figure[data-sim="fl-phase-space"] .flw-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; }
+figure[data-sim="fl-phase-space"] .flw-big { grid-row: span 2; }
+figure[data-sim="fl-phase-space"] .flw-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; }
+figure[data-sim="fl-phase-space"] .flw-panel h4 { font: 600 13px/1.4 var(--sans); color: var(--ink); margin: 0 0 4px; }
+figure.sim.wide[data-sim="fl-phase-space"] canvas, figure.sim[data-sim="fl-phase-space"] canvas { display: block; width: 100%; max-width: none; border: 0; border-radius: 0; background: none; touch-action: pan-y; cursor: ew-resize; }
+figure[data-sim="fl-phase-space"] canvas.flw-square { aspect-ratio: 1; }
+figure[data-sim="fl-phase-space"] canvas.flw-plot { height: 210px; }
+figure[data-sim="fl-phase-space"] .flw-read { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+figure[data-sim="fl-phase-space"] .flw-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+figure[data-sim="fl-phase-space"] .flw-legend i { display: inline-block; vertical-align: middle; margin-right: 5px; border-color: currentColor; }
+figure[data-sim="fl-phase-space"] .sw-line { width: 18px; height: 0; border-top: 2px solid; }
+figure[data-sim="fl-phase-space"] .sw-dash { border-top-style: dashed; }
+figure[data-sim="fl-phase-space"] .sw-fill { width: 14px; height: 10px; border-radius: 2px; }
+figure[data-sim="fl-phase-space"] .sw-dot { width: 9px; height: 9px; border-radius: 50%; }
+figure[data-sim="fl-phase-space"] .sw-ring { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid; }
+figure[data-sim="fl-phase-space"] .sw-c1 { color: var(--spin); }
+figure[data-sim="fl-phase-space"] .sw-c2 { color: var(--charge); }
+figure[data-sim="fl-phase-space"] .sw-c3 { color: var(--ink); }
+figure[data-sim="fl-phase-space"] .sw-dot.sw-c1, figure[data-sim="fl-phase-space"] .sw-fill.sw-c1 { background: color-mix(in srgb, var(--spin) 55%, var(--panel)); }
+figure[data-sim="fl-phase-space"] .sw-fill.sw-c2 { background: color-mix(in srgb, var(--charge) 50%, var(--panel)); }
+figure[data-sim="fl-phase-space"] .sw-dot.sw-c2 { background: var(--charge); }
+figure[data-sim="fl-phase-space"] .sw-dot.sw-c3 { background: var(--ink); }
+figure[data-sim="fl-phase-space"] .sw-occ { background: color-mix(in srgb, var(--spin) 28%, var(--panel)); border: 1px solid var(--rule); }
+@media (max-width: 700px) {
+  figure[data-sim="fl-phase-space"] .flw-grid { grid-template-columns: minmax(0, 1fr); }
+  figure[data-sim="fl-phase-space"] .flw-big { grid-row: auto; }
+  figure[data-sim="fl-phase-space"] canvas.flw-plot { height: 200px; }
+}

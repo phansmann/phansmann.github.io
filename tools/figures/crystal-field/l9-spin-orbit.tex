@@ -1,0 +1,37 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/09-operators-second-quantization/l9-spin-orbit.svg
+% Spin-orbit splitting of a d shell from Eq. (52), zeta > 0, diagonalised numerically
+% (scratchpad figs2/verify4.py): d^1 has 4 states at -3/2 zeta (j = 3/2) and 6 at +zeta (j = 5/2);
+% d^9 (one hole) has 6 states at -zeta (J = 5/2) and 4 at +3/2 zeta (J = 3/2). Barycentre zero.
+% 1 zeta = 1.1 cm.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[y=1.1cm,
+  lev/.style={level, fteal!70!black},
+  conn/.style={fgrey, densely dotted, thin},
+  lab/.style={font=\small, anchor=west, inner sep=2pt}]
+  % ----- d^1
+  \draw[level, fgrey] (0,0) -- (1.3,0);
+  \node[font=\footnotesize, align=center, anchor=north] at (0.65,-0.05) {10 states};
+  \draw[conn] (1.3,0) -- (2.3,1);  \draw[conn] (1.3,0) -- (2.3,-1.5);
+  \draw[lev] (2.3,1) -- (3.6,1);   \draw[lev] (2.3,-1.5) -- (3.6,-1.5);
+  \node[lab] at (3.6,1) {$j=5/2$: 6 states, $+\zeta$};
+  \node[lab] at (3.6,-1.5) {$j=3/2$: 4 states, $-\tfrac32\zeta$};
+  \node[font=\small, align=center] at (1.8,2.1) {$d^1$: one electron};
+  \node[fred, font=\footnotesize, anchor=east] at (2.3,-1.5) {ground};
+  % ----- d^9
+  \begin{scope}[xshift=7.6cm]
+  \draw[level, fgrey] (0,0) -- (1.3,0);
+  \node[font=\footnotesize, align=center, anchor=north] at (0.65,-0.05) {10 states};
+  \draw[conn] (1.3,0) -- (2.3,1.5); \draw[conn] (1.3,0) -- (2.3,-1);
+  \draw[lev] (2.3,1.5) -- (3.6,1.5); \draw[lev] (2.3,-1) -- (3.6,-1);
+  \node[lab] at (3.6,1.5) {$J=3/2$: 4 states, $+\tfrac32\zeta$};
+  \node[lab] at (3.6,-1) {$J=5/2$: 6 states, $-\zeta$};
+  \node[font=\small, align=center] at (1.8,2.1) {$d^9$: one hole};
+  \node[fred, font=\footnotesize, anchor=east] at (2.3,-1) {ground};
+  \end{scope}
+  % barycentre
+  \draw[fred, dashed, thin] (-0.2,0) -- (13.9,0);
+  \node[fred, font=\footnotesize, anchor=south east] at (13.9,0) {barycentre: $6\zeta-4\cdot\tfrac32\zeta=0$};
+\end{tikzpicture}
+\end{document}

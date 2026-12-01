@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design C: Swiss grid</title>
+<style>
+:root{--ink:#111;--muted:#6b6b6b;--line:#111;--soft:#e6e6e6;--bg:#fff;--accent:#e4572e;--sea:#2f5d8a;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:inherit}
+.mock{font:12px var(--sans);background:#f4f4f4;color:var(--muted);text-align:center;padding:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:20px 0;border-bottom:2px solid var(--line);align-items:end}
+.brand{grid-column:span 4;font-weight:700;font-size:19px;line-height:1.2}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+nav{grid-column:span 8;display:flex;justify-content:flex-end;gap:24px;font-size:14px;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:48px 0 40px;border-bottom:1px solid var(--soft)}
+.hero-text{grid-column:span 4}
+h1{font-size:46px;line-height:1.02;font-weight:700;letter-spacing:-.025em;margin:0 0 22px}
+.lede{font-size:17px;color:#333;margin:0 0 24px}
+.panel{grid-column:span 8;display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
+.panel figure{margin:0}
+.panel canvas{width:100%;display:block;border:1px solid var(--soft)}
+.cap{font:11.5px/1.4 var(--mono);color:var(--muted);margin-top:8px}
+.ctl{grid-column:1/-1;display:flex;gap:28px;flex-wrap:wrap;font:12px var(--mono);align-items:center}
+.ctl input{accent-color:var(--accent);width:160px;vertical-align:middle}
+.ctl b{font-weight:600;color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:44px 0;border-bottom:1px solid var(--soft)}
+.row h2{grid-column:span 3;font-size:15px;text-transform:uppercase;letter-spacing:.1em;margin:4px 0 0}
+.row .body{grid-column:span 9}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.three div{border-top:2px solid var(--ink);padding-top:12px}
+.three h3{margin:0 0 6px;font-size:18px}
+.three p{margin:0;color:#444;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:11px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+td.y{font-family:var(--mono);color:var(--accent);width:70px}
+td .m{color:var(--muted);font-size:13.5px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.four a{text-decoration:none;display:block;border:1px solid var(--soft);padding:16px;transition:background .2s}
+.four a:hover{background:#fafafa;border-color:var(--ink)}
+.four .n{font:12px var(--mono);color:var(--accent)}
+.four h3{margin:30px 0 4px;font-size:17px}
+.four p{margin:0;color:var(--muted);font-size:14px}
+footer{display:flex;justify-content:space-between;padding:24px 0 48px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero-text,.panel,.brand,nav,.row h2,.row .body{grid-column:1/-1}.panel{grid-template-columns:1fr}.three{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}nav{justify-content:flex-start}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="mock">Design mockup C: "Swiss grid". All text is placeholder. <a href="index.html">Back to overview</a></div>
+<div class="wrap">
+<header>
+  <div class="brand">Hansmann Group<small>Theory of correlated electrons</small></div>
+  <nav><a href="#">Research</a><a href="#">Publications</a><a href="#">Software</a><a href="#">Teaching</a><a href="#">Positions</a><a href="#">Contact</a></nav>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Interacting electrons in real materials.</h1>
+    <p class="lede">Many-body methods for strongly correlated materials and molecules: dynamical mean-field theory, configuration interaction, and neural-network solvers.</p>
+  </div>
+  <div class="panel">
+    <figure><canvas id="bz" width="360" height="360"></canvas><div class="cap">Fermi sea in the first Brillouin zone</div></figure>
+    <figure><canvas id="bands" width="480" height="360"></canvas><div class="cap">ε(k) along Γ-X-M-Γ, square lattice, ε = −2t(cos kx + cos ky) − 4t′ cos kx cos ky</div></figure>
+    <div class="ctl">
+      <label>t′/t <input type="range" id="tp" min="-0.5" max="0.5" step="0.01" value="-0.25"> <span id="tpv"></span></label>
+      <label>μ/t <input type="range" id="mu" min="-4" max="4" step="0.01" value="0"> <span id="muv"></span></label>
+      <span>filling n = <b id="n"></b></span>
+      <span id="auto">auto-sweep on (move a slider to stop)</span>
+    </div>
+  </div>
+</div>
+
+<div class="row"><h2>Research</h2><div class="body three">
+  <div><h3>Correlated materials</h3><p>Transition-metal compounds from first principles to effective low-energy models.</p></div>
+  <div><h3>Dynamical mean-field theory</h3><p>Local quantum fluctuations, spectral functions and the Mott transition.</p></div>
+  <div><h3>Neural-network solvers</h3><p>Configuration interaction with learned basis selection for impurity and molecular problems.</p></div>
+</div></div>
+
+<div class="row"><h2>Publications</h2><div class="body"><table>
+  <tr><td class="y">2026</td><td>Placeholder title of a recent paper on spectral functions<div class="m">A. Author, B. Author, P. Hansmann · Journal · arXiv · DOI</div></td></tr>
+  <tr><td class="y">2025</td><td>Placeholder title of a methods paper<div class="m">C. Author, P. Hansmann · Journal · arXiv · DOI</div></td></tr>
+  <tr><td class="y">2024</td><td>Placeholder title of a materials paper<div class="m">D. Author et al. · Journal · arXiv · DOI</div></td></tr>
+</table></div></div>
+
+<div class="row"><h2>Teaching</h2><div class="body four">
+  <a href="#"><span class="n">SIM 01</span><h3>Ising model</h3><p>Phase transition in real time.</p></a>
+  <a href="#"><span class="n">SIM 02</span><h3>Tight-binding bands</h3><p>Dispersions and Fermi surfaces.</p></a>
+  <a href="#"><span class="n">SIM 03</span><h3>Wave packets</h3><p>Tunnelling through 1D barriers.</p></a>
+  <a href="#"><span class="n">SIM 04</span><h3>Phonons</h3><p>Normal modes of a diatomic chain.</p></a>
+</div></div>
+
+<footer><span>Department of Physics · address placeholder</span><span><a href="#">Impressum</a> · <a href="#">Privacy</a></span></footer>
+</div>
+
+<script>
+(() => {
+  const tp = document.getElementById('tp'), mu = document.getElementById('mu');
+  const bz = document.getElementById('bz').getContext('2d'), bd = document.getElementById('bands').getContext('2d');
+  const eps = (kx, ky, t2) => -2 * (Math.cos(kx) + Math.cos(ky)) - 4 * t2 * Math.cos(kx) * Math.cos(ky);
+  const S = 360, img = bz.createImageData(S, S);
+  const sea = [47, 93, 138], hot = [228, 87, 46];
+  function render() {
+    const t2 = +tp.value, m = +mu.value;
+    document.getElementById('tpv').textContent = t2.toFixed(2);
+    document.getElementById('muv').textContent = m.toFixed(2);
+    // Brillouin zone: occupied states shaded, Fermi surface highlighted
+    let occ = 0;
+    const de = 0.06;
+    for (let a = 0; a < S; a++) for (let b = 0; b < S; b++) {
+      const kx = Math.PI * (2 * b / S - 1), ky = Math.PI * (1 - 2 * a / S), e = eps(kx, ky, t2) - m, o = 4 * (a * S + b);
+      let c;
+      if (Math.abs(e) < de) c = hot; else if (e < 0) { occ++; c = [207, 222, 238]; } else c = [255, 255, 255];
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+    }
+    bz.putImageData(img, 0, 0);
+    bz.fillStyle = '#111'; bz.font = '13px ui-monospace,monospace';
+    bz.fillText('Γ', S / 2 + 5, S / 2 - 5); bz.fillText('X', S - 14, S / 2 - 5); bz.fillText('M', S - 16, 16);
+    bz.strokeStyle = '#ddd'; bz.beginPath(); bz.moveTo(S / 2, 0); bz.lineTo(S / 2, S); bz.moveTo(0, S / 2); bz.lineTo(S, S / 2); bz.stroke();
+    document.getElementById('n').textContent = (2 * occ / (S * S)).toFixed(3);
+    // band structure along Γ-X-M-Γ
+    const Wd = 480, Hd = 360, pad = 34, P = Math.PI, L = [P, P, P * Math.SQRT2], Ltot = L[0] + L[1] + L[2];
+    const path = s => s < L[0] ? [s, 0] : s < L[0] + L[1] ? [P, s - L[0]] : [P - (s - L[0] - L[1]) / Math.SQRT2, P - (s - L[0] - L[1]) / Math.SQRT2];
+    const emin = -6, emax = 6, X = s => pad + (Wd - 2 * pad) * s / Ltot, Y = e => Hd - pad - (Hd - 2 * pad) * (e - emin) / (emax - emin);
+    bd.clearRect(0, 0, Wd, Hd);
+    bd.fillStyle = 'rgba(47,93,138,0.10)'; bd.fillRect(pad, Y(m), Wd - 2 * pad, Y(emin) - Y(m));
+    bd.strokeStyle = '#bbb'; bd.lineWidth = 1; bd.beginPath();
+    for (const s of [0, L[0], L[0] + L[1], Ltot]) { bd.moveTo(X(s), pad); bd.lineTo(X(s), Hd - pad); }
+    bd.stroke();
+    bd.fillStyle = '#111'; bd.font = '13px ui-monospace,monospace';
+    [['Γ', 0], ['X', L[0]], ['M', L[0] + L[1]], ['Γ', Ltot]].forEach(([t, s]) => bd.fillText(t, X(s) - 4, Hd - 12));
+    bd.strokeStyle = '#111'; bd.lineWidth = 2.2; bd.beginPath();
+    for (let i = 0; i <= 400; i++) { const s = Ltot * i / 400, [kx, ky] = path(s), x = X(s), y = Y(eps(kx, ky, t2)); i ? bd.lineTo(x, y) : bd.moveTo(x, y); }
+    bd.stroke();
+    bd.strokeStyle = '#e4572e'; bd.lineWidth = 1.5; bd.setLineDash([5, 4]); bd.beginPath(); bd.moveTo(pad, Y(m)); bd.lineTo(Wd - pad, Y(m)); bd.stroke(); bd.setLineDash([]);
+    bd.fillStyle = '#e4572e'; bd.fillText('μ', Wd - pad + 6, Y(m) + 4);
+  }
+  let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+  const stop = () => { auto = false; document.getElementById('auto').textContent = ''; render(); };
+  tp.oninput = stop; mu.oninput = stop;
+  if (!auto) document.getElementById('auto').textContent = '';
+  render();
+  (function loop(t) {
+    if (auto) { mu.value = (3.2 * Math.sin((t - t0) / 2600)).toFixed(2); render(); setTimeout(() => requestAnimationFrame(loop), 50); }
+  })(t0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Point-group decomposition of Y_lm. Every rule scoped to this figure. */
+figure[data-sim="point-group-decomposition"] .widget { font: 13px/1.45 var(--sans); color: var(--body); }
+figure[data-sim="point-group-decomposition"] .pgd-top { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+figure[data-sim="point-group-decomposition"] .pgd-row { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; }
+figure[data-sim="point-group-decomposition"] .pgd-key { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-width: 92px; }
+figure[data-sim="point-group-decomposition"] .pgd-seg { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 0; min-width: 0; }
+figure[data-sim="point-group-decomposition"] .pill { min-height: 36px; padding: 6px 12px; }
+figure[data-sim="point-group-decomposition"] .pill[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+figure[data-sim="point-group-decomposition"] .pgd-sm { font-size: 11px; color: var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-grid { display: grid; grid-template-columns: minmax(0, max-content) minmax(260px, 1fr); gap: 12px; }
+figure[data-sim="point-group-decomposition"] .pgd-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+figure[data-sim="point-group-decomposition"] .pgd-wide { grid-column: 1 / -1; }
+figure[data-sim="point-group-decomposition"] .pgd-panel h4 { font: 600 13px/1.4 var(--sans); color: var(--ink); margin: 0 0 6px; }
+figure[data-sim="point-group-decomposition"] .pgd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+figure[data-sim="point-group-decomposition"] table.pgd-table { border-collapse: collapse; font: 13px/1.3 var(--sans); font-variant-numeric: tabular-nums; margin: 0; width: auto; }
+figure[data-sim="point-group-decomposition"] .pgd-table th, figure[data-sim="point-group-decomposition"] .pgd-table td { padding: 5px 8px; text-align: center; white-space: nowrap; border: 0; border-bottom: 1px solid var(--rule); color: var(--body); background: none; }
+figure[data-sim="point-group-decomposition"] .pgd-table thead th { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-table tbody th { text-align: left; color: var(--ink); font-weight: 500; }
+figure[data-sim="point-group-decomposition"] .pgd-table .pgd-corner { text-align: left; }
+figure[data-sim="point-group-decomposition"] .pgd-table .pgd-n { border-left: 1.5px solid var(--muted); font-weight: 600; color: var(--ink); }
+figure[data-sim="point-group-decomposition"] tr.pgd-irrep { cursor: pointer; }
+figure[data-sim="point-group-decomposition"] tr.pgd-irrep:hover th, figure[data-sim="point-group-decomposition"] tr.pgd-irrep:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+figure[data-sim="point-group-decomposition"] tr.pgd-irrep:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+figure[data-sim="point-group-decomposition"] tr.pgd-irrep:not(.pgd-in) .pgd-n { color: var(--muted); font-weight: 400; }
+figure[data-sim="point-group-decomposition"] tr.pgd-sel th, figure[data-sim="point-group-decomposition"] tr.pgd-sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--ink); }
+figure[data-sim="point-group-decomposition"] tr.pgd-sel th:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+figure[data-sim="point-group-decomposition"] tr.pgd-red th, figure[data-sim="point-group-decomposition"] tr.pgd-red td { color: var(--spin); font-weight: 600; border-bottom: 0; border-top: 1.5px solid var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-chi td.pgd-f { text-align: left; }
+figure[data-sim="point-group-decomposition"] .pgd-chi td.pgd-p { color: var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-chi td.pgd-v { color: var(--spin); font-weight: 600; }
+figure[data-sim="point-group-decomposition"] .pgd-chi tbody td:nth-child(2) { color: var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-sum { font-variant-numeric: tabular-nums; }
+figure[data-sim="point-group-decomposition"] .pgd-eq { margin: 0 0 4px; color: var(--ink); font-size: 14px; line-height: 1.7; }
+figure[data-sim="point-group-decomposition"] .pgd-term { white-space: nowrap; }
+figure[data-sim="point-group-decomposition"] .pgd-zero { color: var(--muted); }
+figure[data-sim="point-group-decomposition"] .pgd-result { margin: 0 0 6px; color: var(--ink); font-size: 15px; }
+figure[data-sim="point-group-decomposition"] .pgd-hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+figure[data-sim="point-group-decomposition"] canvas { display: block; width: 100%; height: 160px; }
+figure[data-sim="point-group-decomposition"] sub, figure[data-sim="point-group-decomposition"] sup { font-size: 75%; line-height: 0; }
+@media (max-width: 700px) {
+  figure[data-sim="point-group-decomposition"] .pgd-grid { grid-template-columns: minmax(0, 1fr); }
+  figure[data-sim="point-group-decomposition"] .pgd-key { min-width: 0; width: 100%; }
+}
+@media (max-width: 480px) {
+  figure[data-sim="point-group-decomposition"] .pgd-table th, figure[data-sim="point-group-decomposition"] .pgd-table td { padding: 4px 5px; font-size: 12px; }
+  figure[data-sim="point-group-decomposition"] .pgd-eq { font-size: 13px; }
+  figure[data-sim="point-group-decomposition"] .pgd-chi td.pgd-f { white-space: normal; min-width: 8em; }
+}

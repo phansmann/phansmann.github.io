@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article class="page teaching">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{- $courses := where .Sections "Layout" "course" }}
+{{ with $courses }}
+<section class="row">
+  <h2>FAU Courses</h2>
+  <p class="row-sub">Lecture courses at Friedrich-Alexander-Universität Erlangen-Nürnberg, with notes, study units and self-assessment.</p>
+  <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
+</section>
+{{ end }}
+{{- $topics := where .Sections "Layout" "topic" }}
+{{ with $topics }}
+<section class="row">
+  <h2>Topics</h2>
+  <p class="row-sub">Crash courses and notes on single subjects, independent of a lecture.</p>
+  <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
+</section>
+{{ end }}
+{{ with .RegularPages }}
+<section class="row">
+  <h2>Interactive simulations</h2>
+  {{ partial "cards.html" .ByWeight }}
+</section>
+{{ end }}
+{{ end }}

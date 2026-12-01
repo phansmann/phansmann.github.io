@@ -1,0 +1,4 @@
+{{- /* Collapsible answer or proof: {{< reveal "Answer" >}} Markdown {{< /reveal >}} */}}
+<details class="reveal"><summary>{{ .Get 0 | default "Show answer" }}</summary>
+{{ .Page.RenderString (dict "display" "block") .Inner }}
+</details>

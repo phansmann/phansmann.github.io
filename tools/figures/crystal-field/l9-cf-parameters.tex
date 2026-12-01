@@ -1,0 +1,52 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/09-operators-second-quantization/l9-cf-parameters.svg
+% Crystal-field coefficients A_{k,m} of Eq. (54) for an f shell (l_a = l_b = 3): k even, k <= 6.
+% All |m| <= k: 1 + 5 + 9 + 13 = 28. A C2 axis along z removes odd m: 1 + 3 + 5 + 7 = 16.
+% Cubic (octahedron, z along a fourfold axis): only m = 0, +-4 for k = 4, 6 with
+% A_{4,+-4} = sqrt(5/14) A_{4,0} and A_{6,+-4} = -sqrt(7/2) A_{6,0}, checked by summing C_k^m over six
+% point charges (scratchpad figs2/verify5.py).
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=0.78cm, y=0.78cm,
+  keep/.style={fill=fteal!18, draw=fteal!70!black, line width=0.4pt},
+  gone/.style={fill=fgrey!10, draw=fgrey!50, line width=0.4pt},
+  cub/.style={fill=fteal!70, draw=fteal!50!black, line width=0.6pt},
+  hd/.style={font=\footnotesize, fgrey!80!black}]
+  % columns m = -6..6 at x = m, rows k = 0,2,4,6 at y = -k/2
+  \foreach \m in {-6,...,6} \node[hd] at (\m,0.8) {$\m$};
+  \node[hd, anchor=east] at (-6.6,0.8) {$m$};
+  \foreach \k in {0,2,4,6} {
+    \node[font=\small, anchor=east] at (-6.6,-\k/2) {$k=\k$};
+    \foreach \m in {-\k,...,\k} {
+      \pgfmathtruncatemacro\odd{mod(abs(\m),2)}
+      \ifnum\odd=1 \def\st{gone}\else\def\st{keep}\fi
+      \draw[\st] (\m-0.42,-\k/2-0.36) rectangle (\m+0.42,-\k/2+0.36);
+      \ifnum\odd=1 \draw[fgrey!60, line width=0.5pt] (\m-0.42,-\k/2-0.36) -- (\m+0.42,-\k/2+0.36);\fi
+    }
+  }
+  % cubic survivors
+  \foreach \k in {4,6} \foreach \m in {-4,0,4}
+    \draw[cub] (\m-0.42,-\k/2-0.36) rectangle (\m+0.42,-\k/2+0.36);
+  \draw[cub] (-0.42,-0.36) rectangle (0.42,0.36);
+  % counts
+  \node[hd, align=center] at (7.6,0.8) {all};
+  \node[hd, align=center] at (9.0,0.8) {$C_2\parallel z$};
+  \node[hd, align=center] at (10.7,0.95) {cubic,\\independent};
+  \foreach \k/\a/\b/\c in {0/1/1/1, 2/5/3/0, 4/9/5/1, 6/13/7/1} {
+    \node[font=\small] at (7.6,-\k/2) {$\a$};
+    \node[font=\small] at (9.0,-\k/2) {$\b$};
+    \node[font=\small] at (10.7,-\k/2) {$\c$};
+  }
+  \draw[fgrey!60, thin] (7.1,-3.55) -- (11.4,-3.55);
+  \node[font=\small] at (7.6,-4.0) {$28$};
+  \node[font=\small] at (9.0,-4.0) {$16$};
+  \node[font=\small] at (10.7,-4.0) {$1+2$};
+  % legend
+  \begin{scope}[yshift=-4.1cm]
+    \draw[keep] (-6.42,-0.36) rectangle (-5.58,0.36); \node[font=\footnotesize, anchor=west] at (-5.4,0) {allowed};
+    \draw[gone] (-2.92,-0.36) rectangle (-2.08,0.36); \draw[fgrey!60, line width=0.5pt] (-2.92,-0.36) -- (-2.08,0.36); \node[font=\footnotesize, anchor=west] at (-1.9,0) {odd $m$: zero with a $C_2$ axis along $z$};
+    \draw[cub] (-6.42,-1.36) rectangle (-5.58,-0.64);
+    \node[font=\footnotesize, anchor=west] at (-5.4,-1) {cubic: $A_{4,\pm4}=\sqrt{5/14}\,A_{4,0}$, $\ A_{6,\pm4}=-\sqrt{7/2}\,A_{6,0}$ ($z$ along a fourfold axis)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

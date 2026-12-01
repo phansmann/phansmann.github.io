@@ -1,0 +1,34 @@
+{{ define "main" }}
+<article class="page research">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Params.lede }}</p>
+</article>
+{{- with resources.Get "research/bridge.svg" }}{{ with . | minify | fingerprint }}
+<figure class="research-bridge"><img src="{{ .RelPermalink }}" alt="Molecules, clusters and solids: configuration interaction and neural-network configuration interaction for molecules, multiplets and impurity models for clusters, dynamical mean-field theory and its cluster extensions for solids." width="1200" height="260"></figure>
+{{- end }}{{ end }}
+<section class="themes">
+{{- $pubs := hugo.Data.publications }}
+{{- range .Params.themes }}
+  <article class="theme">
+    {{- with resources.Get .art }}{{ with . | minify | fingerprint }}<img src="{{ .RelPermalink }}" alt="" width="480" height="300">{{ end }}{{ end }}
+    <div class="theme-body">
+      <h2>{{ .title }}</h2>
+      <p>{{ .summary }}</p>
+      {{- with .papers }}
+      <ul class="keypapers">
+        {{- range . }}
+          {{- $id := . }}
+          {{- $p := index (where $pubs "doi" $id) 0 | default (index (where $pubs "arxiv" $id) 0) }}
+          {{- if not $p }}{{ errorf "research: paper %q not in data/publications.yaml" $id }}{{ end }}
+          {{- $href := cond (isset $p "doi") (printf "https://doi.org/%s" $p.doi) (printf "https://arxiv.org/abs/%s" $p.arxiv) }}
+          {{- if not $p.doi }}{{ $href = printf "https://arxiv.org/abs/%s" $p.arxiv }}{{ end }}
+        <li><a href="{{ $href }}">{{ $p.title }}</a> <span>{{ with $p.journal }}{{ . }}{{ else }}preprint{{ end }} {{ $p.year }}</span></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </article>
+{{- end }}
+</section>
+<p class="research-more"><a href="{{ (site.GetPage "/publications").RelPermalink }}">All publications</a></p>
+{{ end }}

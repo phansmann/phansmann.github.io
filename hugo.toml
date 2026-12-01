@@ -1,0 +1,53 @@
+baseURL = "https://phansmann.github.io/"
+locale = "en"
+title = "Hansmann Group"
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  tagline = "Theory of correlated electrons"
+  address = "Prof. Dr. Philipp Hansmann · Staudtstraße 7 / B2 · 91058 Erlangen"
+  universityPage = "https://www.agmm.nat.fau.eu/"   # official FAU group page
+
+[markup.goldmark.renderer]
+  unsafe = false   # raw HTML in Markdown stays disabled
+
+[menus]
+  [[menus.main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 10
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 20
+  [[menus.main]]
+    name = "Software"
+    pageRef = "/software"
+    weight = 40
+  [[menus.main]]
+    name = "Education"
+    pageRef = "/education"
+    weight = 30
+  [[menus.main]]
+    name = "Positions"
+    pageRef = "/positions"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60
+
+[markup.goldmark.extensions.extras.subscript]
+  enable = true   # T~c~ renders as T with subscript c
+
+[markup.goldmark.extensions]
+  strikethrough = false   # frees ~ for subscripts
+
+# LaTeX in Markdown: \( \) or $ $ inline, \[ \] or $$ $$ display.
+# Rendered to MathML at build time (layouts/_markup/render-passthrough.html), no JavaScript.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

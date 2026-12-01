@@ -1,0 +1,4 @@
+{{- /* The course or topic page a chapter, lesson or quiz belongs to. */}}
+{{- $c := . }}
+{{- range .Ancestors }}{{ if in (slice "course" "topic") .Layout }}{{ $c = . }}{{ end }}{{ end }}
+{{- return $c }}

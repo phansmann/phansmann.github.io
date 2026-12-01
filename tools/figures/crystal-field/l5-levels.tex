@@ -1,0 +1,64 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/05-cubic-crystal-field-operator/l5-levels.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Lesson 05: one-electron levels of a d shell.
+% Left: spherical d (5) -> O_h: e_g (2) at +6 Dq, t_2g (3) at -4 Dq, barycentre kept
+%       (2 * 6 - 3 * 4 = 0), splitting E(e_g) - E(t_2g) = 10 Dq. Drawn to scale, 0.25 cm per Dq.
+% Right: lowering the symmetry. Degeneracies from the compatibility relations
+%   O_h -> D_4h : e_g -> a_1g + b_1g,  t_2g -> b_2g + e_g
+%   O_h -> D_3d : e_g -> e_g (sigma),  t_2g -> a_1g + e_g (pi)
+% Distortion energies are schematic. D_4h order as for an elongation along z
+% (a_1g below b_1g, e_g below b_2g), D_3d drawn for one sign of the trigonal distortion
+% (a_1g above e_g^pi); the order within each pair reverses with the sign of the distortion.
+\def\u{0.25}   % cm per Dq
+\tikzset{
+  lv/.style={level},
+  conn/.style={fgrey, dashed, line width=0.4pt},
+  lab/.style={font=\small, anchor=west, inner sep=2pt},
+  labl/.style={font=\small, anchor=east, inner sep=2pt},
+  head/.style={font=\normalsize, anchor=south},
+  note/.style={font=\footnotesize, text=fgrey!80!black},
+}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  % ================= left panel: spherical -> O_h, to scale =================
+  \draw[fgrey!60, line width=0.4pt, dash pattern=on 1.5pt off 1.5pt] (-0.2,0) -- (4.6,0);
+  \node[note, anchor=south east] at (4.6,0.02) {barycentre};
+  \draw[lv] (0,0) -- (1.2,0);
+  \node[font=\small, anchor=north] at (0.6,-0.05) {$d$ (5)};
+  \draw[conn] (1.2,0) -- (2.4,6*\u);
+  \draw[conn] (1.2,0) -- (2.4,-4*\u);
+  \draw[lv] (2.4,6*\u) -- (3.6,6*\u) node[lab] {$e_g$ (2)};
+  \draw[lv] (2.4,-4*\u) -- (3.6,-4*\u) node[lab] {$t_{2g}$ (3)};
+  % energy offsets and the splitting
+  \draw[fred, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.6pt] (3.0,0.04) -- (3.0,6*\u-0.04);
+  \node[fred, font=\small, anchor=west] at (3.0,3*\u) {$+6\,\mathrm{Dq}$};
+  \draw[fred, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.6pt] (3.0,-0.04) -- (3.0,-4*\u+0.04);
+  \node[fred, font=\small, anchor=west] at (3.0,-2*\u) {$-4\,\mathrm{Dq}$};
+  \draw[black, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.6pt] (5.3,-4*\u+0.02) -- (5.3,6*\u-0.02);
+  \draw[fgrey!60, line width=0.3pt] (4.65,6*\u) -- (5.45,6*\u) (4.65,-4*\u) -- (5.45,-4*\u);
+  \node[font=\small, anchor=west] at (5.3,\u) {$10\,\mathrm{Dq}$};
+  \node[head] at (0.6,2.3) {spherical};
+  \node[head] at (3.0,2.3) {$O_h$};
+  % ================= right panel: D_3d <- O_h -> D_4h, schematic =================
+  \begin{scope}[shift={(10.0,0)}]
+    % O_h in the middle
+    \draw[lv] (0,6*\u) -- (1.2,6*\u);
+    \draw[lv] (0,-4*\u) -- (1.2,-4*\u);
+    \node[font=\small, anchor=south] at (0.6,6*\u) {$e_g$};
+    \node[font=\small, anchor=north] at (0.6,-4*\u) {$t_{2g}$};
+    \node[head] at (0.6,2.3) {$O_h$};
+    % D_4h to the right (elongation along z)
+    \draw[conn] (1.2,6*\u) -- (2.3,6*\u+0.4);  \draw[lv] (2.3,6*\u+0.4) -- (3.3,6*\u+0.4) node[lab] {$b_{1g}$ (1)};
+    \draw[conn] (1.2,6*\u) -- (2.3,6*\u-0.4);  \draw[lv] (2.3,6*\u-0.4) -- (3.3,6*\u-0.4) node[lab] {$a_{1g}$ (1)};
+    \draw[conn] (1.2,-4*\u) -- (2.3,-4*\u+0.45); \draw[lv] (2.3,-4*\u+0.45) -- (3.3,-4*\u+0.45) node[lab] {$b_{2g}$ (1)};
+    \draw[conn] (1.2,-4*\u) -- (2.3,-4*\u-0.25); \draw[lv] (2.3,-4*\u-0.25) -- (3.3,-4*\u-0.25) node[lab] {$e_g$ (2)};
+    \node[head] at (2.8,2.3) {$D_{4h}$};
+    % D_3d to the left
+    \draw[conn] (0,6*\u) -- (-1.1,6*\u);          \draw[lv] (-1.1,6*\u) -- (-2.1,6*\u) node[labl] {$e_g^{\sigma}$ (2)};
+    \draw[conn] (0,-4*\u) -- (-1.1,-4*\u+0.45);   \draw[lv] (-1.1,-4*\u+0.45) -- (-2.1,-4*\u+0.45) node[labl] {$a_{1g}$ (1)};
+    \draw[conn] (0,-4*\u) -- (-1.1,-4*\u-0.25);   \draw[lv] (-1.1,-4*\u-0.25) -- (-2.1,-4*\u-0.25) node[labl] {$e_g^{\pi}$ (2)};
+    \node[head] at (-1.6,2.3) {$D_{3d}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

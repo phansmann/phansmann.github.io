@@ -1,0 +1,10 @@
+{{- /* Course poster tile. Context: course page. */}}
+<a class="poster" href="{{ .RelPermalink }}">
+  {{- with .Params.poster }}{{ with resources.Get . }}{{ with . | minify | fingerprint }}<img src="{{ .RelPermalink }}" alt="" width="400" height="600">{{ end }}{{ end }}{{ end }}
+  {{- with .Params.status }}<span class="badge{{ if eq $.Layout "topic" }} badge-topic{{ end }}">{{ . }}</span>{{ end }}
+  <span class="poster-text">
+    {{- with .Params.code | default .Params.kind }}<span class="poster-code">{{ . }}</span>{{ end }}
+    <span class="poster-title">{{ .Params.short | default .Title }}</span>
+    {{- with .Params.semester | default .Params.posterMeta }}<span class="poster-meta">{{ . }}</span>{{ end }}
+  </span>
+</a>

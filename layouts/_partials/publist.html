@@ -1,0 +1,47 @@
+{{- /* Context: list of publication entries. Set "years" true to insert year headings. */}}
+{{- $items := .items }}
+{{- $years := .years }}
+{{- $last := 0 }}
+{{- range $items }}
+  {{- if and $years (ne .year $last) }}
+    {{- if ne $last 0 }}</ol>{{ end }}
+<h3 class="pub-year">{{ .year }}</h3>
+<ol class="pubs">
+    {{- $last = .year }}
+  {{- else if eq $last 0 }}
+<ol class="pubs">
+    {{- $last = -1 }}
+  {{- end }}
+  {{- /* The title links to the journal version (DOI), else to arXiv. An arXiv link stays in the meta line only next to a DOI, as free access. */}}
+  {{- $href := "" }}
+  {{- with .doi }}{{ $href = printf "https://doi.org/%s" . }}{{ else }}{{ with .arxiv }}{{ $href = printf "https://arxiv.org/abs/%s" . }}{{ end }}{{ end }}
+  {{- /* Key figure from data/pubfigs.yaml: shown for open licences, or for own figures once confirmed. */}}
+  {{- $fig := false }}
+  {{- $pub := . }}
+  {{- range hugo.Data.pubfigs }}
+    {{- if or (and .doi (eq .doi $pub.doi)) (and .arxiv (not $pub.doi) (eq .arxiv $pub.arxiv)) }}
+      {{- if or (eq .rule "open licence") .confirmed }}{{ $fig = . }}{{ end }}
+    {{- end }}
+  {{- end }}
+  <li{{ if $fig }} class="has-fig"{{ end }}>
+    {{- with $fig }}{{ with resources.Get .file }}{{ with .Resize "480x webp q82" | fingerprint }}
+    <a class="pub-fig" href="{{ $href }}"><img src="{{ .RelPermalink }}" alt="{{ $fig.alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy"></a>
+    {{- end }}{{ end }}{{ end }}
+    <div class="pub-text">
+    {{ if $href }}<a class="pub-title" href="{{ $href }}">{{ .title }}</a>{{ else }}<span class="pub-title">{{ .title }}</span>{{ end }}
+    <div class="meta">
+      {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if in $a "Hansmann" }}<span class="me">{{ $a }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}
+    </div>
+    <div class="pub-tags">
+      {{- with .journal }}
+        {{- $j := index hugo.Data.journals . | default dict }}
+        <span class="jr jr-{{ $j.family | default "other" }}">{{ $j.name | default . }}</span>
+      {{- end }}
+      {{- if not $years }} <span class="pub-year">{{ .year }}</span>{{ end }}
+      {{- if and .doi .arxiv }} <a class="jr jr-arxiv jr-link" href="https://arxiv.org/abs/{{ .arxiv }}">arXiv</a>{{ end }}
+    </div>
+    {{- with $fig }}<div class="fig-credit" title="{{ .credit }}">{{ .short }}</div>{{ end }}
+    </div>
+  </li>
+{{- end }}
+{{- if $items }}</ol>{{ end }}

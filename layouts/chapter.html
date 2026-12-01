@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="page lesson">
+  {{ partial "course-nav.html" (dict "page" . "where" "top") }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ partial "episode-list.html" (dict "pages" .RegularPages.ByWeight) }}
+  {{ partial "course-nav.html" (dict "page" . "where" "bottom") }}
+</article>
+{{ end }}

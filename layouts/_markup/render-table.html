@@ -1,0 +1,9 @@
+{{- /* Markdown tables with column alignment as classes, since the Content Security Policy forbids style attributes. */}}
+<div class="table-wrap"><table>
+  {{- with .THead }}<thead>
+  {{- range . }}<tr>{{ range . }}<th{{ with .Alignment }} class="ta-{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>{{ end }}
+  </thead>{{ end }}
+  {{- with .TBody }}<tbody>
+  {{- range . }}<tr>{{ range . }}<td{{ with .Alignment }} class="ta-{{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>{{ end }}
+  </tbody>{{ end }}
+</table></div>

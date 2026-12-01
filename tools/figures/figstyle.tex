@@ -1,0 +1,23 @@
+% Shared style for the TikZ figures of the website (included by every figure source).
+% Figures are shown on a white card in both site themes, at about 600 to 760 px width.
+\usepackage{amsmath,amssymb,physics}
+\usepackage{tikz,tikz-3dplot,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,patterns,positioning,shapes.geometric,backgrounds,3d,fadings,shadings}
+% palette (matches the site): main teal, accent amber, blue, red, grey
+\definecolor{fteal}{HTML}{2A9D8F}
+\definecolor{famber}{HTML}{E07A1F}
+\definecolor{fblue}{HTML}{2463C9}
+\definecolor{fred}{HTML}{B23A48}
+\definecolor{fgrey}{HTML}{6B7280}
+\definecolor{flight}{HTML}{E8EEF3}
+\tikzset{
+  >={Stealth[length=2.4mm]},
+  every picture/.style={line cap=round, line join=round, font=\small},
+  axis/.style={-{Stealth[length=2mm]}, fgrey, thin},
+  level/.style={line width=1.4pt},
+  ligand/.style={ball color=famber!80, circle, inner sep=0pt, minimum size=9pt},
+  metal/.style={ball color=fteal!70, circle, inner sep=0pt, minimum size=13pt},
+  lobepos/.style={fill=fblue!55, draw=fblue!80!black, line width=0.4pt, fill opacity=0.85},
+  lobeneg/.style={fill=famber!60, draw=famber!80!black, line width=0.4pt, fill opacity=0.85},
+}

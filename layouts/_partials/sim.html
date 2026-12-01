@@ -1,0 +1,7 @@
+{{- /* Embed a simulation or widget. Context: dict "page" .Page "name" "spincharge" "caption" "..." "class" "" "canvas" true */}}
+{{- .page.Store.SetInMap "sims" .name true }}
+<figure class="sim {{ .class }}" data-sim="{{ .name }}">
+  {{- if ne .canvas false }}<canvas></canvas>{{ else }}<div class="widget"></div>{{ end }}
+  <figcaption>{{ .page.RenderString (.caption | default "") }}</figcaption>
+  <div class="sim-controls"></div>
+</figure>

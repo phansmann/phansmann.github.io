@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="page">
+  {{ with .Params.area }}<div class="kicker">{{ . }}</div>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* Chapters of a course with their lessons and self-assessment. Context: course page. */}}
+{{- range $n, $ch := .Sections.ByWeight }}
+<section class="chapter">
+  <h2><span class="no">{{ printf "%02d" (add $n 1) }}</span><a href="{{ $ch.RelPermalink }}">{{ $ch.Title }}</a></h2>
+  {{ with $ch.Description }}<p class="chapter-desc">{{ . }}</p>{{ end }}
+  <ol class="episodes">
+  {{- range $m, $l := $ch.RegularPages.ByWeight }}
+    <li{{ if eq $l.Layout "quiz" }} class="is-quiz"{{ end }}><a href="{{ $l.RelPermalink }}">
+      <span class="ep-no">{{ if eq $l.Layout "quiz" }}✓{{ else }}{{ $l.Params.section | default (printf "%d.%d" (add $n 1) (add $m 1)) }}{{ end }}</span>
+      <span class="ep-title">{{ $l.Title }}{{ with $l.Description }}<small>{{ . }}</small>{{ end }}</span>
+      {{ with $l.Params.minutes }}<span class="ep-min">{{ . }} min</span>{{ end }}
+    </a></li>
+  {{- end }}
+  </ol>
+</section>
+{{- end }}

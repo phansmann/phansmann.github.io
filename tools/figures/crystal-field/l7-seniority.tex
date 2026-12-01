@@ -1,0 +1,45 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/07-seniority/l7-seniority.svg
+% Terms of d^0 ... d^3 sorted by seniority v_s. A term of seniority v_s first appears in d^{v_s} and
+% reappears in d^{v_s+2} when an L = S = 0 pair (P^dagger, Eq. 31) is added. Term lists and the
+% eigenvalues of Q (Eq. 32) within each term were computed by exact diagonalisation on the full
+% d^n Fock spaces (scratchpad figs2/verify3.py): d^2: 1S has Q = 5, all others Q = 0;
+% d^3: the two 2D terms have Q = 4 and Q = 0, all others Q = 0.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=fgrey!50, fill=flight, rounded corners=2pt, minimum height=0.95cm, inner sep=3pt},
+  hd/.style={font=\small, fgrey!80!black},
+  qv/.style={font=\scriptsize, fgrey!80!black},
+  pair/.style={->, fteal!80!black, line width=1pt}]
+  % column centres and widths
+  \def\xa{0}\def\xb{2.1}\def\xc{4.9}\def\xd{9.2}
+  \def\ya{0}\def\yb{-1.3}\def\yc{-2.6}\def\yd{-3.9}
+  % headers
+  \foreach \x/\n in {\xa/0,\xb/1,\xc/2,\xd/3} \node[font=\normalsize] at (\x,1.0) {$d^{\n}$};
+  \foreach \y/\v in {\ya/0,\yb/1,\yc/2,\yd/3} \node[hd, anchor=east] at (-1.1,\y) {$v_s=\v$};
+  % cells: n = v
+  \node[cell, minimum width=1.5cm] (a0) at (\xa,\ya) {${}^1S$};
+  \node[cell, minimum width=1.5cm] (b1) at (\xb,\yb) {${}^2D$};
+  \node[cell, minimum width=3.6cm] (c2) at (\xc,\yc) {${}^3F\;\;{}^1D\;\;{}^3P\;\;{}^1G$};
+  \node[cell, minimum width=5.2cm] (d3) at (\xd,\yd) {${}^4F\;\;{}^4P\;\;{}^2H\;\;{}^2G\;\;{}^2F\;\;\textcolor{fred}{{}^2D}\;\;{}^2P$};
+  % cells: n = v + 2
+  \node[cell, minimum width=1.5cm] (c0) at (\xc,\ya) {${}^1S$};
+  \node[cell, minimum width=1.5cm, draw=fred] (d1) at (\xd,\yb) {$\textcolor{fred}{{}^2D}$};
+  % Q eigenvalues
+  \node[qv, below=1pt] at (a0.south) {$Q=0$};
+  \node[qv, below=1pt] at (b1.south) {$Q=0$};
+  \node[qv, below=1pt] at (c2.south) {$Q=0$};
+  \node[qv, below=1pt] at (d3.south) {$Q=0$};
+  \node[qv, below=1pt] at (c0.south) {$Q=5$};
+  \node[qv, below=1pt] at (d1.south) {$Q=4$};
+  % pair additions
+  \draw[pair] (a0.east) -- node[above, font=\footnotesize, text=black] {$+$ pair} (c0.west);
+  \draw[pair] (b1.east) -- node[above, font=\footnotesize, text=black] {$+$ pair} (d1.west);
+  % the doubled term
+  \draw[fred, thin, densely dashed] ([yshift=-0.35cm]d1.south) -- ([xshift=1.27cm]d3.north);
+  \node[fred, font=\footnotesize, align=left, anchor=west] at (\xd+0.85,-2.6) {${}^2D$ occurs twice in $d^3$};
+  % number of states per configuration
+  \foreach \x/\N in {\xa/1 state,\xb/10 states,\xc/45 states,\xd/120 states} \node[hd] at (\x,-4.95) {\N};
+\end{tikzpicture}
+\end{document}

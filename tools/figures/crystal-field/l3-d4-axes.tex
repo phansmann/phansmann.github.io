@@ -1,0 +1,40 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/03-representations-d4/l3-d4-axes.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Figure 2 of lesson 03: rotation axes of D4 acting on a square with corners 1 to 4.
+% C4 out of the plane (red circle), C2' through edge midpoints (green, dashed),
+% C2'' through the vertices (orange, dash-dotted), labelled as in the original notes.
+\colorlet{cfour}{fred}
+\colorlet{ctwop}{fteal!70!green!90!black}
+\colorlet{ctwopp}{famber}
+\tikzset{
+  c2p/.style={ctwop, line width=1pt, dash pattern=on 5pt off 3pt},
+  c2pp/.style={ctwopp, line width=1pt, dash pattern=on 7pt off 2.5pt on 1.5pt off 2.5pt},
+  corner/.style={circle, fill=black, inner sep=0pt, minimum size=4.5pt},
+}
+\begin{document}
+\begin{tikzpicture}[scale=1.25, font=\normalsize]
+  % the square
+  \fill[fblue!7] (-1,-1) rectangle (1,1);
+  \draw[black, line width=0.8pt] (-1,-1) rectangle (1,1);
+  % C2'' axes through the vertices
+  \draw[c2pp] (-1.55,-1.55) -- (1.55,1.55);
+  \draw[c2pp, -{Stealth[length=2.6mm]}] (1.2,1.2) -- (1.6,1.6) node[above right, inner sep=1pt, ctwopp] {$C_2''(1)$};
+  \draw[c2pp] (1.55,-1.55) -- (-1.55,1.55);
+  \draw[c2pp, -{Stealth[length=2.6mm]}] (-1.2,1.2) -- (-1.6,1.6) node[above left, inner sep=1pt, ctwopp] {$C_2''(2)$};
+  % C2' axes through the edge midpoints
+  \draw[c2p] (-1.6,0) -- (1.6,0);
+  \draw[c2p, -{Stealth[length=2.6mm]}] (1.3,0) -- (1.65,0) node[right, ctwop] {$C_2'(1)$};
+  \draw[c2p] (0,-1.6) -- (0,1.6);
+  \draw[c2p, -{Stealth[length=2.6mm]}] (0,1.3) -- (0,1.65) node[above, ctwop] {$C_2'(2)$};
+  % C4 axis out of the plane
+  \draw[cfour, line width=1pt, fill=white] (0,0) circle (0.11);
+  \fill[cfour] (0,0) circle (0.035);
+  \node[cfour, fill=fblue!7, inner sep=1pt] at (22.5:0.42) {$C_4$};
+  % corners
+  \foreach \p/\n/\a in {(-1,-1)/1/left, (1,-1)/2/right, (1,1)/3/right, (-1,1)/4/left} {
+    \node[corner] at \p {};
+    \node[\a, inner sep=3pt] at \p {\n};
+  }
+\end{tikzpicture}
+\end{document}

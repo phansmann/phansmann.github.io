@@ -1,0 +1,31 @@
+{{- /* Site UI on every page. Simulation code only on pages that embed a simulation. */}}
+{{- $js := slice (resources.Get "js/ui.js") }}
+{{- with .Store.Get "sims" }}
+  {{- range $name, $_ := . }}
+    {{- with resources.Get (printf "sims/%s-data.js" $name) }}{{ $js = $js | append . }}{{ end }}
+    {{- with resources.Get (printf "sims/%s.js" $name) }}{{ $js = $js | append . }}{{ else }}{{ errorf "Unknown simulation %q" $name }}{{ end }}
+  {{- end }}
+  {{- $js = $js | append (resources.Get "js/sims-boot.js") }}
+{{- end }}
+{{- if .Store.Get "quiz" }}{{ $js = $js | append (resources.Get "js/quiz.js") }}{{ end }}
+{{- /* Layout rules of the formulas on this page (see _markup/render-passthrough.html). */}}
+{{- with .Store.Get "katexStyles" }}
+  {{- $css := "" }}
+  {{- range $cls, $decl := . }}
+    {{- $rules := slice }}
+    {{- range split $decl ";" }}{{ with strings.TrimSpace . }}{{ $rules = $rules | append (printf "%s !important" .) }}{{ end }}{{ end }}
+    {{- $css = printf "%s.%s{%s}\n" $css $cls (delimit $rules ";") }}
+  {{- end }}
+  {{- with resources.FromString (printf "css/math/%s.css" (md5 $css)) $css | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+{{- end }}
+{{- /* Widget styles: assets/sims/<name>.css, if present. */}}
+{{- with .Store.Get "sims" }}{{ range $name, $_ := . }}{{ with resources.Get (printf "sims/%s.css" $name) }}{{ with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}{{ end }}{{ end }}{{ end }}
+{{- range $js }}
+{{- with . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

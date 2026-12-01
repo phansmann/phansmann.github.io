@@ -1,0 +1,9 @@
+{{- /* Reading order. Course: chapter overview, its lessons, its self-assessment, next chapter.
+     Topic: its lessons directly, in weight order. */}}
+{{- $seq := slice }}
+{{- range .Sections.ByWeight }}
+  {{- $seq = $seq | append . }}
+  {{- range .RegularPages.ByWeight }}{{ $seq = $seq | append . }}{{ end }}
+{{- end }}
+{{- range .RegularPages.ByWeight }}{{ $seq = $seq | append . }}{{ end }}
+{{- return $seq }}

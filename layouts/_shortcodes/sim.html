@@ -1,0 +1,3 @@
+{{- /* {{< sim name="spincharge" caption="..." >}} draws on a square canvas.
+     {{< sim name="conformal" widget="true" caption="..." >}} gives the script an empty div.widget instead. */}}
+{{- partial "sim.html" (dict "page" .Page "name" (.Get "name") "caption" (.Get "caption") "class" "wide" "canvas" (ne (.Get "widget") "true")) }}

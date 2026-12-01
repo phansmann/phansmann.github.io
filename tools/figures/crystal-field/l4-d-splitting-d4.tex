@@ -1,0 +1,63 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/04-wavefunctions-as-representations/l4-d-splitting-d4.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Lesson 04: the five real d orbitals and the splitting of the d shell in D4,
+% d (5) -> a1 + b1 + b2 + e. Only the degeneracies are fixed by symmetry; the vertical
+% order drawn (e, b2, a1, b1 from below, as for an octahedron elongated along z) is one
+% possibility and the spacings are arbitrary.
+% Orbitals: polar plots r = S |Y| of the real spherical harmonics in the plane named,
+%   d_{z^2}     = sqrt(5/16pi)  (3 cos^2 th - 1)          (xz plane)
+%   d_{x^2-y^2} = sqrt(15/16pi) sin^2 th cos 2ph          (xy plane)
+%   d_{xy}      = sqrt(15/16pi) sin^2 th sin 2ph          (xy plane)
+%   d_{xz}      = sqrt(15/16pi) sin 2th cos ph            (xz plane)
+%   d_{yz}      = sqrt(15/16pi) sin 2th sin ph            (yz plane)
+% In each plane the angle a is measured from the horizontal axis. Blue positive, amber negative.
+% D4 with C2' along x and y: a1 = z^2, b1 = x^2-y^2, b2 = xy, e = (xz, yz).
+\def\S{1.2}
+\def\Az{0.31539} \def\Ad{0.54627}
+\tikzset{
+  oax/.style={fgrey, line width=0.35pt, -{Stealth[length=1.3mm]}},
+  oaxl/.style={font=\scriptsize, text=fgrey!80!black, inner sep=1pt},
+  orbname/.style={font=\normalsize, anchor=east},
+  irr/.style={font=\normalsize, anchor=west},
+}
+% \lobe{amplitude}{function of \x}{from}{to}{style}
+\newcommand{\lobe}[5]{\draw[#5] plot[domain=#3:#4, samples=90, smooth] ({\S*#1*abs(#2)*cos(\x)}, {\S*#1*abs(#2)*sin(\x)}) -- cycle;}
+% \frame{horizontal label}{vertical label}
+\newcommand{\oframe}[2]{%
+  \draw[oax] (-0.85,0) -- (0.85,0) node[oaxl, right] {$#1$};
+  \draw[oax] (0,-0.74) -- (0,0.74) node[oaxl, right] {$#2$};}
+\newcommand{\dzsq}{\oframe{x}{z}%
+  \lobe{\Az}{3*sin(\x)^2-1}{35.264}{144.736}{lobepos}\lobe{\Az}{3*sin(\x)^2-1}{215.264}{324.736}{lobepos}%
+  \lobe{\Az}{3*sin(\x)^2-1}{-35.264}{35.264}{lobeneg}\lobe{\Az}{3*sin(\x)^2-1}{144.736}{215.264}{lobeneg}}
+\newcommand{\dxxyy}{\oframe{x}{y}%
+  \lobe{\Ad}{cos(2*\x)}{-45}{45}{lobepos}\lobe{\Ad}{cos(2*\x)}{135}{225}{lobepos}%
+  \lobe{\Ad}{cos(2*\x)}{45}{135}{lobeneg}\lobe{\Ad}{cos(2*\x)}{225}{315}{lobeneg}}
+\newcommand{\dtwo}[2]{\oframe{#1}{#2}% xy, xz or yz: sign of sin(2a)
+  \lobe{\Ad}{sin(2*\x)}{0}{90}{lobepos}\lobe{\Ad}{sin(2*\x)}{180}{270}{lobepos}%
+  \lobe{\Ad}{sin(2*\x)}{90}{180}{lobeneg}\lobe{\Ad}{sin(2*\x)}{270}{360}{lobeneg}}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  % levels: spherical d at y = 0, D4 levels at y = -2.55, -0.85, 0.85, 2.55
+  \draw[level] (0,0) -- (1.4,0);
+  \node[font=\normalsize, anchor=north] at (0.7,-0.1) {$d$ (5)};
+  \node[font=\small, text=fgrey!80!black, anchor=south] at (0.7,3.3) {spherical};
+  \node[font=\small, text=fgrey!80!black, anchor=south] at (3.3,3.3) {$D_4$};
+  \foreach \y in {2.55, 0.85, -0.85, -2.55} {
+    \draw[fgrey, dashed, line width=0.4pt] (1.4,0) -- (2.6,\y);
+    \draw[level] (2.6,\y) -- (4.0,\y);
+  }
+  \node[irr] at (4.05,2.55) {$b_1$ (1)};
+  \node[irr] at (4.05,0.85) {$a_1$ (1)};
+  \node[irr] at (4.05,-0.85) {$b_2$ (1)};
+  \node[irr] at (4.05,-2.55) {$e$ (2)};
+  % orbitals next to their levels
+  \begin{scope}[shift={(7.4,2.55)}]  \dxxyy  \node[orbname] at (-0.95,0) {$d_{x^2-y^2}$}; \end{scope}
+  \begin{scope}[shift={(7.4,0.85)}]  \dzsq   \node[orbname] at (-0.95,0) {$d_{z^2}$}; \end{scope}
+  \begin{scope}[shift={(7.4,-0.85)}] \dtwo{x}{y} \node[orbname] at (-0.95,0) {$d_{xy}$}; \end{scope}
+  \begin{scope}[shift={(7.4,-2.55)}] \dtwo{x}{z} \node[orbname] at (-0.95,0) {$d_{xz}$}; \end{scope}
+  \begin{scope}[shift={(10.5,-2.55)}] \dtwo{y}{z} \node[orbname] at (-0.95,0) {$d_{yz}$}; \end{scope}
+  \node[font=\footnotesize, text=fgrey!80!black, align=center, anchor=north] at (2.0,-3.1)
+    {order and spacing\\ not fixed by symmetry};
+\end{tikzpicture}
+\end{document}

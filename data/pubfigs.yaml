@@ -1,0 +1,68 @@
+# Key figures shown as thumbnails for selected publications.
+# Match entries to data/publications.yaml by `doi` (journal articles) or `arxiv` (preprints).
+# `rule`: "open licence" = figure taken from a CC BY version, credit line required.
+#         "own figure, needs Philipp's confirmation" = authors' own figure file, no open licence.
+# `confirmed: true` is required before a figure under the second rule is shown on the site.
+# `short`: the visible credit line next to the thumbnail (the full `credit` is the tooltip).
+
+- arxiv: "2611.20263"
+  file: "pubfigs/2611-20263.webp"
+  alt: "Grid of twelve DMFT spectral functions for adatom lattices on cubic boron nitride"
+  caption: "Momentum-resolved DMFT spectral functions near the Fermi level for the twelve adatom lattices on the cubic boron nitride (111) surface, each self-doped by a quarter electron away from integer filling."
+  credit: "Figure from: N. Enderlein, T. Kullick, H. Menke, R. Gillen, J. Maultzsch, P. Hansmann, Self-doped correlated adatom lattices on cubic boron nitride, arXiv:2611.20263 (2026), Fig. 2."
+  licence: "arXiv non-exclusive distribution licence (no open licence)"
+  rule: "own figure, needs Philipp's confirmation"
+  confirmed: true   # Philipp, 2026-12-01
+  short: "Figure: Fig. 2 of the preprint."
+  source: "https://arxiv.org/e-print/2611.20263 (Fig2.pdf, authors' file as submitted)"
+
+- arxiv: "2605.07739"
+  file: "pubfigs/2605-07739.webp"
+  alt: "d-wave superconducting domes versus hole doping for three cuprate models"
+  caption: "The d-wave superconducting dome of the full d-p model is shifted and reshaped compared with the conventional and covalent Emery models, showing the role of long-range hopping."
+  credit: "Figure from: E. Jacob, M. O. Malcolms, V. Christiansson, L. M. Verhoff, P. Worm, L. Si, P. Hansmann, T. Schäfer, K. Held, Beyond the conventional Emery model: crucial role of long-range hopping for cuprate superconductivity, arXiv:2605.07739 (2026), CC BY 4.0, cropped and resized."
+  licence: "CC BY 4.0 (arXiv version)"
+  rule: "open licence"
+  short: "Figure from the preprint, CC BY 4.0, cropped and resized."
+  source: "https://arxiv.org/e-print/2605.07739 (dwave_SC_Dome.pdf, identical to the authors' manuscript file)"
+
+- arxiv: "2510.27665"
+  file: "pubfigs/2510-27665.webp"
+  alt: "Correlation energy maps of propane versus number of orbitals and determinants"
+  caption: "Correlation energy of propane as a function of basis size and number of Slater determinants: natural orbitals reach the full configuration interaction benchmark with far fewer determinants than molecular orbitals."
+  credit: "Figure from: L. Thirion, Y. L. A. Schmerwitz, M. Kroesbergen, G. Levi, E. Ö. Jónsson, P. Bilous, H. Jónsson, P. Hansmann, Natural-Orbital-Based Neural Network Configuration Interaction, arXiv:2510.27665 (2025), CC BY 4.0, cropped and resized."
+  licence: "CC BY 4.0 (arXiv version)"
+  rule: "open licence"
+  short: "Figure from the preprint, CC BY 4.0, cropped and resized."
+  source: "https://arxiv.org/e-print/2510.27665 (C3H8.png, Fig. 1 of the arXiv version)"
+
+- doi: "10.1103/yh3v-pwz9"
+  file: "pubfigs/prl-yh3v-pwz9.webp"
+  alt: "DMFT quasiparticle bands with Dirac cone and flat band for Ti and hole-doped Cr adatoms on SiC"
+  caption: "Renormalized DMFT quasiparticle bands of Ti and hole-doped Cr adatom lattices on SiC(111), with Dirac cones at K and a flat band, together with local moments and Fermi surfaces."
+  credit: "Figure from: H. Menke, N. Enderlein, R. Gillen, Y.-T. Tseng, M. Bockstedte, J. Maultzsch, G. Sangiovanni, P. Hansmann, Engineering Correlated Dirac Fermions and Flat Bands on SiC with Transition-Metal Adatom Lattices, Phys. Rev. Lett. 136, 246503 (2026), Fig. 4."
+  licence: "Journal: APS default licence, © 2026 American Physical Society. arXiv:2410.17165: non-exclusive distribution licence. No open licence."
+  rule: "own figure, needs Philipp's confirmation"
+  confirmed: true   # Philipp, 2026-12-01
+  short: "Figure: Fig. 4 of the article."
+  source: "authors' manuscript file fig4, identical to fig4.pdf in https://arxiv.org/e-print/2410.17165"
+
+- doi: "10.1038/s42005-026-02685-6"
+  file: "pubfigs/s42005-026-02685-6.webp"
+  alt: "Sketch of insulator, pseudogap and metal regimes of the Emery model versus hole doping"
+  caption: "With increasing hole doping the Emery model passes from an insulator through a pseudogap regime with Fermi arcs to a conventional metal, as seen in the spectral function and spin susceptibility."
+  credit: "Figure from: M. O. Malcolms, H. Menke, Y.-T. Tseng, E. Jacob, K. Held, P. Hansmann, T. Schäfer, Rise and fall of the pseudogap in the Emery model, insights for cuprates, Communications Physics 9, 179 (2026), Fig. 1, CC BY 4.0, cropped and resized."
+  licence: "Journal: CC BY 4.0. arXiv:2412.14951: non-exclusive distribution licence."
+  rule: "open licence"
+  short: "Fig. 1 of the article, CC BY 4.0, cropped and resized."
+  source: "https://arxiv.org/e-print/2412.14951 (phase_diag_final.pdf, visually identical to Fig. 1 of the CC BY journal version)"
+
+- doi: "10.1021/acs.jctc.5c01837"
+  file: "pubfigs/jctc-5c01837.webp"
+  alt: "Graphical abstract: orbital-optimized excitation energies for the H2 2s and H2O 3px Rydberg states"
+  caption: "Plane-wave orbital optimization for the target excited state brings full and neural-network-assisted configuration interaction excitation energies of Rydberg states close to reference and experimental values."
+  credit: "Figure from: G. Levi, M. Kroesbergen, L. Thirion, Y. L. A. Schmerwitz, E. Ö. Jónsson, P. Bilous, P. Hansmann, H. Jónsson, Orbital Optimization and Neural-Network-Assisted Configuration Interaction Calculations of Rydberg States, arXiv:2510.26751 (2025), published in J. Chem. Theory Comput. 22, 3260 (2026), CC BY 4.0 (arXiv version), cropped and resized."
+  licence: "arXiv:2510.26751: CC BY 4.0. Journal: standard ACS licence, not open access."
+  rule: "open licence"
+  short: "Figure from the arXiv version (arXiv:2510.26751), CC BY 4.0, cropped and resized."
+  source: "https://arxiv.org/e-print/2510.26751 (toc.pdf, the table-of-contents graphic of the arXiv version)"

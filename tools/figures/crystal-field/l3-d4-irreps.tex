@@ -1,0 +1,65 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/03-representations-d4/l3-d4-irreps.svg
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Lesson 03: the five irreducible representations of D4 shown by basis functions on the
+% square of Figure 2 (C2' along x and y, C2'' along the diagonals), with their characters.
+% Lobes are polar plots of the angular functions in the xy plane, r(phi) = R |f(phi)|:
+%   x^2 - y^2 : f = cos(2 phi)     xy : f = sin(2 phi)     x : f = cos(phi)     y : f = sin(phi)
+% blue = positive, amber = negative. a2 is drawn as a sense of rotation about z (R_z),
+% which C4 keeps and the twofold axes in the plane reverse.
+% Characters checked by acting on the functions: C4: (x,y) -> (y,-x) up to the sense of
+% rotation, C2'(x axis): y -> -y, C2''(diagonal): x <-> y, C2: (x,y) -> (-x,-y).
+\tikzset{
+  sq/.style={draw=fgrey!70, line width=0.5pt, fill=flight!40},
+  ax/.style={fgrey!60, line width=0.3pt},
+  chi/.style={font=\normalsize},
+  rowlab/.style={font=\normalsize, anchor=east},
+  head/.style={font=\normalsize, anchor=south},
+  sub/.style={font=\small, text=fgrey!70!black, anchor=south},
+}
+\def\R{0.72}
+\newcommand{\panel}[2]{% #1 = x centre, #2 = content
+  \begin{scope}[shift={(#1,0)}]
+    \draw[sq] (-0.8,-0.8) rectangle (0.8,0.8);
+    \draw[ax] (-0.8,0) -- (0.8,0) (0,-0.8) -- (0,0.8);
+    #2
+  \end{scope}}
+% lobe with r = R |cos(2 (phi - #1))|, centred at angle #1, style #2
+\newcommand{\dlobe}[2]{\draw[#2] plot[domain=-45:45, samples=61, smooth] ({\R*cos(2*\x)*cos(\x+#1)}, {\R*cos(2*\x)*sin(\x+#1)}) -- cycle;}
+% p lobe with r = R |cos(phi - #1)|, a circle of diameter R through the origin
+\newcommand{\plobe}[2]{\draw[#2] (#1:0.5*\R) circle (0.5*\R);}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  % column centres
+  \def\xa{0} \def\xb{2.1} \def\xc{4.2} \def\xd{6.3} \def\xe{8.4} \def\xf{10.2} \def\xef{9.3}
+  % a1: s like
+  \panel{\xa}{\fill[fblue!55, draw=fblue!80!black, line width=0.4pt, fill opacity=0.85] (0,0) circle (0.5*\R);}
+  % a2: sense of rotation about z
+  \panel{\xb}{\draw[fblue!80!black, line width=1.4pt, -{Stealth[length=2.6mm]}] (100:0.45) arc[start angle=100, end angle=420, radius=0.45];
+              \fill[fblue!80!black] (0,0) circle (1.2pt);}
+  % b1: x^2 - y^2
+  \panel{\xc}{\dlobe{0}{lobepos}\dlobe{180}{lobepos}\dlobe{90}{lobeneg}\dlobe{270}{lobeneg}}
+  % b2: xy
+  \panel{\xd}{\dlobe{45}{lobepos}\dlobe{225}{lobepos}\dlobe{135}{lobeneg}\dlobe{315}{lobeneg}}
+  % e: the pair (x, y)
+  \panel{\xe}{\plobe{0}{lobepos}\plobe{180}{lobeneg}}
+  \panel{\xf}{\plobe{90}{lobepos}\plobe{270}{lobeneg}}
+  % headers
+  \node[head] at (\xa,1.2) {$\Gamma_1/a_1$};  \node[sub] at (\xa,0.82) {$1$, $z^2$};
+  \node[head] at (\xb,1.2) {$\Gamma_2/a_2$};  \node[sub] at (\xb,0.82) {$R_z$, $z$};
+  \node[head] at (\xc,1.2) {$\Gamma_3/b_1$};  \node[sub] at (\xc,0.82) {$x^2-y^2$};
+  \node[head] at (\xd,1.2) {$\Gamma_4/b_2$};  \node[sub] at (\xd,0.82) {$xy$};
+  \node[head] at (\xef,1.2) {$\Gamma_5/e$};
+  \node[sub] at (\xe,0.82) {$x$}; \node[sub] at (\xf,0.82) {$y$};
+  \draw[fgrey!60, line width=0.4pt] (\xe-0.8,1.22) -- (\xf+0.8,1.22);
+  % character rows
+  \foreach \lab/\y in {{$E$}/-1.35, {$C^4$}/-1.85, {$C^2$}/-2.35, {$C_2'$}/-2.85, {$C_2''$}/-3.35}
+    \node[rowlab] at (-1.0,\y) {\lab};
+  \node[rowlab, font=\small, text=fgrey!70!black] at (-1.0,-0.95) {$\chi$};
+  \foreach \x/\c in {\xa/{1,1,1,1,1}, \xb/{1,1,1,-1,-1}, \xc/{1,-1,1,1,-1}, \xd/{1,-1,1,-1,1}, \xef/{2,0,-2,0,0}} {
+    \foreach \v [count=\i] in \c
+      \node[chi] at (\x,-0.85-0.5*\i) {$\v$};
+  }
+  \draw[fgrey!60, line width=0.4pt] (-1.6,-1.05) -- (\xf+0.9,-1.05);
+\end{tikzpicture}
+\end{document}

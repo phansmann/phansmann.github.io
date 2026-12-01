@@ -1,0 +1,17 @@
+{{- /* Breadcrumb (top) or previous and next links (bottom) inside a course. Context: dict page, where. */}}
+{{- $p := .page }}
+{{- $course := partial "course-of.html" $p }}
+{{- if eq .where "top" }}
+<nav class="crumbs" aria-label="Course">
+  <a href="{{ $course.RelPermalink }}">{{ $course.Params.short | default $course.Title }}</a>
+  {{- if and (ne $p.Layout "chapter") (ne $p.Parent $course) }}{{ with $p.Parent }} <span aria-hidden="true">›</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+</nav>
+{{- else }}
+  {{- $seq := partial "course-seq.html" $course }}
+  {{- $i := -1 }}
+  {{- range $k, $q := $seq }}{{ if eq $q $p }}{{ $i = $k }}{{ end }}{{ end }}
+<nav class="pager" aria-label="Previous and next">
+  {{- if gt $i 0 }}{{ with index $seq (sub $i 1) }}<a class="prev" href="{{ .RelPermalink }}"><small>Previous</small>{{ .Title }}</a>{{ end }}{{ else }}<a class="prev" href="{{ $course.RelPermalink }}"><small>Back to</small>Course overview</a>{{ end }}
+  {{- if lt (add $i 1) (len $seq) }}{{ with index $seq (add $i 1) }}<a class="next" href="{{ .RelPermalink }}"><small>Next</small>{{ .Title }}</a>{{ end }}{{ end }}
+</nav>
+{{- end }}

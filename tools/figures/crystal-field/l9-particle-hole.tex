@@ -1,0 +1,33 @@
+% target: content/education/atoms-and-ions-in-lower-symmetry/09-operators-second-quantization/l9-particle-hole.svg
+% The d^n series n = 0..10: number of states binom(10, n) (bar height) and the Hund's-rule ground term.
+% The complete term lists of d^n and d^{10-n} were computed (scratchpad figs2/verify3.py) and are
+% identical for every n, as the particle-hole transformation (43)-(47) demands.
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[x=1.15cm, y=1cm]
+  \def\s{0.0125} % cm per state: 252 states -> 3.15 cm
+  \foreach \n/\N/\T in {0/1/{}^1S, 1/10/{}^2D, 2/45/{}^3F, 3/120/{}^4F, 4/210/{}^5D, 5/252/{}^6S,
+                        6/210/{}^5D, 7/120/{}^4F, 8/45/{}^3F, 9/10/{}^2D, 10/1/{}^1S} {
+    \pgfmathsetmacro\top{max(\N*\s,0.04)}
+    \ifnum\n<5 \def\cc{fblue}\else\ifnum\n=5 \def\cc{fteal}\else\def\cc{famber}\fi\fi
+    \fill[\cc!45, draw=\cc!80!black, line width=0.4pt] (\n-0.32,0) rectangle (\n+0.32,\top);
+    \node[font=\footnotesize, anchor=south] at (\n,\top) {$\N$};
+    \node[font=\small, anchor=north] at (\n,-0.05) {$d^{\n}$};
+    \node[font=\small, anchor=north] at (\n,-0.5) {$\T$};
+  }
+  \node[font=\footnotesize, fgrey!80!black, anchor=east] at (-0.45,-0.27) {configuration};
+  \node[font=\footnotesize, fgrey!80!black, anchor=east] at (-0.45,-0.72) {ground term};
+  \node[font=\footnotesize, fgrey!80!black, anchor=east] at (-0.45,1.4) {states};
+  % mirror
+  \draw[fred, dashed, thin] (5,-0.98) -- (5,-1.95);
+  \node[fred, font=\footnotesize, anchor=north] at (5,-2.2) {same terms};
+  % arcs connecting n and 10-n
+  \foreach \n in {0,...,4} {
+    \pgfmathsetmacro\dep{-1.15-0.2*(5-\n)}
+    \draw[fgrey!70, thin, <->] (\n,-1.05) .. controls (\n,\dep) and ({10-\n},\dep) .. ({10-\n},-1.05);
+  }
+  \node[font=\footnotesize, anchor=north] at (2.5,-2.2) {$n$ electrons};
+  \node[font=\footnotesize, anchor=north] at (7.5,-2.2) {$n$ holes ($10-n$ electrons)};
+\end{tikzpicture}
+\end{document}

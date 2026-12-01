@@ -1,0 +1,5 @@
+figure[data-sim="prime-staircase"].sim .widget canvas.ps-plot { width: 100%; max-width: none; aspect-ratio: 16 / 10; display: block; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); }
+figure[data-sim="prime-staircase"] .ps-readout { font: 13.5px/1.5 var(--sans); color: var(--body); margin: 10px 0 0; min-height: 3em; }
+@media (max-width: 520px) {
+  figure[data-sim="prime-staircase"].sim .widget canvas.ps-plot { aspect-ratio: 1 / 1; }
+}

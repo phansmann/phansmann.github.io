@@ -1,0 +1,13 @@
+<header class="site-header"><div class="wrap bar">
+  <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}<small>{{ site.Params.tagline }}</small></a>
+  <nav id="nav" aria-label="Main">
+    {{- $current := . }}
+    {{- range site.Menus.main }}
+    <a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  <div class="tools">
+    <button class="pill theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+    <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</div></header>

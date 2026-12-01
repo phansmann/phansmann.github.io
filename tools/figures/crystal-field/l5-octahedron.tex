@@ -1,0 +1,71 @@
+% target: (rasterised: content/education/atoms-and-ions-in-lower-symmetry/05-cubic-crystal-field-operator/l5-octahedron.svg, published as .webp via tools/figures/rasterise.py)
+\documentclass[border=4pt]{standalone}
+\input{figstyle}
+% Lesson 05: metal ion in an octahedron of six ligands on the Cartesian axes (left),
+% and the xy plane of the octahedron with an e_g orbital (d_{x^2-y^2}, lobes toward the
+% ligands) and a t_2g orbital (d_{xy}, lobes between the ligands).
+% Lobes: polar plots r = S |Y| in the xy plane (theta = pi/2):
+%   d_{x^2-y^2} ~ cos 2phi,  d_{xy} ~ sin 2phi, amplitude sqrt(15/16pi) = 0.5463.
+% Blue positive, amber negative lobes; ligands are the shaded amber spheres.
+\tdplotsetmaincoords{68}{118}
+\def\S{2.0} \def\Ad{0.54627} \def\L{1.35}
+\tikzset{
+  bond/.style={fgrey!80, line width=0.8pt},
+  bondback/.style={fgrey!55, line width=0.6pt},
+  edge/.style={fgrey!70, line width=0.4pt},
+  edgeback/.style={fgrey!50, line width=0.4pt, dashed},
+  axl/.style={font=\small, text=fgrey!80!black},
+  title/.style={font=\normalsize, anchor=south, align=center},
+  lig/.style={ball color=famber!85, circle, inner sep=0pt, minimum size=11pt},
+  met/.style={ball color=fteal!75, circle, inner sep=0pt, minimum size=13pt},
+}
+\newcommand{\lobe}[4]{\draw[#4] plot[domain=#2:#3, samples=90, smooth] ({\S*\Ad*abs(#1)*cos(\x)}, {\S*\Ad*abs(#1)*sin(\x)}) -- cycle;}
+\newcommand{\planecut}{%
+  \draw[axis] (-1.75,0) -- (1.75,0) node[axl, right] {$x$};
+  \draw[axis] (0,-1.75) -- (0,1.75) node[axl, above] {$y$};
+  \draw[fgrey!50, line width=0.4pt, dashed] (\L,0) -- (0,\L) -- (-\L,0) -- (0,-\L) -- cycle;}
+\newcommand{\ligands}{\foreach \p in {(\L,0),(0,\L),(-\L,0),(0,-\L)} \node[lig] at \p {};}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+  % ---- left: the octahedron in 3D (viewer direction v = (0.82, 0.44, 0.37))
+  \begin{scope}[tdplot_main_coords, scale=1.2]
+    % faces with outward normal n = (+-1,+-1,+-1) are visible if v.n > 0: exactly the four
+    % faces that contain the +x vertex, so the four edges at -x are the hidden ones
+    \draw[edgeback] (-\L,0,0) -- (0,\L,0) (-\L,0,0) -- (0,-\L,0) (-\L,0,0) -- (0,0,\L) (-\L,0,0) -- (0,0,-\L);
+    \draw[edge] (\L,0,0) -- (0,\L,0)  (\L,0,0) -- (0,-\L,0)  (\L,0,0) -- (0,0,\L)  (\L,0,0) -- (0,0,-\L);
+    \draw[edge] (0,\L,0) -- (0,0,\L) -- (0,-\L,0) -- (0,0,-\L) -- cycle;
+    \draw[bond] (0,0,0) -- (-\L,0,0) (0,0,0) -- (0,-\L,0) (0,0,0) -- (0,0,-\L);
+    % balls in order of depth v.p: -x, -y, -z, metal, +z, +y, +x
+    \node[lig] at (-\L,0,0) {};
+    \node[lig] at (0,-\L,0) {};
+    \node[lig] at (0,0,-\L) {};
+    \node[met] at (0,0,0) {};
+    \draw[bond] (0,0,0) -- (\L,0,0) (0,0,0) -- (0,\L,0) (0,0,0) -- (0,0,\L);
+    \draw[axis] (0,0,\L) -- (0,0,2.0) node[axl, above] {$z$};
+    \draw[axis] (0,\L,0) -- (0,2.0,0) node[axl, right] {$y$};
+    \draw[axis] (\L,0,0) -- (2.0,0,0) node[axl, below left] {$x$};
+    \node[lig] at (0,0,\L) {};
+    \node[lig] at (0,\L,0) {};
+    \node[lig] at (\L,0,0) {};
+  \end{scope}
+  \node[title] at (0,2.55) {octahedron};
+  % ---- middle: e_g orbital d_{x^2-y^2}
+  \begin{scope}[shift={(4.95,0)}]
+    \planecut
+    \lobe{cos(2*\x)}{-45}{45}{lobepos}\lobe{cos(2*\x)}{135}{225}{lobepos}
+    \lobe{cos(2*\x)}{45}{135}{lobeneg}\lobe{cos(2*\x)}{225}{315}{lobeneg}
+    \node[met, minimum size=8pt] at (0,0) {};
+    \ligands
+    \node[title] at (0,2.05) {$e_g$: $d_{x^2-y^2}$\\[-1pt] \small lobes point at the ligands};
+  \end{scope}
+  % ---- right: t_2g orbital d_{xy}
+  \begin{scope}[shift={(9.4,0)}]
+    \planecut
+    \lobe{sin(2*\x)}{0}{90}{lobepos}\lobe{sin(2*\x)}{180}{270}{lobepos}
+    \lobe{sin(2*\x)}{90}{180}{lobeneg}\lobe{sin(2*\x)}{270}{360}{lobeneg}
+    \node[met, minimum size=8pt] at (0,0) {};
+    \ligands
+    \node[title] at (0,2.05) {$t_{2g}$: $d_{xy}$\\[-1pt] \small lobes point between them};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

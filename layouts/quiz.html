@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- .Store.Set "quiz" true }}
+<article class="page lesson">
+  {{ partial "course-nav.html" (dict "page" . "where" "top") }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="quiz" data-quiz>
+  {{- range $i, $q := .Params.questions }}
+    {{- $multi := gt (len (where $q.options "correct" true)) 1 }}
+    <fieldset class="q" data-multi="{{ $multi }}">
+      <legend><span class="no">{{ add $i 1 }}</span>{{ $.RenderString $q.q }}</legend>
+      {{ if $multi }}<p class="fine">Select all that apply.</p>{{ end }}
+      {{- range $j, $o := $q.options }}
+      <label class="opt"><input type="{{ if $multi }}checkbox{{ else }}radio{{ end }}" name="q{{ $i }}" value="{{ $j }}"{{ if $o.correct }} data-ok{{ end }}> <span>{{ $.RenderString $o.text }}</span></label>
+      {{- end }}
+      <div class="q-actions"><button type="button" class="pill" data-check>Check</button></div>
+      <div class="feedback" aria-live="polite" hidden>
+        <p class="verdict"></p>
+        {{ with $q.explain }}<div class="explain">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+      </div>
+    </fieldset>
+  {{- end }}
+    <p class="score" aria-live="polite"></p>
+    <p><button type="button" class="pill" data-reset>Start again</button></p>
+  </div>
+  <p class="fine">Nothing you enter here is stored or sent anywhere. The check runs in your browser.</p>
+  {{ partial "course-nav.html" (dict "page" . "where" "bottom") }}
+</article>
+{{ end }}

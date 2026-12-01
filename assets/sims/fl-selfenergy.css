@@ -1,0 +1,49 @@
+/* Fermi-liquid self-energy explorer. Every rule scoped to this figure. */
+figure[data-sim="fl-selfenergy"] .widget { font: 13px/1.45 var(--sans); color: var(--body); }
+figure[data-sim="fl-selfenergy"] .flw-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 18px; align-items: end; margin-bottom: 12px; }
+figure[data-sim="fl-selfenergy"] .flw-ctl { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+figure[data-sim="fl-selfenergy"] .flw-lab { display: flex; justify-content: space-between; gap: 8px; }
+figure[data-sim="fl-selfenergy"] .flw-lab output { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+figure[data-sim="fl-selfenergy"] .flw-ctl input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
+figure[data-sim="fl-selfenergy"] .flw-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+figure[data-sim="fl-selfenergy"] .pill[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+figure[data-sim="fl-selfenergy"] .flw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+figure[data-sim="fl-selfenergy"] .flw-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; min-width: 0; display: flex; flex-direction: column; }
+figure[data-sim="fl-selfenergy"] .flw-panel h4 { font: 600 13px/1.4 var(--sans); color: var(--ink); margin: 0 0 4px; }
+figure.sim.wide[data-sim="fl-selfenergy"] canvas, figure.sim[data-sim="fl-selfenergy"] canvas { display: block; width: 100%; max-width: none; border: 0; border-radius: 0; background: none; touch-action: pan-y; cursor: ew-resize; }
+figure[data-sim="fl-selfenergy"] canvas.flw-plot { height: 200px; }
+figure[data-sim="fl-selfenergy"] canvas.flw-band { height: 340px; cursor: ns-resize; touch-action: auto; }
+figure[data-sim="fl-selfenergy"] canvas.flw-square { aspect-ratio: 1; cursor: default; }
+figure[data-sim="fl-selfenergy"] .flw-wide { grid-column: 1 / -1; }
+figure[data-sim="fl-selfenergy"] .flw-big { grid-row: span 2; }
+figure[data-sim="fl-selfenergy"] .flw-top { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 10px; }
+figure[data-sim="fl-selfenergy"] .flw-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+figure[data-sim="fl-selfenergy"] .flw-check { color: var(--muted); cursor: pointer; }
+figure[data-sim="fl-selfenergy"] .flw-check input { accent-color: var(--accent); vertical-align: middle; }
+figure[data-sim="fl-selfenergy"] .flw-checks { display: flex; flex-direction: column; gap: 4px; }
+figure[data-sim="fl-selfenergy"] .flw-off { opacity: .55; }
+figure[data-sim="fl-selfenergy"] [hidden] { display: none !important; }
+figure[data-sim="fl-selfenergy"] details.flw-sec { margin: 0 0 10px; border-top: 1px solid var(--rule); padding-top: 6px; }
+figure[data-sim="fl-selfenergy"] details.flw-sec summary { cursor: pointer; font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+figure[data-sim="fl-selfenergy"] details.flw-sec summary:hover { color: var(--accent); }
+figure[data-sim="fl-selfenergy"] .flw-btns { margin: 0 0 12px; }
+figure[data-sim="fl-selfenergy"] .sw-fill { width: 14px; height: 9px; border-radius: 2px; background: color-mix(in srgb, currentColor 35%, var(--panel)); }
+figure[data-sim="fl-selfenergy"] .sw-pt { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+figure[data-sim="fl-selfenergy"] .sw-acc { color: var(--accent); }
+figure[data-sim="fl-selfenergy"] .flw-read { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+figure[data-sim="fl-selfenergy"] .flw-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+figure[data-sim="fl-selfenergy"] .flw-legend i { display: inline-block; vertical-align: middle; margin-right: 5px; border-color: currentColor; }
+figure[data-sim="fl-selfenergy"] .sw-line { width: 18px; height: 0; border-top: 2px solid; }
+figure[data-sim="fl-selfenergy"] .sw-dash { border-top-style: dashed; }
+figure[data-sim="fl-selfenergy"] .sw-line.sw-dot { border-top-style: dotted; }
+figure[data-sim="fl-selfenergy"] .sw-mut { color: var(--muted); }
+figure[data-sim="fl-selfenergy"] .flw-hint { margin: -4px 0 12px; font-size: 12px; color: var(--muted); }
+figure[data-sim="fl-selfenergy"] .sw-c1 { color: var(--spin); }
+figure[data-sim="fl-selfenergy"] .sw-c2 { color: var(--charge); }
+figure[data-sim="fl-selfenergy"] .sw-c3 { color: var(--ink); }
+@media (max-width: 700px) {
+  figure[data-sim="fl-selfenergy"] .flw-grid { grid-template-columns: minmax(0, 1fr); }
+  figure[data-sim="fl-selfenergy"] canvas.flw-plot { height: 200px; }
+  figure[data-sim="fl-selfenergy"] canvas.flw-band { height: 300px; }
+  figure[data-sim="fl-selfenergy"] .flw-big { grid-row: auto; }
+}
