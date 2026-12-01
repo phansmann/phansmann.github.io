@@ -1,4 +1,4 @@
-/* Design D: journal layout, light theme by default, dark theme on request. */
+/* Design D: journal layout, dark theme by default, light theme on request. */
 :root {
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
