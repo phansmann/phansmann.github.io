@@ -49,7 +49,7 @@ where $a$ is the lattice constant and we have written $R_{ij} = a\,p_{ij}$, with
 
 $$
 \begin{align}
-a_0 \;=\; \left(\frac{2\,C_{12}}{C_6}\right)^{\!1/6}\!\sigma . \tag{2.32}
+a_\text{eq} \;=\; \left(\frac{2\,C_{12}}{C_6}\right)^{\!1/6}\!\sigma . \tag{2.32}
 \end{align}
 $$
 
@@ -73,20 +73,20 @@ To estimate the ground-state energy of the crystal one notes that the repulsive 
 
 $$
 \begin{align}
-E_0 \;\approx\; N\!\left(Z\,v_{\text{rep}}(r_{\text{nn}}) \;-\; \alpha\,\frac{Q^2}{a}\right), \tag{2.34}
+E_0 \;\approx\; N\!\left(z\,v_{\text{rep}}(a) \;-\; \alpha\,\frac{Q^2}{a}\right), \tag{2.34}
 \end{align}
 $$
 
-where $r_{\text{nn}}$ is the nearest-neighbour distance, $Q = |Q_1| = |Q_2|$, and
+where $N$ is the number of ion pairs, $a$ is the nearest-neighbour distance (Figure 2.4), $z$ is the number of nearest neighbours of an ion, $Q = |Q_1| = |Q_2|$, and
 
 $$
 \begin{align}
-\alpha \;=\; \sum_{j \neq i} \frac{\operatorname{sign}(Q_i\,Q_j)}{p_{ij}} ,
+\alpha \;=\; -\sum_{j \neq i} \frac{\operatorname{sign}(Q_i\,Q_j)}{p_{ij}} ,
 \qquad p_{ij} = \frac{R_{ij}}{a} , \tag{2.35}
 \end{align}
 $$
 
-is the **Madelung constant** (recall that $p_{ij}$ is the distance between ions $i$ and $j$ measured in units of the lattice constant $a$), a dimensionless number that encodes the electrostatic environment of each ion in the lattice. It depends only on the crystal structure (e.g. $\alpha \approx 1.748$ for the NaCl structure) and must be evaluated by careful summation techniques (the series is only conditionally convergent).[^2]
+is the **Madelung constant** (here $p_{ij}$ is the distance between ions $i$ and $j$ measured in units of the nearest-neighbour distance $a$), a dimensionless number that encodes the electrostatic environment of each ion in the lattice. It depends only on the crystal structure (e.g. $\alpha \approx 1.748$ for the NaCl structure, or $3.495$ if the conventional cubic lattice constant $2a$ is used as the unit of length) and must be evaluated by careful summation techniques (the series is only conditionally convergent).[^2]
 
 [^1]: While the bare Coulomb interaction is a pairwise interaction, the *effective* nuclear potential $\varepsilon_0(\{\vb R\})$ from the Born-Oppenheimer approximation is a genuine $N$-body object: the electron-mediated interaction between nuclei $n$ and $m$ depends on the positions of all other nuclei, because those shape the electronic density that mediates the interaction. For example, in metals the screening of the ion-ion potential depends on the full ionic configuration; in covalent materials, bond-angle terms are intrinsically **three-body** interactions; and even in noble-gas crystals the so called Axilrod-Teller dipole-dipole-dipole correction contributes a few percent to the cohesive energy. The exact expansion would read $V = \sum_{n<m} v_2(n,m) + \sum_{n<m<l} v_3(n,m,l) + \cdots$, and Eq. (2.29) truncates after the first term.
 [^2]: The Madelung sum converges only conditionally: its value depends on the order in which terms are included. Physically, this reflects the long range of the Coulomb interaction: the potential falls off as $1/r$, so shells at distance $R$ contribute a surface charge $\sim R^2$ divided by $R$, giving terms of order $R$ that do not decay. Naively summing over expanding cubes or spheres can give wildly different results. The standard remedy is the *Ewald summation*, which splits each $1/r$ into a short-range part (summed in real space) and a smooth long-range part (summed in reciprocal space via a Fourier transform), both of which converge exponentially fast.

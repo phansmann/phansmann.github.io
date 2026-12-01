@@ -41,11 +41,13 @@
     sedgeBZ/.style={line width=0.5pt},
     hedgeBZ/.style={line width=0.5pt, dashed, dash pattern=on 1.8pt off 1.2pt},
     bzlabel/.style={font=\footnotesize, text=maincolor},
+    bzdot/.style={circle, fill=maincolor, inner sep=0pt, minimum size=2.2pt},
+    bzlead/.style={maincolor, line width=0.3pt},
   }%
   %
   \begin{subfigure}[t]{0.30\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.1]
+    \begin{tikzpicture}[scale=1.3]
       % sc BZ: cube centred at origin
       \draw[sedgeBZ] (-0.8520,-0.7680) -- (0.3480,-0.7680);
       \draw[sedgeBZ] (0.3480,-0.7680) -- (0.3480,0.4320);
@@ -61,8 +63,12 @@
       \draw[sedgeBZ] (0.3480,0.4320) -- (0.8520,0.7680);
       % Labels
       \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
-      \node[bzlabel] at (0.6000,0.0000) {$X$};
-      \node[bzlabel] at (0.6000,0.6000) {$M$};
+      \node[bzdot] at (0.6000,0.0000) {};
+      \node[bzlabel] at (0.6000,0.0000) [below=0pt] {$X$};
+      \draw[bzlead] (0.6000,0.6000) -- (1.05,0.42);
+      \node[bzdot] at (0.6000,0.6000) {};
+      \node[bzlabel] at (1.05,0.42) [right=-2pt] {$M$};
+      \node[bzdot] at (0.8520,0.7680) {};
       \node[bzlabel] at (0.8520,0.7680) [above right=-1pt] {$R$};
     \end{tikzpicture}
     \caption{sc}
@@ -70,7 +76,7 @@
   %
   \begin{subfigure}[t]{0.33\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.1]
+    \begin{tikzpicture}[scale=1.3]
       % fcc BZ: truncated octahedron
       \draw[hedgeBZ] (-0.4620,-0.8580) -- (-0.2310,-1.2540);
       \draw[hedgeBZ] (-0.4620,-0.8580) -- (-1.0120,-0.3080);
@@ -110,17 +116,23 @@
       \draw[sedgeBZ] (0.5500,1.1000) -- (1.1000,0.5500);
       % Labels
       \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
-      \node[bzlabel] at (1.15,0.0000) [right=-1pt] {$X$};
-      \node[bzlabel] at (0.78,0.70) [above right=-2pt] {$L$};
-      \node[bzlabel] at (1.1000,0.5500) [right=-1pt] {$W$};
-      \node[bzlabel] at (0.90,0.90) [above=-1pt] {$K$};
+      \draw[bzlead] (1.1000,0.0000) -- (1.45,-0.25);
+      \node[bzdot] at (1.1000,0.0000) {};
+      \node[bzlabel] at (1.45,-0.25) [right=-2pt] {$X$};
+      \draw[bzlead] (0.7810,0.7040) -- (0.62,1.36);
+      \node[bzdot] at (0.7810,0.7040) {};
+      \node[bzlabel] at (0.62,1.36) [above=-2pt] {$L$};
+      \node[bzdot] at (1.1000,0.5500) {};
+      \node[bzlabel] at (1.1000,0.5500) [right=0pt] {$W$};
+      \node[bzdot] at (0.8250,0.8250) {};
+      \node[bzlabel] at (0.8250,0.8250) [above right=-1pt] {$K$};
     \end{tikzpicture}
     \caption{fcc}
   \end{subfigure}\hfill
   %
   \begin{subfigure}[t]{0.30\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.1]
+    \begin{tikzpicture}[scale=1.3]
       % bcc BZ: rhombic dodecahedron
       \draw[sedgeBZ] (-0.7810,-0.7040) -- (-1.1000,0.0000);
       \draw[sedgeBZ] (-0.7810,-0.7040) -- (0.0000,-1.1000);
@@ -148,9 +160,13 @@
       \draw[sedgeBZ] (0.7810,0.7040) -- (0.4620,0.3080);
       % Labels
       \node[bzlabel] at (0.0000,0.0000) {$\Gamma$};
-      \node[bzlabel] at (0.55,0.55) [above right=-2pt] {$N$};
+      % N = (1/2,1/2,0): centre of the visible rhombic face (H, P, and two more vertices)
+      \node[bzdot] at (0.7810,0.1540) {};
+      \node[bzlabel] at (0.7810,0.1540) [below=0pt] {$N$};
+      \node[bzdot] at (0.7810,0.7040) {};
       \node[bzlabel] at (0.7810,0.7040) [above right=-1pt] {$P$};
-      \node[bzlabel] at (1.1000,0.0000) [right=-1pt] {$H$};
+      \node[bzdot] at (1.1000,0.0000) {};
+      \node[bzlabel] at (1.1000,0.0000) [right=0pt] {$H$};
     \end{tikzpicture}
     \caption{bcc}
   \end{subfigure}

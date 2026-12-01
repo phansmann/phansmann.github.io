@@ -81,7 +81,7 @@ $$
 \end{align}
 $$
 
-where $V_{\text{BZ}} = (2\pi)^d / V_{\text{cell}}$ is the volume of the first Brillouin zone. Conversely, the Kronecker delta on the lattice becomes a delta function: $\delta_{nm} \to (V_{\text{cell}} / (2\pi)^d)\;\delta(\vb q - \vb q')$. Eqs. (3.28) to (3.30) are the lattice analogues of the continuous Fourier transform and will be used throughout the remainder of these notes, both for phonons and for electrons.
+where $V_{\text{BZ}} = (2\pi)^d / V_{\text{cell}}$ is the volume of the first Brillouin zone. Conversely, the Kronecker delta of two allowed wavevectors becomes a delta function: $\delta_{\vb q\vb q'} \to ((2\pi)^d / V)\;\delta(\vb q - \vb q')$. Eqs. (3.28) to (3.30) are the lattice analogues of the continuous Fourier transform and will be used throughout the remainder of these notes, both for phonons and for electrons.
 
 ## 3.3.4 The phonon Hamiltonian: a quantum field theory on the lattice
 
@@ -131,7 +131,7 @@ so it suffices to plot them within the first Brillouin zone.
 
 ### Acoustic and optical branches
 
-We now show that $d$ of the $d \cdot N_{\text{at}}$ branches must satisfy $\omega_j(\vb q \to \vb 0) \to 0$ *linearly*. Consider a special displacement in which all atoms oscillate in the *same* Cartesian direction $\alpha$ with the *same* amplitude, irrespective of the basis index $\mu$. Equation (3.24) then reduces to $u_{n\mu\alpha}^{(j)} = (1/\sqrt{M_\mu})\;u_\alpha\;e^{i(\vb q \cdot \vb R_{n,0} - \omega_j(\vb q)\,t)}$. Substituting into the equation of motion (3.17) and using the translational invariance of $\Phi$, we obtain
+We now show that $d$ of the $d \cdot N_{\text{at}}$ branches must satisfy $\omega_j(\vb q \to \vb 0) \to 0$ *linearly*. Consider a special displacement in which all atoms oscillate in the *same* Cartesian direction $\alpha$ with the *same* amplitude, irrespective of the basis index $\mu$. Equation (3.24) then reduces to $u_{n\mu\alpha}^{(j)} = u_\alpha\;e^{i(\vb q \cdot \vb R_{n,0} - \omega_j(\vb q)\,t)}$ (the eigenvector components are $\propto\sqrt{M_\mu}$ and cancel the prefactor $1/\sqrt{M_\mu}$). Substituting into the equation of motion (3.17) and using the translational invariance of $\Phi$, we obtain
 
 $$
 \begin{align}

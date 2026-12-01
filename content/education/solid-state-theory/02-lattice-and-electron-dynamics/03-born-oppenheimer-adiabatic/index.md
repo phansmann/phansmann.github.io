@@ -7,7 +7,7 @@ weight: 30
 ---
 ## 2.2.4 The adiabatic approximation
 
-If we *neglect* the off-diagonal coupling $A_{\beta\alpha}$ altogether, each electronic channel decouples and [(2.21)](../02-born-oppenheimer-nuclear-equations/) reduces to
+If we *neglect* the coupling $A_{\beta\alpha}$ altogether (the off-diagonal elements, which couple different channels, and also the diagonal element $A_{\beta\beta}$, a small correction to the effective potential), each electronic channel decouples and [(2.21)](../02-born-oppenheimer-nuclear-equations/) reduces to
 
 $$
 \begin{align}
@@ -24,7 +24,7 @@ In the vicinity of the equilibrium configuration $\{\vb R_0\}$ (where $\varepsil
 
 ## 2.2.5 Energy scales and the validity of the approximation
 
-Is neglecting $A_{\beta\alpha}$ justified? We have already seen (Section [2.1.1](../01-solid-state-hamiltonian/)) that the Hamiltonian in atomic units contains the nuclear kinetic energy with a prefactor $m/M_k \sim 10^{-4}\text{--}10^{-5}$. This observation allows a systematic scaling estimate.
+Is neglecting $A_{\beta\alpha}$ justified? We have already seen (Section [2.1.1](../01-solid-state-hamiltonian/)) that the Hamiltonian in atomic units contains the nuclear kinetic energy with a prefactor $m/M_k \sim 10^{-3}$ to $10^{-5}$. This observation allows a systematic scaling estimate.
 
 Consider a nucleus oscillating around its equilibrium position. In atomic units the force equation $\frac{M_k}{m}\,\ddot R \sim \Delta R$ gives a characteristic oscillation frequency $\omega \propto \sqrt{m/M_k}$, so the **characteristic energy scale for nuclear motion** (phonons) is
 
@@ -46,7 +46,7 @@ $$
 \end{align}
 $$
 
-So Term 1 comes with the *full* mass ratio $m/M$, whereas the leading $T_K$ and $\varepsilon_\beta$ terms in Eq. (2.21) carry only $(m/M)^{1/2}$. Term 1 is thus a factor $(m/M)^{1/2}$ smaller than the leading terms and does not pose a serious threat to the adiabatic decoupling. Term 2, however, turns out to be more dangerous.
+So Term 1 comes with the *full* mass ratio $m/M$, whereas the leading $T_K$ and $\varepsilon_\beta$ terms in Eq. (2.21) (the latter measured from its minimum) carry only $(m/M)^{1/2}$. Term 1 is thus a factor $(m/M)^{1/2}$ smaller than the leading terms and does not pose a serious threat to the adiabatic decoupling. Term 2, however, turns out to be more dangerous.
 
 **Term 2: $\frac{1}{M_k}(\nabla_{\vb R_k}\phi_\alpha)\cdot\nabla_{\vb R_k}$** Now the two nuclear gradients act on different objects, and only one of them can be traded. The gradient on $\phi_\alpha$ becomes an electronic one and yields a typical electronic momentum $\sim\sqrt{m\,E_{\text{el}}}$, whereas the gradient on $\chi_\alpha$ cannot be traded (the nuclear wavefunction knows nothing about $\{\vb r\}$) and stays as a genuine nuclear momentum $\sim\sqrt{M\,E_{\text{nuc}}}$. With the $1/M$ prefactor:
 
@@ -57,15 +57,15 @@ $$
 \end{align}
 $$
 
-**Comparison.** In Eq. (2.21) the leading terms ($T_K$ and $\varepsilon_\beta$) each scale as $(m/M)^{1/2}\,E_{\text{el}}$, while the non-adiabatic coupling $A_{\beta\alpha}$ scales (at leading order) as $(m/M)^{3/4}\,E_{\text{el}}$. The latter is therefore suppressed relative to the former by a factor of
+**Comparison.** In Eq. (2.21) the leading terms ($T_K$ and the variation of $\varepsilon_\beta$ around its minimum) each scale as $(m/M)^{1/2}\,E_{\text{el}}$ (the value of $\varepsilon_\beta$ at the minimum is of order $E_{\text{el}}$, but it only shifts $E$), while the non-adiabatic coupling $A_{\beta\alpha}$ scales (at leading order) as $(m/M)^{3/4}\,E_{\text{el}}$. The latter is therefore suppressed relative to the former by a factor of
 
 $$
 \begin{align}
-\left(\frac{m}{M}\right)^{1/4} \;\sim\; 10^{-2}\,\text{--}\,10^{-1} . \tag{2.27}
+\left(\frac{m}{M}\right)^{1/4} \;\sim\; 10^{-1} \tag{2.27}
 \end{align}
 $$
 
-This is small enough to be encouraging, but not overwhelmingly small: the Born-Oppenheimer approximation is a good starting point, but it is not exact, and corrections must be considered when high accuracy is required.
+(about $0.15$ for hydrogen and $0.04$ for the heaviest nuclei). This is small enough to be encouraging, but not overwhelmingly small: the Born-Oppenheimer approximation is a good starting point, but it is not exact, and corrections must be considered when high accuracy is required.
 
 **Two important caveats.**
 
@@ -100,4 +100,4 @@ Two broad families of strategies exist to make progress:
 
 Before developing either of these frameworks, it is useful to discuss what the effective nuclear potential looks like in practice and what types of bonding it can describe.
 
-[^1]: For a Coulombic bound system (potential $\propto 1/r$) the virial theorem gives $2\langle T_e\rangle = -\langle V\rangle$. Combined with $E = \langle T_e\rangle + \langle V\rangle$, this yields $\langle T_e\rangle = -E$ and $\langle V\rangle = 2E$: electronic kinetic and potential energies are individually locked to the total electronic energy and share the common scale $E_{\text{el}} \equiv |E|$. Equivalently, by the uncertainty argument: an electron confined to the Bohr radius $a_\text{B}$ has $\langle T_e\rangle \sim \hbar^2/(m\,a_\text{B}^2)$, which *defines* the Rydberg scale $E_{\text{el}}$.
+[^1]: For a Coulombic bound system (potential $\propto 1/r$) the virial theorem gives $2\langle T_e\rangle = -\langle V\rangle$. Combined with $E = \langle T_e\rangle + \langle V\rangle$, this yields $\langle T_e\rangle = -E$ and $\langle V\rangle = 2E$: electronic kinetic and potential energies are individually locked to the total electronic energy and share the common scale $E_{\text{el}} \equiv |E|$. Equivalently, by the uncertainty argument: an electron confined to the Bohr radius $a_0$ has $\langle T_e\rangle \sim \hbar^2/(m\,a_0^2)$, which *defines* the Rydberg scale $E_{\text{el}}$.

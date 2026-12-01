@@ -97,7 +97,7 @@ This differs from a standard eigenvalue problem by the presence of the overlap m
 
 ## 4.4.4 Expansion for small overlap
 
-Under the assumption that the overlap integrals $I_{nn'}(\vb R \neq \vb 0)$ are small (but not zero), one can expand $S^{-1/2} \approx \id - \frac{1}{2}I + \cdots$ to first order, yielding an *effective* Hamiltonian matrix (cf. Czycholl, Sec. 5.4):
+Under the assumption that the overlap integrals $I_{nn'}(\vb R \neq \vb 0)$ are small (but not zero), one can expand $S^{-1/2} \approx \id - \frac{1}{2}I + \cdots$ to first order, yielding an *effective* Hamiltonian matrix:
 
 $$
 \begin{align}
@@ -138,9 +138,9 @@ $$
 \end{align}
 $$
 
-This is a cosine band of width $W = 4|\beta|$, centred at $\varepsilon_s + \alpha$. Expanding around $k = 0$: $\varepsilon(k) \approx \mathrm{const} - |\beta|\,k^2 a^2$, which defines an effective mass $m^* = \hbar^2/(2|\beta|a^2)$.
+This is a cosine band of width $W = 4|\beta|$, centred at $\varepsilon_s + \alpha$. Expanding around $k = 0$ for $\beta < 0$ (the case of $s$-orbitals): $\varepsilon(k) \approx \mathrm{const} + |\beta|\,k^2 a^2$, which defines an effective mass $m^* = \hbar^2/(2|\beta|a^2)$.
 
-{{< fig src="fig4-4.svg" width="420" alt="Energy against k between minus pi over a and pi over a: a cosine-shaped band with its minimum at k = 0, the centre level epsilon_s plus alpha dashed, and an arrow marking the bandwidth W = 4|beta|." caption=`**Figure 4.4:** Tight-binding dispersion $\varepsilon(k) = \varepsilon_s + \alpha + 2\beta\cos(ka)$ for a single $s$-orbital on a 1D chain (with $\beta < 0$). The bandwidth is $W = 4|\beta|$.` >}}
+{{< fig src="fig4-4.svg" width="420" alt="Energy against k between minus pi over a and pi over a: a cosine-shaped band over the full Brillouin zone with its minimum at k = 0 and its maxima at the zone boundaries, the centre level epsilon_s plus alpha dashed, and an arrow marking the bandwidth W = 4|beta|." caption=`**Figure 4.4:** Tight-binding dispersion $\varepsilon(k) = \varepsilon_s + \alpha + 2\beta\cos(ka)$ for a single $s$-orbital on a 1D chain (with $\beta < 0$). The bandwidth is $W = 4|\beta|$.` >}}
 
 ## 4.4.6 Wannier functions
 
@@ -159,7 +159,7 @@ One verifies orthonormality immediately:
 $$
 \begin{align}
 \int \mathrm{d}^3r\;w_n^*(\vb r - \vb R)\;w_{n'}(\vb r - \vb R')
-\;=\; \frac{1}{N}\sum_{\vb k,\vb k'} e^{-i\vb k \cdot \vb R + i\vb k' \cdot \vb R'}\;\delta_{nn'}\delta_{\vb k\vb k'}
+\;=\; \frac{1}{N}\sum_{\vb k,\vb k'} e^{i\vb k \cdot \vb R - i\vb k' \cdot \vb R'}\;\delta_{nn'}\delta_{\vb k\vb k'}
 \;=\; \delta_{nn'}\,\delta_{\vb R\vb R'} . \tag{4.55}
 \end{align}
 $$
@@ -186,14 +186,10 @@ $$
 \end{align}
 $$
 
-For the 1D chain this gives $\varepsilon(k) = \bar\varepsilon - 2t\cos(ka)$ (with $t < 0$ for $s$-orbitals, matching (4.53) with $t = -|\beta|$). The hopping integrals can be either computed *ab initio* from explicit Wannier functions, or treated as free parameters of an effective lattice model to be fitted to experiment or density-functional theory calculations.
+For the 1D chain this gives $\varepsilon(k) = \bar\varepsilon + 2t\cos(ka)$, with $t = \beta < 0$ for $s$-orbitals, matching (4.53). A widespread alternative convention pulls this sign out of the hopping and writes $\varepsilon(k) = \bar\varepsilon - 2t\cos(ka)$ with $t > 0$. We use it in Eq. (4.67) and in the [problems of this chapter](../problems/). The hopping integrals can be either computed *ab initio* from explicit Wannier functions, or treated as free parameters of an effective lattice model to be fitted to experiment or density-functional theory calculations.
 
 {{< box type="insight" >}}
 
 The passage from atomic orbitals to Wannier functions to a tight-binding Hamiltonian is the conceptual bridge between quantum chemistry and lattice models. In quantum chemistry, one speaks of molecular orbitals formed from linear combinations of atomic orbitals; in solid-state physics, the same construction on a periodic lattice gives Bloch bands built from Wannier functions. The hopping integral $t$ is the solid-state analogue of the resonance integral in molecular orbital theory. The single-band Hubbard model, arguably the most important model in strongly correlated electron physics, is nothing but the tight-binding Hamiltonian (4.57) supplemented by an on-site Coulomb repulsion $U$. We will construct this model explicitly in [Chapter 5](../../05-electron-electron-interaction/).
 
 {{< /box >}}
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals*, Springer, Berlin, Heidelberg (2023).

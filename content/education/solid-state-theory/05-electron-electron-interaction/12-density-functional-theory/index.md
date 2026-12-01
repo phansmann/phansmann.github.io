@@ -5,8 +5,6 @@ description: "The Hohenberg-Kohn theorem, the decomposition of the energy functi
 minutes: 40
 weight: 120
 ---
-The presentation in this section follows Czycholl (2023, Sec. 6.5) closely.
-
 Density functional theory (DFT) is the most successful tool for the simulation of real materials. It starts from the full Hamiltonian [Eq. (5.1)](../01-interacting-many-electron-problem/),
 
 $$
@@ -202,7 +200,3 @@ $$
 {{< /box >}}
 
 which is only a function of the local density. This is the **local density approximation** (LDA), here in its simplest, exchange-only form. In practical calculations one adds to Eq. (5.150) the correlation energy of the homogeneous electron gas, which is known numerically to high accuracy. Despite its simplicity the local density approximation works surprisingly well for a large class of materials. It fails where the physics is dominated by strong local correlations, as in the large-$U$ regime of the Hubbard dimer of [Section 5.4.5](../07-hubbard-dimer-strong-interaction/).
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

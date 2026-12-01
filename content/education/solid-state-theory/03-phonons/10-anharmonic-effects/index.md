@@ -50,7 +50,7 @@ $$
 
 where $\Phi^{(3)}_{l\alpha,\,m\beta,\,k\gamma} = \partial^3 V / \partial R_{l\alpha}\,\partial R_{m\beta}\,\partial R_{k\gamma}\big|_0$ and analogously for $\Phi^{(4)}$. These anharmonic force constants are properties of the interatomic potential: they do not vanish for any realistic system (recall the asymmetry of the Lennard-Jones or Morse potential around its minimum).
 
-Expressing the displacements via the phonon field operator (3.41), i.e. $u \sim (b + b^\dagger)$, each power of $u$ introduces one phonon creation or annihilation operator. The cubic term $V^{(3)}$ therefore contains products of three operators and, after normal-ordering, generates **three-phonon processes** (see also Czycholl, Eq. (4.178) to (4.179)):
+Expressing the displacements via the phonon field operator (3.41), i.e. $u \sim (b + b^\dagger)$, each power of $u$ introduces one phonon creation or annihilation operator. The cubic term $V^{(3)}$ therefore contains products of three operators and, after normal-ordering, generates **three-phonon processes**:
 
 $$
 \begin{align}
@@ -166,7 +166,3 @@ $$
 where $\tau_{j,\vb q}$ is the lifetime of phonon $(j, \vb q)$. The real part of $\Sigma$ shifts the phonon frequency (a temperature-dependent renormalisation of the dispersion), while the imaginary part provides precisely the scattering rate that enters the thermal conductivity via $\ell_{j,\vb q} = v_{j,\vb q}\,\tau_{j,\vb q}$.
 
 This is the first instance in this course where a **self-energy** does real, measurable physical work: the matrix elements that give Umklapp processes their momentum-relaxing power are encoded in $\operatorname{Im}\Sigma$, and the thermal conductivity is a direct functional of these lifetimes. We will encounter self-energies again, and in a more systematic way, when we treat the electron-electron interaction in [Chapter 5](../../05-electron-electron-interaction/).
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

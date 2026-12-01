@@ -42,7 +42,7 @@ V(\{\vb R^0\})
 \end{align}
 $$
 
-where $\alpha,\beta \in \{x,y,z\}$ label the Cartesian components. The first-order term vanishes because we expand around a minimum. The second-order coefficients $\Phi_{l\alpha,\,m\beta}$ are the **force constants**: they form a real, symmetric, positive-definite matrix of size $dN \times dN$ (with $d=3$ the spatial dimension).
+where $\alpha,\beta \in \{x,y,z\}$ label the Cartesian components. The first-order term vanishes because we expand around a minimum. The second-order coefficients $\Phi_{l\alpha,\,m\beta}$ are the **force constants**: they form a real, symmetric, positive semi-definite matrix of size $dN \times dN$ (with $d=3$ the spatial dimension). The zero eigenvalues belong to rigid translations of the whole crystal, which cost no energy.
 
 ## 3.1.3 Mass-rescaled coordinates and the dynamic matrix
 
@@ -74,11 +74,11 @@ D_{l\alpha,\,m\beta} \;=\; \frac{1}{\sqrt{M_l\,M_m}}\;\Phi_{l\alpha,\,m\beta}
 \end{align}
 $$
 
-is the **dynamic matrix**. It inherits the symmetry and positive definiteness from $\Phi$, and can therefore be diagonalised.
+is the **dynamic matrix**. It inherits the symmetry and positive semi-definiteness from $\Phi$, and can therefore be diagonalised.
 
 ## 3.1.4 Diagonalisation and normal coordinates
 
-Since $\underline{D}$ is real, symmetric, and positive-definite, there exists a unitary (in fact orthogonal) matrix $\underline{C}$ such that
+Since $\underline{D}$ is real, symmetric, and positive semi-definite, there exists a unitary (in fact orthogonal) matrix $\underline{C}$ such that
 
 $$
 \begin{align}
@@ -109,7 +109,7 @@ H_h \;=\; \frac{1}{2}\bigl(\bar{\vb P}^{\mathsf{T}}\bar{\vb P} \;+\; \bar{\vb u}
 \end{align}
 $$
 
-This is a sum of $dN$ **decoupled harmonic oscillators**. This decoupling is purely algebraic and works identically in classical and quantum mechanics. The basis vectors of $\underline{C}$ (the eigenvectors of $\underline{D}$) are called the **normal coordinates**, and the $\omega_j$ are the **normal-mode frequencies**.
+This is a sum of $dN$ **decoupled harmonic oscillators**. This decoupling is purely algebraic and works identically in classical and quantum mechanics. The rows of $\underline{C}$ (the eigenvectors of $\underline{D}$) are the **normal modes**, the $\bar u_j$ are the **normal coordinates**, and the $\omega_j$ are the **normal-mode frequencies**.
 
 ## 3.1.5 Quantisation: from classical oscillators to phonons
 

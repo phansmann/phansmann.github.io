@@ -47,7 +47,7 @@ $$
 \end{align}
 $$
 
-Because of the spin degeneracy (and assuming no spin-orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $N_{\mathrm{at}}$ atoms and each atom contributes $Z_e'$ valence electrons, then $N_e = Z_e' N_{\mathrm{at}} N$, and one fills $Z_e' N_{\mathrm{at}}/2$ bands per spin direction.
+Because of the spin degeneracy (and assuming no spin-orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $Z_e'$ valence electrons in total (summed over its $N_{\mathrm{at}}$ atoms), then $N_e = Z_e' N$, and one fills $Z_e'/2$ bands per spin direction.
 
 ## 4.5.3 Metals, semiconductors, and insulators
 

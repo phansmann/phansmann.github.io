@@ -28,7 +28,7 @@ Consider a 1D lattice with potential $V(x) = 2V_1\cos(2\pi x/a)$ (so $V_G = V_1$
 
 **(c)** Compute the eigenvectors at $k = \pi/a$ and show that they correspond to the standing waves $\cos(\pi x/a)$ and $\sin(\pi x/a)$. Discuss which one has lower energy and why.
 
-**(d)** Sketch the band structure in the reduced zone scheme, indicating the free-electron parabolas and the NFE bands with the gap.
+**(d)** Sketch the band structure in the reduced zone scheme, indicating the free-electron parabolas and the nearly-free-electron bands with the gap.
 
 {{< /box >}}
 
@@ -70,7 +70,7 @@ For the 1D tight-binding model $\varepsilon(k) = -2t\cos(ka)$ with $N$ sites and
 
 **(a)** Show that the Bloch states are $\psi_k(x) = \frac{1}{\sqrt{N}}\sum_R e^{ikR}\,w(x - R)$, where $w(x-R)$ is the Wannier function centred at site $R$.
 
-**(b)** Compute the Wannier function explicitly by performing the $k$-sum in the definition (4.54), assuming a single orbital per site with Bloch factor $u_k(x) = 1$ (i.e. the simplest tight-binding model). Show that $w(x - R) \propto \mathrm{sinc}[\pi(x - R)/a]$ in the thermodynamic limit $N \to \infty$.
+**(b)** Compute the Wannier function explicitly by performing the $k$-sum in the definition (4.54), assuming a constant Bloch factor $u_k(x) = 1$ (the Bloch states are then plane waves, as for free electrons, which is the opposite of the tight-binding limit). Show that $w(x - R) \propto \mathrm{sinc}[\pi(x - R)/a]$ in the thermodynamic limit $N \to \infty$.
 
 **(c)** Discuss how the localisation of $w(x)$ changes if the Bloch factor $u_k(x)$ varies strongly with $k$.
 

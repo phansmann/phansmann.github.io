@@ -35,21 +35,21 @@ $$
 \sum_{\vb G} e^{i\vb G\cdot \vb r} \;=\; V_\text{p} \sum_{\vb R} \delta(\vb r - \vb R). \tag{1.19}
 $$
 
-The proofs are given in Czycholl, Vol. 1 (Czycholl 2023). Note that Eq. (1.19) also encodes the dual fact that the real-space lattice is the reciprocal of its own reciprocal lattice:
+Note that Eq. (1.19) also encodes the dual fact that the real-space lattice is the reciprocal of its own reciprocal lattice:
 
 $$
 \frac{V_\text{p}}{(2\pi)^3} \int_{\text{BZ}}\!\! d^3 k\, e^{i\vb k\cdot(\vb R - \vb R')} \;=\; \delta_{\vb R,\vb R'},
 \qquad
-\frac{V_\text{p}}{(2\pi)^3} \sum_{\vb k} e^{i\vb k\cdot \vb R} \;=\; \sum_{\vb G}\delta(\vb k - \vb G). \tag{1.20}
+\frac{V_\text{p}}{(2\pi)^3} \sum_{\vb R} e^{i\vb k\cdot \vb R} \;=\; \sum_{\vb G}\delta(\vb k - \vb G). \tag{1.20}
 $$
 
 ## 1.3.1 Application: X-ray diffraction and Bragg's law
 
-As a first physical application, consider the elastic scattering of an X-ray photon (or, equivalently, of a neutron, electron, $\ldots$) from the periodic potential of a crystal. We model the incoming and outgoing photon as plane waves $e^{i\vb k\cdot\vb r}\to\ket{\vb k}$ and $\ket{\vb k'}$, and treat the scattering in first-order **Born approximation**. The scattering amplitude is then proportional to the matrix element of the lattice-periodic potential $V(\vb r)$:
+As a first physical application, consider the elastic scattering of an X-ray photon (or, equivalently, of a neutron, electron, $\ldots$) from the periodic potential of a crystal. We model the incoming and outgoing photon as plane waves $e^{i\vb k\cdot\vb r}\to\ket{\vb k}$ and $\ket{\vb k'}$, normalised to the volume $N V_\text{p}$ of a crystal of $N$ primitive cells (with periodic boundary conditions), and treat the scattering in first-order **Born approximation**. The scattering amplitude is then proportional to the matrix element of the lattice-periodic potential $V(\vb r)$:
 
 $$
 \bra{\vb k'} V(\vb r) \ket{\vb k}
-\;=\; \frac{1}{V_\text{p}}\int d^3r\, e^{-i\vb k'\cdot\vb r}\,V(\vb r)\,e^{i\vb k\cdot\vb r}. \tag{1.21}
+\;=\; \frac{1}{N V_\text{p}}\int_{N V_\text{p}}\!\! d^3r\, e^{-i\vb k'\cdot\vb r}\,V(\vb r)\,e^{i\vb k\cdot\vb r}. \tag{1.21}
 $$
 
 Inserting the Fourier expansion Eq. (1.17) of $V(\vb r)$ and carrying out the spatial integral yields
@@ -57,7 +57,7 @@ Inserting the Fourier expansion Eq. (1.17) of $V(\vb r)$ and carrying out the sp
 $$
 \begin{aligned}
 \bra{\vb k'} V(\vb r) \ket{\vb k}
-&= \frac{1}{V_\text{p}}\int d^3r \sum_{\vb G} V_{\vb G}\, e^{i(\vb k + \vb G - \vb k')\cdot\vb r}\\
+&= \frac{1}{N V_\text{p}}\int_{N V_\text{p}}\!\! d^3r \sum_{\vb G} V_{\vb G}\, e^{i(\vb k + \vb G - \vb k')\cdot\vb r}\\
 &= \sum_{\vb G} V_{\vb G}\, \delta_{\vb k'-\vb k,\,\vb G}.
 \end{aligned} \tag{1.22}
 $$
@@ -93,7 +93,3 @@ $$
 This is the basis of essentially all diffraction-based structure determination: by sweeping over scattering angles and looking for constructive interference, one maps out the reciprocal lattice and from it reconstructs the crystal structure in real space.
 
 **Outlook.** In the [next lecture](../../02-lattice-and-electron-dynamics/) we begin to populate this geometric stage with physics. The first step will be to disentangle the dynamics of the heavy ions from that of the light electrons via the **Born-Oppenheimer approximation**, which underlies essentially every concrete calculation in solid state theory.
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

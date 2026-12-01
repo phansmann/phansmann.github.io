@@ -65,7 +65,7 @@ $$
 \end{align*}
 $$
 
-which is the **wave equation**, now a genuine PDE, with the speed of sound $c$ set by the microscopic force constant and the lattice spacing. In 3D, the same coarse-graining promotes the force-constant matrix $\Phi$ to the elastic stiffness tensor $C_{ijkl}$, yielding the anisotropic elastic wave equation $\rho\,\ddot{u}_i = C_{ijkl}\,\partial^2 u_l / \partial x_j\,\partial x_k$ (Navier's equation). So **continuum elasticity is the long-wavelength shadow of lattice dynamics**: everything it captures (sound velocities, elastic anisotropy) is encoded in the $\vb q\to 0$ limit of the dynamical matrix; everything it misses (optical branches, van Hove singularities, zone-boundary effects, see later sections [to be replaced with a proper reference]) requires the full discrete description.
+which is the **wave equation**, now a genuine PDE, with the speed of sound $c$ set by the microscopic force constant and the lattice spacing. In 3D, the same coarse-graining promotes the force-constant matrix $\Phi$ to the elastic stiffness tensor $C_{ijkl}$, yielding the anisotropic elastic wave equation $\rho\,\ddot{u}_i = C_{ijkl}\,\partial^2 u_l / \partial x_j\,\partial x_k$ (Navier's equation). So **continuum elasticity is the long-wavelength shadow of lattice dynamics**: everything it captures (sound velocities, elastic anisotropy) is encoded in the $\vb q\to 0$ limit of the dynamical matrix; everything it misses (optical branches, van Hove singularities, zone-boundary effects, see Sections [3.3.4](../03-born-von-karman-wavevectors/) and [3.5.2](../09-phonon-density-of-states/)) requires the full discrete description.
 
 {{< /box >}}
 
@@ -81,23 +81,23 @@ $$
 \end{align}
 $$
 
-where the right-hand side denotes $\Phi$ as a *function* of the difference vector only (the cell indices $n,n'$ enter solely through $\vb R_{n,0} - \vb R_{n',0}$). This crucial simplification suggests the plane-wave *ansatz* for the $n$-dependence of the displacement:
+where the right-hand side denotes $\Phi$ as a *function* of the difference vector only (the cell indices $n,n'$ enter solely through $\vb R_{n,0} - \vb R_{n',0}$). This is a crucial simplification. We first split off a harmonic time dependence:
 
 $$
 \begin{align}
-u_{n\mu\alpha}(t) \;=\; \frac{1}{\sqrt{M_\mu}}\;w_{\mu\alpha}\;e^{-i\omega t} ,
+u_{n\mu\alpha}(t) \;=\; \frac{1}{\sqrt{M_\mu}}\;w_{n\mu\alpha}\;e^{-i\omega t} ,
 \qquad\text{with}\quad
-\omega^2\,w_{\mu\alpha} \;=\; \sum_{n'\mu'\alpha'} D_{\mu\alpha,\,\mu'\alpha'}\bigl(\vb R_{n,0} - \vb R_{n',0}\bigr)\; w_{\mu'\alpha'} , \tag{3.19}
+\omega^2\,w_{n\mu\alpha} \;=\; \sum_{n'\mu'\alpha'} D_{\mu\alpha,\,\mu'\alpha'}\bigl(\vb R_{n,0} - \vb R_{n',0}\bigr)\; w_{n'\mu'\alpha'} , \tag{3.19}
 \end{align}
 $$
 
 where we have again introduced the **dynamic matrix** $D = \Phi/\sqrt{M_\mu M_{\mu'}}$.
 
-Note that $w_{\mu\alpha}$ depends on $n$ (the lattice site label) and on $\mu,\alpha$ (the basis atom and Cartesian direction). Since the force constants depend only on the *difference* $\vb R_{n,0} - \vb R_{n',0}$ (translational invariance), it is natural to try a plane-wave ansatz for the $n$-dependence:
+Note that $w_{n\mu\alpha}$ depends on $n$ (the lattice site label) and on $\mu,\alpha$ (the basis atom and Cartesian direction). Since the force constants depend only on the *difference* $\vb R_{n,0} - \vb R_{n',0}$ (translational invariance), it is natural to try a plane-wave ansatz for the $n$-dependence:
 
 $$
 \begin{align}
-u_{n\mu\alpha} \;=\; w_{\mu\alpha}\;e^{i\vb q \cdot \vb R_{n,0}} , \tag{3.20}
+w_{n\mu\alpha} \;=\; w_{\mu\alpha}\;e^{i\vb q \cdot \vb R_{n,0}} , \tag{3.20}
 \end{align}
 $$
 
@@ -133,7 +133,7 @@ This is an eigenvalue problem of size $d \cdot N_{\text{at}} \times d \cdot N_{\
 
 Equation (3.23) yields $d \cdot N_{\text{at}}$ eigenvalues $\omega_j^2(\vb q)$ (with $j \in \{1,\ldots,d\cdot N_{\text{at}}\}$) that are functions of the wavevector $\vb q$. The corresponding eigenvectors $\vb e_\mu^{(j)}(\vb q)$ are $d$-dimensional vectors that indicate the displacement direction for atom $\mu$ in the oscillation mode $j$ at wavevector $\vb q$.
 
-Inserting these solutions into Eq. (3.20) and then into the original plane-wave ansatz gives the **normal-mode solutions**:
+Inserting these solutions into the plane-wave ansatz (3.20) and then into Eq. (3.19) gives the **normal-mode solutions**:
 
 $$
 \begin{align}

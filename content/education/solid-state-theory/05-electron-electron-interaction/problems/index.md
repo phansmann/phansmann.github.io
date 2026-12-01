@@ -26,7 +26,7 @@ Using the representation [Eq. (5.37)](../04-one-and-two-particle-operators/) of 
 {{< /box >}}
 
 {{< box type="exercise" title="Problem 5.3: Coulomb matrix element" >}}
-(a) Carry out the plane-wave evaluation of the two-particle Coulomb matrix element in detail. Introduce the relative coordinate $\vb r = \vb r_i - \vb r_j$ and show that the centre-of-mass integral enforces momentum conservation, while the relative integral yields $\tilde U(\vb q)$, leading to the Hamiltonian [Eq. (5.45)](../04-one-and-two-particle-operators/).
+(a) Carry out the plane-wave evaluation of the two-particle Coulomb matrix element in detail. Introduce the relative coordinate $\vb r = \vb r_i - \vb r_j$ and show that the remaining integral over $\vb r_j$ enforces momentum conservation, while the relative integral yields $\tilde U(\vb q)$, leading to the Hamiltonian [Eq. (5.45)](../04-one-and-two-particle-operators/).
 
 (b) Compute the Fourier transform $\tilde U(\vb q) = \int \dd^3r\; e^{-i\vb q\cdot\vb r}\,e^2/r$ and confirm $\tilde U(\vb q) = 4\pi e^2/\vb q^2$. *Hint:* regularise with a Yukawa factor $e^{-\lambda r}$ and take $\lambda \to 0^+$ at the end.
 

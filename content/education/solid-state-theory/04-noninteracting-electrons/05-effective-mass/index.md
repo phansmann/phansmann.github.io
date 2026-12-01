@@ -18,7 +18,7 @@ $$
 \end{align}
 $$
 
-For $\vb k = \vb 0$, the term $\hbar\vb k \cdot \vb p/m$ vanishes, and we denote the resulting eigenvalues and eigenstates by $\varepsilon_n(\vb 0)$ and $u_{n\vb 0}(\vb r) \equiv |n\vb 0\rangle$. For small $\vb k$, the terms $\hbar\vb k \cdot \vb p/m$ and $\hbar^2 k^2/(2m)$ act as perturbations. Applying second-order Rayleigh-Schrödinger perturbation theory (noting that the first-order correction from $\vb k \cdot \vb p$ vanishes in crystals with inversion symmetry), one obtains
+For $\vb k = \vb 0$, the term $\hbar\vb k \cdot \vb p/m$ vanishes, and we denote the resulting eigenvalues and eigenstates by $\varepsilon_n(\vb 0)$ and $u_{n\vb 0}(\vb r) \equiv |n\vb 0\rangle$. For small $\vb k$, the terms $\hbar\vb k \cdot \vb p/m$ and $\hbar^2 k^2/(2m)$ act as perturbations. Applying second-order Rayleigh-Schrödinger perturbation theory (noting that the first-order correction from $\vb k \cdot \vb p$ vanishes for a non-degenerate band at $\vb k = \vb 0$: by time-reversal symmetry $u_{n\vb 0}$ can be chosen real, so that $\langle n\vb 0|\,\vb p\,|n\vb 0\rangle = 0$, with or without inversion symmetry), one obtains
 
 $$
 \begin{align}

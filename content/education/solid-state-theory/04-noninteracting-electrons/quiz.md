@@ -81,7 +81,7 @@ questions:
       - text: 'Neglecting the overlap, one $s$ orbital per site on a chain with transfer integral $\beta$ gives a cosine band of width $W = 4|\beta|$.'
         correct: true
       - text: 'The Wannier functions of a band are uniquely fixed by the band structure.'
-    explain: 'Secs. 4.4.3 to 4.4.6. The Bloch states can be multiplied by a $\vb k$-dependent phase $e^{i\theta_n(\vb k)}$ without changing any observable, and this gauge freedom changes the Wannier functions. It is used to construct maximally localised Wannier functions.'
+    explain: 'Secs. 4.4.3 to 4.4.6. The Bloch states can be multiplied by a $\vb k$-dependent phase $e^{i\theta_n(\vb k)}$ without changing any observable, and this gauge freedom changes the Wannier functions. It is used to construct maximally localised Wannier functions. For $s$ orbitals $\beta < 0$, so the cosine band has its minimum at $k = 0$ with the positive effective mass $m^* = \hbar^2/(2|\beta|a^2)$ (Sec. 4.4.5).'
   - q: 'Non-interacting electrons, no spin-orbit coupling. Which statements about electron counting are correct?'
     options:
       - text: 'An odd number of valence electrons per unit cell gives a metal.'
@@ -98,7 +98,7 @@ questions:
       - text: 'It rises as $(E - E_c)^{1/2}$.'
       - text: 'It diverges as $(E - E_c)^{-1/2}$.'
       - text: 'It diverges logarithmically.'
-    explain: 'Sec. 4.6.2, Eq. (4.65). The square-root rise is the three-dimensional case, the inverse square root the one-dimensional case. Logarithmic divergences in two dimensions come from saddle points of the dispersion, not from band edges (Sec. 4.6.3).'
+    explain: 'Sec. 4.6.2, Eq. (4.65). The square-root rise is the three-dimensional case, the inverse square root the one-dimensional case. Logarithmic divergences in two dimensions come from saddle points of the dispersion, not from band edges (Sec. 4.6.3). In three dimensions saddle points give only square-root kinks: the density of states stays finite and its derivative diverges.'
   - q: 'What is the Fermi surface of the nearest-neighbour tight-binding band on the square lattice at half filling, $E_F = 0$?'
     options:
       - text: 'A square rotated by 45° with respect to the Brillouin zone'
@@ -106,6 +106,6 @@ questions:
       - text: 'A circle, as for free electrons'
       - text: 'The boundary of the Brillouin zone'
       - text: 'A single point at $\Gamma$'
-    explain: 'Sec. 4.6.4. At low filling the Fermi surface is nearly circular. At half filling it is a perfect square, which the notes connect to Fermi surface nesting. The interactive model in Sec. 4.6 shows both.'
+    explain: 'Sec. 4.6.4. At low filling the Fermi surface is nearly circular. At half filling it is a perfect square whose flat, parallel segments are all connected by the same wavevector $\vb Q = (\pi/a,\pi/a)$, the property known as Fermi surface nesting. The interactive model in Sec. 4.6 shows both.'
 ---
 Test your understanding of Bloch states, of the nearly-free-electron and tight-binding limits, and of band filling, density of states and Fermi surfaces.

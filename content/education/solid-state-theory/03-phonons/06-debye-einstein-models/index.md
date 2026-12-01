@@ -7,8 +7,6 @@ weight: 60
 ---
 ## 3.4.3 Debye model (1912)
 
-The presentation in this section follows (Czycholl 2023, Sec. 4.5) closely.
-
 The Debye model provides a simple interpolation between the two limiting cases by treating only the acoustic branches with two simplifying assumptions:
 
 1. **Linear dispersion:** $\omega(\vb q) = \bar c_s\,|\vb q|$ for all $\vb q$, where $\bar c_s$ is an appropriately chosen mean sound velocity.
@@ -64,7 +62,7 @@ $$
 - **High $T$ ($\Theta_D / T \ll 1$):** The integrand can be expanded as $x^4 e^x/(e^x-1)^2 \approx x^2 + \mathcal{O}(x^3)$, and the integral evaluates to $\tfrac{1}{3}(\Theta_D/T)^3$, recovering the Dulong-Petit result $C_V = 3(N/V)\,k_B$.
 - **Intermediate $T$:** The integral must be evaluated numerically; the resulting function is tabulated as the *Debye function*.
 
-Typical values of the Debye temperature lie in the range $\Theta_D \sim 10^2$ to $10^3\,$K ($\sim 10^{-2}\,$eV). Compared to typical electronic energy scales ($1$ to $10\,$eV), this is smaller by a factor $\sim\!\sqrt{m/M}$, consistent with the Born-Oppenheimer approximation of [Chapter 2](../../02-lattice-and-electron-dynamics/).
+Typical values of the Debye temperature lie in the range $\Theta_D \sim 10^2$ to $10^3\,$K ($k_B\Theta_D \sim 10^{-2}$ to $10^{-1}\,$eV). Compared to typical electronic energy scales ($1$ to $10\,$eV), this is smaller by a factor $\sim\!\sqrt{m/M}$, consistent with the Born-Oppenheimer approximation of [Chapter 2](../../02-lattice-and-electron-dynamics/).
 
 ## 3.4.4 Einstein model (1906)
 
@@ -104,7 +102,3 @@ This exponential freeze-out is characteristic of systems with a **gap** in the e
 - The Einstein temperature $\Theta_E$ classifies whether a material behaves classically ($T \gg \Theta_E$, Dulong-Petit) or quantum mechanically ($T \lesssim \Theta_E$, reduced $C_V$) at a given operating temperature. For example, diamond has $\Theta_E \approx 1320\,$K, explaining why its specific heat is anomalously low at room temperature.
 
 {{< fig src="fig3-4.svg" width="640" alt="Left: specific heat rising as T cubed and saturating at the Dulong-Petit value. Right: an acoustic branch approximated by a straight Debye line and an optical branch approximated by a flat Einstein line" caption=`**Figure 3.4:** Left: schematic specific heat $C_V(T)$ of a solid. At low temperatures the acoustic phonons produce a $T^3$ rise (Debye); at high temperatures the classical Dulong-Petit value $3(N/V)k_B$ is reached. Right: the Debye model approximates the acoustic branch by a linear dispersion $\omega = c_s q$, while the Einstein model approximates the optical branch by a flat dispersion $\omega = \omega_0$.` >}}
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

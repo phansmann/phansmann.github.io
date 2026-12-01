@@ -22,9 +22,10 @@ qft:
 ssth:
   title: "Solid State Theory"
   course: "/education/solid-state-theory"
-  commit: "60b7cdb"          # notes repository (SS2026/TVB), 2026-12-01 14:59
+  commit: "faccfdb"          # notes repository (SS2026/TVB), 2026-12-01 23:47 (error fixes in all chapters, Mermin 1965 added)
   converted: "2026-12-01"
-  pdf: "notes.pdf compiled locally from 60b7cdb (latexmk with biber, see tools/notes-update.md)"
+  pdf: "notes.pdf compiled locally from faccfdb (latexmk with biber, see tools/notes-update.md)"
+  web_deviations: "recurring Czycholl credits removed (chapter pages, lesson credits, inline citations), one reference at course level (_index.md) and the problem attributions kept"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Part1.tex": "01-crystal-lattices, 02-lattice-and-electron-dynamics"

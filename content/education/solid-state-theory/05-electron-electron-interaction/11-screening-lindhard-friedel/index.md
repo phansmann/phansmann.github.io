@@ -5,8 +5,6 @@ description: "The Lindhard susceptibility from perturbation theory, its Thomas-F
 minutes: 30
 weight: 110
 ---
-The presentation in this section follows Czycholl (2023, Sec. 6.6) closely.
-
 ## 5.7.3 Lindhard theory
 
 We start from the same single-particle equation [Eq. (5.111)](../10-screening-thomas-fermi/) as in Thomas-Fermi theory, but treat the potential as a perturbation,
@@ -131,7 +129,3 @@ These are the **Friedel oscillations**. Their wavelength $\pi/k_F$ is set by the
 {{< box type="remark" >}}
 Closely related to the Friedel oscillations is the RKKY interaction (named after Ruderman, Kittel, Kasuya and Yosida). There it is not a charge but a magnetic moment that is “screened” by the conduction electrons. The induced spin polarisation oscillates with $2k_F$ and couples to a second magnetic moment at a distance, with a sign that depends on this distance.
 {{< /box >}}
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

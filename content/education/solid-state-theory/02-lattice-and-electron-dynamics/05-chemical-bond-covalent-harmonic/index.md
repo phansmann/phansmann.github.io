@@ -7,7 +7,7 @@ weight: 50
 ---
 ## 2.3.3 Covalent and metallic bonds
 
-**Covalent bond.** Unlike the van der Waals and ionic bonds, the covalent bond is **intrinsically quantum mechanical**: it arises from the constructive interference (hybridisation) of atomic orbitals on neighbouring atoms, forming *bonding* and *antibonding* molecular orbitals. The prototypical example is the H$_2$ molecule, where the two 1$s$ orbitals combine into a symmetric (bonding, lower energy) and an antisymmetric (antibonding, higher energy) state, as explored quantitatively in the H$_2^+$ exercise of the section [Problems for Chapter 2](../problems/).
+**Covalent bond.** Unlike the van der Waals and ionic bonds, the covalent bond is **intrinsically quantum mechanical**: it arises from the constructive interference (hybridisation) of atomic orbitals on neighbouring atoms, forming *bonding* and *antibonding* molecular orbitals. The prototypical example is the H$_2$ molecule, where the two 1$s$ orbitals combine into a symmetric (bonding, lower energy) and an antisymmetric (antibonding, higher energy) state, as explored quantitatively for H$_2^+$ in [Problem 2.1](../problems/).
 
 A widely used heuristic pair potential for covalently bonded systems is the **Morse potential**,
 

@@ -72,14 +72,14 @@ $$
 is the **number operator**: it is diagonal in the occupation basis with eigenvalues $n_\lambda \in \{0,1\}$. Finally, the creation and annihilation operators move between adjacent particle-number sectors of Fock space,
 
 $$
-c^\dagger_\lambda : \mathcal F^{(N)} \to \mathcal F^{(N+1)},
+c^\dagger_\lambda : \mathcal F^{(N_e)} \to \mathcal F^{(N_e+1)},
 \qquad
-c_\lambda : \mathcal F^{(N)} \to \mathcal F^{(N-1)} . \tag{5.22}
+c_\lambda : \mathcal F^{(N_e)} \to \mathcal F^{(N_e-1)} . \tag{5.22}
 $$
 
-For the finite $d$-shell of [Example 5.1](../02-second-quantization-fock-space/) one can picture this as a ladder (Fig. 5.5): $c^\dagger$ climbs from the $N$-particle block to the $(N+1)$-particle block (ultimately reaching the full shell $\ket{1\cdots1}$), while $c$ descends towards the vacuum $\ket{0}$; applying $c$ to $\ket{0}$ or $c^\dagger$ to $\ket{1\cdots1}$ annihilates the state.
+For the finite $d$-shell of [Example 5.1](../02-second-quantization-fock-space/) one can picture this as a ladder (Fig. 5.5): $c^\dagger$ climbs from the $N_e$-particle block to the $(N_e+1)$-particle block (ultimately reaching the full shell $\ket{1\cdots1}$), while $c$ descends towards the vacuum $\ket{0}$; applying $c$ to $\ket{0}$ or $c^\dagger$ to $\ket{1\cdots1}$ annihilates the state.
 
-{{< fig src="fig5-5.svg" caption="**Figure 5.5:** Fock space of the $d$-shell as a block structure, one block for each particle number $N$. Creation operators connect the block $N$ with the block $N+1$, annihilation operators with the block $N-1$." alt="Diagonal blocks for the particle numbers 0 to 10 inside a large bracket, with arrows labelled c dagger leading down the diagonal and arrows labelled c leading up." width="370" >}}
+{{< fig src="fig5-5.svg" caption="**Figure 5.5:** Fock space of the $d$-shell as a block structure, one block for each particle number $N_e$. Creation operators connect the block $N_e$ with the block $N_e+1$, annihilation operators with the block $N_e-1$." alt="Diagonal blocks for the particle numbers 0 to 10 inside a large bracket, with arrows labelled c dagger leading down the diagonal and arrows labelled c leading up." width="370" >}}
 
 ## 5.2.6 Change of single-particle basis
 

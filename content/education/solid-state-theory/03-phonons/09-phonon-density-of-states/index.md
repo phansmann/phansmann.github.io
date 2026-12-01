@@ -35,7 +35,7 @@ A \;=\; \int_0^{\infty}\!\dd\omega\;n(\omega)\;f(\omega) . \tag{3.77}
 \end{align}
 $$
 
-For example, the internal energy (3.33) and specific heat are obtained by choosing $f(\omega) = \hbar\omega\,[\bar n(\omega) + \tfrac{1}{2}]$ and its temperature derivative, respectively.
+For example, the internal energy (3.33) and specific heat are obtained by choosing $f(\omega) = \hbar\omega\,[n_B(\omega,T) + \tfrac{1}{2}]$ and its temperature derivative, respectively.
 
 ### Surface-integral representation
 
@@ -49,7 +49,7 @@ $$
 
 where $V_{\mathrm{uc}}$ is the unit-cell volume and $\dd S$ is a surface element. This formula follows directly from converting the $\delta$-function in (3.75) to an integral over a thin shell between the surfaces $\omega$ and $\omega + \dd\omega$ and using $\dd q_\perp = \dd\omega / |\nabla_{\vb q}\omega_j|$.
 
-{{< fig src="fig3-8.svg" width="460" alt="Five iso-frequency contours in the square Brillouin zone: four closed curves around the centre and, for the highest frequency, four arcs around the zone corners" caption=`**Figure 3.8:** Iso-frequency contours $\omega_s(\vb q) = \omega$ in the first Brillouin zone of a two-dimensional simple cubic lattice with dispersion $\omega(\vb q) = \sqrt{2 - \cos(q_x a) - \cos(q_y a)}$. Each contour corresponds to a distinct frequency $\omega_0 < \omega_1 < \omega_2 < \omega_3 < \omega_4$. For $\omega < \omega_{\mathrm{saddle}} = \sqrt{2}$ (here $\omega_0,\dots,\omega_3$) the contours close around the BZ centre $\vb q = \vb 0$. For $\omega > \omega_{\mathrm{saddle}}$ (here $\omega_4$) the topology changes and the iso-frequency contour splits into four pieces enclosing the equivalent BZ corners. The change of topology at $\omega_{\mathrm{saddle}}$ is the geometric origin of the (logarithmic) Van Hove singularity in two dimensions.` >}}
+{{< fig src="fig3-8.svg" width="460" alt="Five iso-frequency contours in the square Brillouin zone: four closed curves around the centre and, for the highest frequency, four arcs around the zone corners" caption=`**Figure 3.8:** Iso-frequency contours $\omega_s(\vb q) = \omega$ in the first Brillouin zone of a square lattice with dispersion $\omega(\vb q) = \sqrt{2 - \cos(q_x a) - \cos(q_y a)}$. Each contour corresponds to a distinct frequency $\omega_0 < \omega_1 < \omega_2 < \omega_3 < \omega_4$. For $\omega < \omega_{\mathrm{saddle}} = \sqrt{2}$ (here $\omega_0,\dots,\omega_3$) the contours close around the BZ centre $\vb q = \vb 0$. For $\omega > \omega_{\mathrm{saddle}}$ (here $\omega_4$) the topology changes and the iso-frequency contour splits into four pieces enclosing the equivalent BZ corners. The change of topology at $\omega_{\mathrm{saddle}}$ is the geometric origin of the (logarithmic) Van Hove singularity in two dimensions.` >}}
 
 ### Van Hove singularities
 

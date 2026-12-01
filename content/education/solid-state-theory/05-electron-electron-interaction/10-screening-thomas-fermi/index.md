@@ -5,8 +5,6 @@ description: "The dielectric function and the charge susceptibility of the elect
 minutes: 25
 weight: 100
 ---
-The presentation in this section follows Czycholl (2023, Sec. 6.6) closely.
-
 In classical electrodynamics the polarisation of a medium and its dielectric constant are introduced phenomenologically. Here we want a microscopic derivation for the electron gas. The setup is the following: we bring an external charge into the electron gas. The mobile electrons respond, and the potential that is actually felt inside the system is the sum of the external potential and the potential of the rearranged electrons.
 
 ## 5.7.1 Dielectric function and susceptibility
@@ -107,7 +105,3 @@ and the cancellation between the Hartree potential and the positive background i
 {{< box type="remark" >}}
 A critical remark is in order. We used Hartree-Fock for the interacting problem, but the screening that repairs it was derived from an approximation that assumes non-interacting electrons. One could think of introducing self-consistency in a combined Hartree-Fock and Thomas-Fermi scheme. This is not worthwhile, because the Thomas-Fermi approximation itself is not good enough. Its weak point is Approximation 1, which is dubious and, as we will see now, unnecessary: it can be avoided by simple perturbation theory.
 {{< /box >}}
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

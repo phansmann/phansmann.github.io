@@ -59,7 +59,7 @@ For $k_B T \gg \hbar\omega_j(\vb q)$ for all modes (i.e. all phonons are thermal
 
 $$
 \begin{align}
-E \;\approx\; \sum_{\vb q,\,j} k_B T\!\left(1 + \tfrac{1}{2}\,\frac{\hbar\omega_j(\vb q)}{k_B T} + \cdots\right)
+E \;\approx\; \sum_{\vb q,\,j} k_B T\!\left(1 + \tfrac{1}{12}\Bigl(\frac{\hbar\omega_j(\vb q)}{k_B T}\Bigr)^{\!2} + \cdots\right)
 \;\xrightarrow{\text{leading order}}\; d \cdot N \cdot N_{\text{at}}\;k_B T . \tag{3.46}
 \end{align}
 $$

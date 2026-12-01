@@ -5,8 +5,6 @@ description: "The electronic problem at frozen nuclei, the expansion of the full
 minutes: 25
 weight: 20
 ---
-The presentation in this section follows Czycholl (2023, Sec. 3.2) closely.
-
 We now turn the qualitative argument into a controlled approximation scheme. The starting point is to split the full Hamiltonian [(2.2)](../01-solid-state-hamiltonian/) into a part $H_0$ that does not contain any nuclear momenta, and the small piece $T_K$ that does:
 
 $$
@@ -137,7 +135,3 @@ $$
 Note the operator-valued character of the second term in (2.22): the trailing $\nabla_{\vb R_k}$ acts on whatever stands to the right, i.e. on $\chi_\alpha(\{\vb R\})$ when (2.21) is evaluated.
 
 Equation (2.21) is still *exact*: no approximation has been made. It is a set of *coupled differential equations* for the nuclear wavefunctions $\{\chi_\beta(\{\vb R\})\}$, one for each electronic channel $\beta$. The coupling between different channels is mediated entirely by $A_{\beta\alpha}$.
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

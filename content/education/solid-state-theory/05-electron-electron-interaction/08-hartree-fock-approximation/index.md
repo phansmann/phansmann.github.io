@@ -56,7 +56,7 @@ $$
 \Phi[\rho_{\mathrm{GC}}] = \Tr\Bigl(\rho_{\mathrm{GC}}\bigl(H - \mu\hat N - (H - \mu\hat N) - k_BT\ln Z_{\mathrm{GC}}\bigr)\Bigr) = -k_BT\ln Z_{\mathrm{GC}} = \Phi^H_{\mathrm{GC}} . \tag{5.82}
 $$
 
-So what? The point is that the equilibrium operator is the **minimum** of this functional (N. D. Mermin, 1965; for a proof see Czycholl 2023):
+So what? The point is that the equilibrium operator is the **minimum** of this functional (Mermin 1965, which also contains the proof):
 
 {{< box type="key" >}}
 $$
@@ -67,8 +67,6 @@ $$
 This is the finite-temperature analogue of the Ritz variational principle. It turns the search for an approximation into a minimisation problem: choose a tractable family of trial operators $\rho$ and pick the member with the smallest $\Phi[\rho]$.
 
 ## 5.5.2 The best non-interacting Hamiltonian
-
-The presentation in this section follows Czycholl (2023, Sec. 6.3.2) closely.
 
 The statistical operator of the interacting many-body problem Eq. (5.78) is extremely hard (in practice impossible) to compute. *Idea:* take as trial operators the statistical operators of **non-interacting** Hamiltonians, which are trivial to solve,
 
@@ -205,4 +203,4 @@ which **double counts** the interaction energy: the interaction of electron 1 wi
 
 ## References
 
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).
+- N. D. Mermin, Thermal Properties of the Inhomogeneous Electron Gas, *Physical Review* **137**, A1441-A1443 (1965), [doi:10.1103/PhysRev.137.A1441](https://doi.org/10.1103/PhysRev.137.A1441).

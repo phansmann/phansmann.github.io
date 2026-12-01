@@ -5,8 +5,6 @@ description: "The full non-relativistic Hamiltonian of nuclei and electrons, its
 minutes: 20
 weight: 10
 ---
-The presentation in this section follows Czycholl (2023, Sec. 3.1) closely.
-
 Before we can separate anything, we need to write down what we want to separate. A solid consists of $N_K$ atomic nuclei and $N_e$ electrons. We use the following labels and elementary properties:
 
 - nuclei are indexed by $k=1,\ldots,N_K$, have masses $M_k$, charges $Z_k\,e$ (with $Z_k\in\mathbb{Z}^+$, i.e. in units of the elementary charge $e$), positions $\vb R_k$ and momenta $\vb P_k$;
@@ -100,11 +98,11 @@ This is the Hamiltonian (2.2) stripped of all dimensional clutter: the only phys
 
 $$
 \begin{align}
-\frac{m}{M_k} \;\sim\; 10^{-4}\,\text{--}\,10^{-5} , \tag{2.9}
+\frac{m}{M_k} \;\sim\; 10^{-3}\text{ to }10^{-5} , \tag{2.9}
 \end{align}
 $$
 
-since even for the lightest nucleus (a proton) $M_k/m \approx 1836$. The kinetic energy of the nuclei is therefore parametrically the smallest contribution to $H$, and an expansion in $m/M_k$ around the limit of *infinitely heavy, motionless nuclei* suggests itself.
+since even for the lightest nucleus (a proton) $M_k/m \approx 1836$, i.e. $m/M_k \approx 5\times10^{-4}$. The kinetic energy of the nuclei is therefore parametrically the smallest contribution to $H$, and an expansion in $m/M_k$ around the limit of *infinitely heavy, motionless nuclei* suggests itself.
 
 ## 2.1.2 Physical picture: “dogs and fleas”
 
@@ -116,8 +114,4 @@ M_k\,\ddot{\vb R}_k \;\sim\; m\,\ddot{\vb r}_i , \tag{2.10}
 \end{align}
 $$
 
-i.e. *the nuclei accelerate roughly four to five orders of magnitude more slowly than the electrons*. On the time scale of nuclear motion the electrons have ample opportunity to relax to the instantaneous ground state of whatever potential the (slowly moving) nuclei generate. A useful mental image is that of *dogs and fleas*: the dogs (nuclei) lumber about, the fleas (electrons) instantaneously rearrange themselves to track the dogs, and from the fleas' point of view the dogs are essentially static at any given moment. This is the physical content of the **adiabatic decoupling** we are about to formalise.
-
-## References
-
-- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).
+i.e. *the nuclei accelerate roughly three to five orders of magnitude more slowly than the electrons*. On the time scale of nuclear motion the electrons have ample opportunity to relax to the instantaneous ground state of whatever potential the (slowly moving) nuclei generate. A useful mental image is that of *dogs and fleas*: the dogs (nuclei) lumber about, the fleas (electrons) instantaneously rearrange themselves to track the dogs, and from the fleas' point of view the dogs are essentially static at any given moment. This is the physical content of the **adiabatic decoupling** we are about to formalise.

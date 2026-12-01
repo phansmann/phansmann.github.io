@@ -35,11 +35,11 @@ The total potential is a sum over all pairs. For nearest neighbours the connecti
 
 $$
 \begin{align}
-V_{\text{nn}} \;=\; \sum_{\vb R}\;\frac{k_1}{2\,a^2}\sum_{\vb\Delta}\Bigl(\vb\Delta \cdot (\vb u_{\vb R + \vb\Delta} - \vb u_{\vb R})\Bigr)^2 , \tag{3.61}
+V_{\text{nn}} \;=\; \sum_{\vb R}\;\frac{k_1}{4\,a^2}\sum_{\vb\Delta}\Bigl(\vb\Delta \cdot (\vb u_{\vb R + \vb\Delta} - \vb u_{\vb R})\Bigr)^2 , \tag{3.61}
 \end{align}
 $$
 
-and analogously for $V_{\text{nnn}}$ with $k_1 \to k_2$, $a^2 \to 2a^2$, and $\vb\Delta \to \vb\Delta'$.
+and analogously for $V_{\text{nnn}}$ with $k_1 \to k_2$, $a^2 \to 2a^2$, and $\vb\Delta \to \vb\Delta'$. The prefactor is $k_1/4$ instead of $k_1/2$ because the double sum over $\vb R$ and $\vb\Delta$ counts every bond twice.
 
 ### Step 2: Force-constant matrix
 
