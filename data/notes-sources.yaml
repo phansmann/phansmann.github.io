@@ -19,3 +19,15 @@ qft:
       kind: "include"        # shows the course lessons 3.5.1 to 3.5.6 directly, updates itself
     - page: "/education/models-and-their-genealogy"
       kind: "condensed"      # rewritten summary of Chapter 2 and Sec. 1.6, update by hand
+ssth:
+  title: "Solid State Theory"
+  course: "/education/solid-state-theory"
+  commit: "60b7cdb"          # notes repository (SS2026/TVB), 2026-12-01 14:59
+  converted: "2026-12-01"
+  pdf: "notes.pdf (version of 1 December 2026, one commit earlier: only a figure size differs)"
+  chapters:
+    "Contents/Introduction.tex": "_index.md (Introduction)"
+    "Contents/Part1.tex": "01-crystal-lattices, 02-lattice-and-electron-dynamics"
+    "Contents/Part3.tex": "03-phonons"
+    "Contents/Part4.tex": "04-noninteracting-electrons"
+    "Contents/Part5.tex": "05-electron-electron-interaction"
