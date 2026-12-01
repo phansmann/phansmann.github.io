@@ -30,7 +30,7 @@
     <div class="pub-text">
     {{ if $href }}<a class="pub-title" href="{{ $href }}">{{ .title }}</a>{{ else }}<span class="pub-title">{{ .title }}</span>{{ end }}
     <div class="meta">
-      {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if in $a "Hansmann" }}<span class="me">{{ $a }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}
+      {{- delimit .authors ", " }}
     </div>
     <div class="pub-tags">
       {{- with .journal }}

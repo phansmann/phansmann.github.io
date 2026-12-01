@@ -231,8 +231,7 @@ ol.pubs li.has-fig { display: grid; grid-template-columns: 180px minmax(0, 1fr);
 .fig-credit { font: 12px/1.4 var(--sans); color: var(--muted); margin-top: 4px; }
 @media (max-width: 600px) { ol.pubs li.has-fig { grid-template-columns: 1fr; gap: 10px; } .pub-fig img { max-width: 360px; } }
 
-/* publication meta: authors quiet, your name in ink, journal badges coloured by publisher family */
-ol.pubs .meta .me { color: var(--ink); }
+/* publication meta: authors quiet, journal badges coloured by publisher family (no highlight of any author) */
 .pub-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; }
 .jr { --jc: #6b5b95; font: 600 12px/1.5 var(--sans); padding: 1px 9px; border-radius: 999px; white-space: nowrap; color: var(--jc);
       background: color-mix(in srgb, var(--jc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--jc) 32%, transparent); }
