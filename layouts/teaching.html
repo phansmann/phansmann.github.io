@@ -6,7 +6,7 @@
 {{- $courses := where .Sections "Layout" "course" }}
 {{ with $courses }}
 <section class="row">
-  <h2>FAU Courses</h2>
+  <h2>Full courses</h2>
   <p class="row-sub">Lecture courses at Friedrich-Alexander-Universität Erlangen-Nürnberg, with notes, study units and self-assessment.</p>
   <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
 </section>
@@ -14,7 +14,7 @@
 {{- $topics := where .Sections "Layout" "topic" }}
 {{ with $topics }}
 <section class="row">
-  <h2>Topics</h2>
+  <h2>Selected topics</h2>
   <p class="row-sub">Crash courses and notes on single subjects, independent of a lecture.</p>
   <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
 </section>

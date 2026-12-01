@@ -9,7 +9,7 @@
 <section class="themes">
 {{- $pubs := hugo.Data.publications }}
 {{- range .Params.themes }}
-  <article class="theme">
+  <article class="theme" id="{{ .title | urlize }}">
     {{- with resources.Get .art }}{{ with . | minify | fingerprint }}<img src="{{ .RelPermalink }}" alt="" width="480" height="300">{{ end }}{{ end }}
     <div class="theme-body">
       <h2>{{ .title }}</h2>
@@ -30,5 +30,12 @@
   </article>
 {{- end }}
 </section>
-<p class="research-more"><a href="{{ (site.GetPage "/publications").RelPermalink }}">All publications</a></p>
+<section class="research-pubs" id="publications">
+  <h2>Publications</h2>
+  <p class="pub-sources">Also on <a href="https://orcid.org/0000-0002-0330-7927">ORCID</a> and <a href="https://arxiv.org/a/hansmann_p_1">arXiv</a>.</p>
+  {{- $p := partial "pubs-split.html" . }}
+  {{- with $p.preprints }}<h3 class="pub-group">Preprints</h3>{{ partial "publist.html" (dict "items" .) }}{{ end }}
+  <h3 class="pub-group">Peer-reviewed articles</h3>
+  {{ partial "publist.html" (dict "items" $p.published "years" true) }}
+</section>
 {{ end }}

@@ -2,6 +2,8 @@
 title: "Research"
 description: "Where quantum chemistry meets correlated electrons in solids."
 layout: "research"
+# Publications moved here (lower half). The old address redirects to this page.
+aliases: ["/publications/"]
 lede: "The same many-body problem appears in a molecule, in a transition-metal ion inside its ligand cage, and in a crystal. We develop methods that carry from one to the other: from configuration interaction for molecules and clusters to dynamical mean-field theory for solids."
 themes:
   - title: "Dynamical mean-field theory and beyond"

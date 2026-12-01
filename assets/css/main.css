@@ -246,3 +246,23 @@ a.jr-link:hover { background: color-mix(in srgb, var(--jc) 22%, transparent); }
 [data-theme=light] .jr-iop { --jc: #2b7a4b; }  [data-theme=dark] .jr-iop { --jc: #7fd6a3; }
 [data-theme=light] .jr-arxiv { --jc: #b31b1b; } [data-theme=dark] .jr-arxiv { --jc: #ff8080; }
 [data-theme=light] .jr-other { --jc: #556070; } [data-theme=dark] .jr-other { --jc: #b3bccb; }
+
+/* home: tiles with a picture and a headline */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.tile { display: block; border-radius: 10px; overflow: hidden; background: var(--panel); border: 1px solid var(--rule); text-decoration: none; color: var(--ink); transition: transform .2s ease, border-color .2s ease; }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.tile-title { display: block; padding: 10px 14px 12px; font: 600 15px/1.35 var(--sans); }
+.tile:hover, .tile:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* banner pages: title and text in the reading column, banner as wide as the header */
+.page.page-head { padding-bottom: 0; }
+.page.page-head h1 { margin-bottom: 0; }
+.page-banner { margin: 28px 0 8px; }
+.page.page-after-banner { padding-top: 24px; }
+
+/* publications on the research page */
+.research-pubs { max-width: 880px; border-top: 1px solid var(--rule); margin-top: 48px; }
+.research-pubs h2 { margin-bottom: 6px; }
+.pub-sources { margin: 0 0 10px; color: var(--muted); font: 15px var(--sans); }
+h3.pub-group { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 30px 0 8px; }

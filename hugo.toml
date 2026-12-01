@@ -18,10 +18,6 @@ enableRobotsTXT = true
     pageRef = "/research"
     weight = 10
   [[menus.main]]
-    name = "Publications"
-    pageRef = "/publications"
-    weight = 20
-  [[menus.main]]
     name = "Software"
     pageRef = "/software"
     weight = 40

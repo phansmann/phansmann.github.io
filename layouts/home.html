@@ -8,17 +8,21 @@
 </div>
 
 {{ with site.GetPage "/research" }}
+{{- $research := . }}
 <section>
   <h2><span class="no">01</span><a href="{{ .RelPermalink }}">Research</a></h2>
-  <div class="cols">
-    {{ range .Params.themes }}<div><h3>{{ .title }}</h3><p>{{ .summary }}</p></div>{{ end }}
+  <div class="tiles">
+    {{- range .Params.themes }}
+    <a class="tile" href="{{ $research.RelPermalink }}#{{ .title | urlize }}">
+      {{- with resources.Get .art }}{{ with . | minify | fingerprint }}<img src="{{ .RelPermalink }}" alt="" width="480" height="300">{{ end }}{{ end }}
+      <span class="tile-title">{{ .title }}</span>
+    </a>
+    {{- end }}
   </div>
 </section>
-{{ end }}
 
-{{ with site.GetPage "/publications" }}
 <section>
-  <h2><span class="no">02</span><a href="{{ .RelPermalink }}">Selected publications</a></h2>
+  <h2><span class="no">02</span><a href="{{ .RelPermalink }}#publications">Selected publications</a></h2>
   {{ partial "publist.html" (dict "items" (first 3 (partial "pubs-split.html" .).published)) }}
 </section>
 {{ end }}
@@ -26,7 +30,10 @@
 {{ with site.GetPage "/education" }}
 <section>
   <h2><span class="no">03</span><a href="{{ .RelPermalink }}">Education</a></h2>
-  {{ partial "cards.html" .Pages }}
+  <div class="posters">
+    {{- range where .Sections "Layout" "course" }}{{ partial "poster.html" . }}{{ end }}
+    {{- range where .Sections "Layout" "topic" }}{{ partial "poster.html" . }}{{ end }}
+  </div>
 </section>
 {{ end }}
 {{ end }}
