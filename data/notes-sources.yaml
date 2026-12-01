@@ -5,9 +5,9 @@
 qft:
   title: "Quantum Field Theory in Condensed Matter"
   course: "/education/quantum-field-theory-in-condensed-matter"
-  commit: "aef5d6a"          # notes repository, 2026-12-01 14:56
+  commit: "05746d8"          # notes repository, 2026-12-01 23:17 (side remark on exchange statistics, Sec. 1.1)
   converted: "2026-12-01"
-  pdf: "notes.pdf (compiled from the same version)"
+  pdf: "notes.pdf is still the version aef5d6a: replace it with the Overleaf PDF of 05746d8"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Chapter1_SecondQuantization.tex": "01-second-quantization"
