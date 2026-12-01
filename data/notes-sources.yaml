@@ -7,7 +7,7 @@ qft:
   course: "/education/quantum-field-theory-in-condensed-matter"
   commit: "05746d8"          # notes repository, 2026-12-01 23:17 (side remark on exchange statistics, Sec. 1.1)
   converted: "2026-12-01"
-  pdf: "notes.pdf is still the version aef5d6a: replace it with the Overleaf PDF of 05746d8"
+  pdf: "notes.pdf compiled locally from 05746d8 (latexmk with biber, see tools/notes-update.md)"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Chapter1_SecondQuantization.tex": "01-second-quantization"
@@ -24,7 +24,7 @@ ssth:
   course: "/education/solid-state-theory"
   commit: "60b7cdb"          # notes repository (SS2026/TVB), 2026-12-01 14:59
   converted: "2026-12-01"
-  pdf: "notes.pdf (version of 1 December 2026, one commit earlier: only a figure size differs)"
+  pdf: "notes.pdf compiled locally from 60b7cdb (latexmk with biber, see tools/notes-update.md)"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Part1.tex": "01-crystal-lattices, 02-lattice-and-electron-dynamics"
