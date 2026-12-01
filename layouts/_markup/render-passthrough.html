@@ -11,7 +11,10 @@
       {{- $decl := strings.TrimSuffix `"` (strings.TrimPrefix `style="` .) }}
       {{- $cls := printf "ks%s" (substr (md5 $decl) 0 8) }}
       {{- $.Page.Store.SetInMap "katexStyles" $cls $decl }}
-      {{- $html = replace $html (printf `" %s` .) (printf ` %s"` $cls) }}
+      {{- /* append to an existing class attribute directly before the style (the usual case), otherwise
+           (for example svg elements with width/height before the style) add a class attribute */}}
+      {{- $esc := replaceRE `([.()+*?\[\]^$|{}\\])` `\$1` $decl }}
+      {{- $html = replaceRE (printf `(class="[^"]*)" style="%s"` $esc) (printf `$1 %s"` $cls) $html }}
       {{- $html = replace $html (printf ` %s` .) (printf ` class="%s"` $cls) }}
     {{- end }}
     {{- $html | safeHTML }}
