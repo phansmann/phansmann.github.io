@@ -170,6 +170,8 @@ fieldset.q legend .no { font: 13px var(--mono); color: var(--accent); margin-rig
 /* lecture-note elements */
 .katex { font-size: 1.1em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+/* Formulas wider than the column scroll sideways: keep that scroll bar thin and quiet. */
+.katex-display { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
 .lesson .katex-display > .katex { text-align: center; }
 .box { margin: 22px 0; padding: 14px 18px; border-radius: 6px; background: var(--panel); border: 1px solid var(--rule); }
 .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
@@ -201,6 +203,9 @@ details.reveal[open] summary { margin-bottom: 8px; }
 .katex-display > .katex > .katex-html:has(> .katex-tag) { display: flex; align-items: baseline; }
 .katex-display > .katex > .katex-html:has(> .katex-tag) > .katex-base:first-child { margin-left: auto; }
 .katex-display > .katex > .katex-html > .katex-tag { position: static !important; margin-left: auto; padding-left: 1.2em; flex: none; }
+/* KaTeX ends the number with a 2 px strut (a Safari workaround). Flush right it stuck out of the column
+   by 2 px and gave every numbered formula a scroll bar. The padding gives it room inside the column. */
+.katex-display > .katex > .katex-html > .katex-tag { padding-right: 2px; }
 .row-sub { margin: -8px 0 14px; color: var(--muted); font-size: 15px; }
 .badge-topic { background: #2a9d8f; }
 /* Question text as a normal block: a legend with tall formulas otherwise overlaps the card border. */
