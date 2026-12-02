@@ -12,7 +12,7 @@ weight: 30
 # Notes only so far, no study units yet. Compiled from the notes repository at the commit recorded in
 # data/notes-sources.yaml (cm). The PDF prints this address as its "latest version".
 ---
-These are the lecture notes of the course *Theoretical Physics 1: Classical Mechanics*, which I taught in the summer term 2021 at FAU. They are an English translation of my handwritten notes (in German), made with Claude, a language model by Anthropic. **The notes have not been fully checked: use them at your own risk.** Corrections are welcome by e-mail.
+These are the lecture notes of the course *Theoretical Physics 1: Classical Mechanics*, which I taught in the summer term 2021 at FAU. They are an English translation of my handwritten notes (in German), made with Claude (Opus 5.5). **The notes have not been fully checked: use them at your own risk.** Corrections are welcome by e-mail.
 
 ## Contents
 
