@@ -1,4 +1,4 @@
-baseURL = "https://phansmann.github.io/"
+baseURL = "https://hansmann-group.de/"
 locale = "en"
 title = "Hansmann Group"
 disableKinds = ["taxonomy", "term", "rss"]

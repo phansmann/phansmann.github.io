@@ -1,7 +1,9 @@
 # Group website
 
 Source of the Hansmann Group website, built with [Hugo](https://gohugo.io) and deployed to GitHub Pages at
-https://phansmann.github.io/. The university page keeps contact information and the team, and links here.
+https://hansmann-group.de/ (custom domain, registered at INWX, DNS and DNSSEC there). The old address
+https://phansmann.github.io/ redirects to it as long as the custom domain is set in the Pages settings.
+The university page keeps contact information and the team, and links here.
 
 ## Work on the site
 
