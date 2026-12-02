@@ -35,6 +35,6 @@ ssth:
 cm:
   title: "Theoretical Physics 1: Classical Mechanics"
   course: "/education/classical-mechanics"
-  commit: "4a8a4b8"          # notes repository (SS2021/latex_notes), 2026-12-02 (open notes removed, disclaimer page)
+  commit: "c78225b"          # notes repository (SS2021/latex_notes), 2026-12-02 (disclaimer names Claude (Opus 5.5))
   converted: "none (PDF only, no study units yet)"
-  pdf: "notes.pdf compiled locally from 4a8a4b8 (latexmk with biber, clean copy via git archive), 195 pages"
+  pdf: "notes.pdf compiled locally from c78225b (latexmk with biber, clean copy via git archive), 195 pages"
