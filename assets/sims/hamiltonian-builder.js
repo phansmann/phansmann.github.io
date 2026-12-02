@@ -222,19 +222,11 @@ window.Sims = window.Sims || {};
     });
     return out;
   }
-  // P as for makeModel. Returns { real, bloch, defs } (defs may be '') and a plain-text note.
+  // P as for makeModel. Returns { bloch, defs } (defs may be '') and a plain-text note.
   function hamiltonianTeX(M, P) {
     const g = geometry(M.lattice), ns = M.sites.length, dim = M.dim, names = M.sites.map(s => s.name);
     const shells = [...new Set(M.hoppings.map(h => h.shell))].sort((a, b) => a - b);
     const onsite = ns > 1 && P.delta !== 0;
-    const hop = '\\bigl(c^\\dagger_{i\\sigma} c^{\\vphantom\\dagger}_{j\\sigma} + \\text{h.c.}\\bigr)';
-    // real space
-    const terms = !shells.length ? [] : P.mode === 'shell'
-      ? [shells.length === 1 ? `t_{${shells[0]}} \\sum_{\\langle ij\\rangle_{${shells[0]}},\\,\\sigma} ${hop}`
-        : `\\sum_{s ${shells.every((x, n) => x === n + 1) ? '= 1}^{' + shells.length : '\\in \\{' + shells.join(', ') + '\\}}'}} t_s \\sum_{\\langle ij\\rangle_s,\\,\\sigma} ${hop}`]
-      : [`\\sum_{\\langle ij\\rangle,\\, d_{ij} \\le r_c} \\, \\sum_\\sigma t(d_{ij})\\, ${hop}`];
-    if (onsite) terms.push('\\sum_{i\\sigma} \\varepsilon_i\\, n_{i\\sigma}');
-    const real = 'H = ' + (terms.join(' + ') || '0');
     // Bloch form: one entry per pair alpha <= beta
     const per = dim === 3 ? 3 : 4, sym = s => `t_{${s}}`;
     const lists = {};
@@ -280,11 +272,11 @@ window.Sims = window.Sims || {};
       defs.push(`t_s &= V_{ss\\sigma}(d_1)\\,(d_1/d_s)^2, \\quad d_s/d_1 = ${ds.join(',\\ ')} \\quad (s = ${shells.length > 2 ? '1, \\dots, ' + shells.length : shells.join(', ')})`);
     }
     const nn = ['honeycomb', 'kagome'].includes(M.lattice);
-    const note = (P.mode === 'shell' ? '⟨ij⟩<sub>s</sub> runs over the pairs of s-th neighbours, ' : '⟨ij⟩ runs over the pairs of sites, ') +
-      'each pair once. ' + (nn ? 'Lengths in units of the nearest-neighbour distance d<sub>1</sub>.' : 'Lengths in units of the lattice constant a.') +
+    const note = (nn ? 'Lengths in units of the nearest-neighbour distance d<sub>1</sub>.' : 'Lengths in units of the lattice constant a.') +
+      (P.mode === 'shell' && shells.length ? ' t<sub>s</sub> is the hopping to the s-th neighbour shell.' : '') +
       (ns > 1 ? ' Bloch basis with the phases exp(ik·(R + r<sub>α</sub>)) of the site positions, so the entries depend on the bond vectors.' +
         (onsite ? ' Δ = ε<sub>A</sub> - ε<sub>B</sub> is set by the on-site slider.' : '') : '');
-    return { real, bloch, defs: defs.length ? '\\begin{aligned} ' + defs.join(' \\\\ ') + ' \\end{aligned}' : '', note };
+    return { bloch, defs: defs.length ? '\\begin{aligned} ' + defs.join(' \\\\ ') + ' \\end{aligned}' : '', note };
   }
 
   /* ---------------- eigenvalues of small Hermitian matrices ---------------- */
@@ -660,15 +652,16 @@ window.Sims = window.Sims || {};
     slider('kz', 'Fermi cut k<sub>z</sub> (2π/a)', 0, 1, 0.005, 3, () => S.kz, v => { S.kz = v; }, { what: FS, three: true });
     slider('sigma', 'DOS broadening σ', 0.01, 0.3, 0.005, 3, () => S.sigma, v => { S.sigma = v; }, { what: DOSF });
 
-    // the Hamiltonian of the current model, typeset with KaTeX (assets/js/katex.min.js)
-    const pH = el('div', 'hb-panel hb-ham', root);
+    // two rows sized to the window: Hamiltonian and lattice, then bands, density of states and Fermi surface
+    const grid = el('div', 'hb-grid', root);
+    // the Bloch Hamiltonian of the current model, typeset with KaTeX (assets/js/katex.min.js)
+    const pH = el('div', 'hb-panel hb-ham', grid);
     const hHead = el('div', 'hb-hhead', pH);
     el('h4', '', hHead, 'Hamiltonian');
     const copyBtn = el('button', 'pill hb-small', hHead, 'Copy LaTeX'); copyBtn.type = 'button';
-    const texR = el('div', 'hb-tex', pH), texK = el('div', 'hb-tex', pH), texD = el('div', 'hb-tex', pH);
-    const hNote = el('p', 'hb-hnote', pH);
-
-    const grid = el('div', 'hb-grid', root);
+    const hBody = el('div', 'hb-hbody', pH);
+    const texK = el('div', 'hb-tex', hBody), texD = el('div', 'hb-tex', hBody);
+    const hNote = el('p', 'hb-hnote', hBody);
     const pB = el('div', 'hb-panel hb-bands', grid);
     el('h4', '', pB, 'Band structure');
     const cvB = el('canvas', '', pB);
@@ -1054,8 +1047,8 @@ window.Sims = window.Sims || {};
       R.points = !nseg && touch.length > 0;
       if (!nseg) for (const k of touch) { const q = P(k[0], k[1]); ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, TAU); ctx.fill(); }
       ctx.font = '12px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-      if (flat.some((f, o) => f && Math.abs(G.bmin[o] - mu) < 1e-6 * scale)) ctx.fillText('μ lies in a flat band: partly filled everywhere', 8, H - 4);
-      else if (!nseg && touch.length) ctx.fillText('The Fermi surface shrinks to points where bands touch', 8, H - 4);
+      if (flat.some((f, o) => f && Math.abs(G.bmin[o] - mu) < 1e-6 * scale)) ctx.fillText('μ in a flat band: partly filled everywhere', 8, H - 4);
+      else if (!nseg && touch.length) ctx.fillText('Fermi surface shrinks to touching points', 8, H - 4);
       cvF.setAttribute('aria-label', `Fermi surface at energy ${fmt(mu, 3)} inside the ${M.dim === 3 ? 'cut of the ' : ''}first Brillouin zone.`);
     }
 
@@ -1085,7 +1078,7 @@ window.Sims = window.Sims || {};
         `% ${note}`,
         '% Convention: H = sum_ij t_ij c^dagger_i c_j, energies in units of |t_1|.',
       ];
-      const blocks = [T.real, T.bloch, T.defs].filter(Boolean).map(b => '\\[\n  ' + b.replace(/ \\\\ /g, ' \\\\\n  ') + '\n\\]');
+      const blocks = [T.bloch, T.defs].filter(Boolean).map(b => '\\[\n  ' + b.replace(/ \\\\ /g, ' \\\\\n  ') + '\n\\]');
       return '% Needs \\usepackage{amsmath}.\n' + head.join('\n') + '\n' + blocks.join('\n') + '\n';
     }
     function flash(btn, text) {
@@ -1099,11 +1092,11 @@ window.Sims = window.Sims || {};
     });
     function drawHam() {
       if (!window.katex) { pH.hidden = true; return; }
-      const T = hamiltonianTeX(R.model, S), key = [T.real, T.bloch, T.defs, T.note].join('\n');
+      const T = hamiltonianTeX(R.model, S), key = [T.bloch, T.defs, T.note].join('\n');
       hamT = T;
       if (key === hamKey) return;
       hamKey = key;
-      typeset(texR, T.real); typeset(texK, T.bloch); typeset(texD, T.defs);
+      typeset(texK, T.bloch); typeset(texD, T.defs);
       hNote.innerHTML = T.note;
     }
 
@@ -1127,6 +1120,7 @@ window.Sims = window.Sims || {};
       }
       SL.kz.inp.max = g.kzMax || 1;
       hL.textContent = ['Chain and hoppings out of one site', 'Lattice and hoppings out of the dashed cell', 'Lattice and hoppings out of one site'][g.dim - 1];
+      fit();
       request(MODEL | FS | DOSF, true);
     }
 
@@ -1161,8 +1155,21 @@ window.Sims = window.Sims || {};
     colours();
     refresh();
     document.addEventListener('themechange', () => { colours(); if (R.model) drawAll(); });
-    let rw = 0;
-    new ResizeObserver(() => { if (root.clientWidth !== rw) { rw = root.clientWidth; if (R.model) drawAll(); } }).observe(root);
+    // Fit both rows of panels into the window below the controls (wide layout only, see the CSS),
+    // and redraw when the panels change size.
+    function fit() {
+      const above = ctl.getBoundingClientRect().bottom - top.getBoundingClientRect().top;
+      const h = Math.max(220, Math.min(400, Math.floor((window.innerHeight - above - 40) / 2)));
+      grid.style.setProperty('--hb-row', h + 'px');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    let rw = 0, rh = 0;
+    new ResizeObserver(() => {
+      if (grid.clientWidth === rw && grid.clientHeight === rh) return;
+      rw = grid.clientWidth; rh = grid.clientHeight;
+      if (R.model) drawAll();
+    }).observe(grid);
   };
   window.Sims[NAME].core = Core;
 })();
