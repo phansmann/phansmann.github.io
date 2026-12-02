@@ -665,7 +665,6 @@ window.Sims = window.Sims || {};
     const hHead = el('div', 'hb-hhead', pH);
     el('h4', '', hHead, 'Hamiltonian');
     const copyBtn = el('button', 'pill hb-small', hHead, 'Copy LaTeX'); copyBtn.type = 'button';
-    const dlBtn = el('button', 'pill hb-small', hHead, 'Download .tex'); dlBtn.type = 'button';
     const texR = el('div', 'hb-tex', pH), texK = el('div', 'hb-tex', pH), texD = el('div', 'hb-tex', pH);
     const hNote = el('p', 'hb-hnote', pH);
 
@@ -1073,8 +1072,8 @@ window.Sims = window.Sims || {};
       for (const c of KX) node.querySelectorAll('.' + c).forEach(e => e.classList.replace(c, 'katex-' + c));
     }
     let hamKey = '', hamT = null;
-    // LaTeX source of the panel (needs amsmath), with the settings as comments. full: a complete document.
-    function texSource(full) {
+    // LaTeX source of the panel (needs amsmath), with the settings as comments
+    function texSource() {
       const T = hamT, g = geo(), L = LAT[S.lat], f = x => fmt(x, 2);
       const par = S.mode === 'shell'
         ? `neighbour shells, t_1 = ${f(S.t[0])}, t_2 = ${f(S.t[1])}, t_3 = ${f(S.t[2])}`
@@ -1087,26 +1086,17 @@ window.Sims = window.Sims || {};
         '% Convention: H = sum_ij t_ij c^dagger_i c_j, energies in units of |t_1|.',
       ];
       const blocks = [T.real, T.bloch, T.defs].filter(Boolean).map(b => '\\[\n  ' + b.replace(/ \\\\ /g, ' \\\\\n  ') + '\n\\]');
-      const body = head.join('\n') + '\n' + blocks.join('\n') + '\n';
-      return full ? '\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n' + body + '\\end{document}\n' : '% Needs \\usepackage{amsmath}.\n' + body;
+      return '% Needs \\usepackage{amsmath}.\n' + head.join('\n') + '\n' + blocks.join('\n') + '\n';
     }
     function flash(btn, text) {
       const old = btn.dataset.label || (btn.dataset.label = btn.textContent);
       btn.textContent = text; clearTimeout(btn.timer); btn.timer = setTimeout(() => { btn.textContent = old; }, 1500);
     }
-    function download() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([texSource(true)], { type: 'application/x-tex' }));
-      a.download = `hamiltonian-${S.lat}.tex`;
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
     copyBtn.addEventListener('click', () => {
       if (!hamT) return;
-      if (!navigator.clipboard) { download(); return; }      // no clipboard outside secure contexts
-      navigator.clipboard.writeText(texSource(false)).then(() => flash(copyBtn, 'Copied'), () => flash(copyBtn, 'Copy failed'));
+      if (!navigator.clipboard) { flash(copyBtn, 'Copy failed'); return; }      // no clipboard outside secure (https) pages
+      navigator.clipboard.writeText(texSource()).then(() => flash(copyBtn, 'Copied'), () => flash(copyBtn, 'Copy failed'));
     });
-    dlBtn.addEventListener('click', () => { if (hamT) download(); });
     function drawHam() {
       if (!window.katex) { pH.hidden = true; return; }
       const T = hamiltonianTeX(R.model, S), key = [T.real, T.bloch, T.defs, T.note].join('\n');
