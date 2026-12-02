@@ -645,23 +645,23 @@ window.Sims = window.Sims || {};
     slider('t1', 't<sub>1</sub> first shell', -2, 2, 0.01, 2, () => S.t[0], v => { S.t[0] = v; }, { mode: 'shell', shell: 1 });
     slider('t2', 't<sub>2</sub> second shell', -2, 2, 0.01, 2, () => S.t[1], v => { S.t[1] = v; }, { mode: 'shell', shell: 2 });
     slider('t3', 't<sub>3</sub> third shell', -2, 2, 0.01, 2, () => S.t[2], v => { S.t[2] = v; }, { mode: 'shell', shell: 3 });
-    slider('V1', 'V<sub>ssσ</sub>(d<sub>1</sub>), scaled as (d<sub>1</sub>/d)<sup>2</sup>', -2, 2, 0.01, 2, () => S.V1, v => { S.V1 = v; }, { mode: 'sk', shell: 1 });
-    slider('rc', 'cutoff distance r<sub>c</sub>/d<sub>1</sub>', 1, 2.5, 0.01, 2, () => S.rc, v => { S.rc = v; }, { mode: 'sk' });
+    slider('V1', 'V<sub>ssσ</sub>(d<sub>1</sub>)', -2, 2, 0.01, 2, () => S.V1, v => { S.V1 = v; }, { mode: 'sk', shell: 1 });
+    slider('rc', 'cutoff r<sub>c</sub>/d<sub>1</sub>', 1, 2.5, 0.01, 2, () => S.rc, v => { S.rc = v; }, { mode: 'sk' });
     slider('delta', 'on-site ε<sub>A</sub> - ε<sub>B</sub>', 0, 4, 0.01, 2, () => S.delta, v => { S.delta = v; }, { multi: true });
-    slider('fill', 'filling n (electrons per site)', 0, 2, 0.005, 3, () => S.fill, v => { S.fill = v; }, { what: MU, snap: v => snapFill(v) });
+    slider('fill', 'filling n per site', 0, 2, 0.005, 3, () => S.fill, v => { S.fill = v; }, { what: MU, snap: v => snapFill(v) });
     slider('kz', 'Fermi cut k<sub>z</sub> (2π/a)', 0, 1, 0.005, 3, () => S.kz, v => { S.kz = v; }, { what: FS, three: true });
-    slider('sigma', 'DOS broadening σ', 0.01, 0.3, 0.005, 3, () => S.sigma, v => { S.sigma = v; }, { what: DOSF });
 
     // two rows sized to the window: Hamiltonian and lattice, then bands, density of states and Fermi surface
     const grid = el('div', 'hb-grid', root);
     // the Bloch Hamiltonian of the current model, typeset with KaTeX (assets/js/katex.min.js)
     const pH = el('div', 'hb-panel hb-ham', grid);
     const hHead = el('div', 'hb-hhead', pH);
-    el('h4', '', hHead, 'Hamiltonian');
+    el('h4', '', hHead, 'Dispersion');
     const copyBtn = el('button', 'pill hb-small', hHead, 'Copy LaTeX'); copyBtn.type = 'button';
+    // the formulas sit in the middle of the free space, the note at the foot of the panel
     const hBody = el('div', 'hb-hbody', pH);
     const texK = el('div', 'hb-tex', hBody), texD = el('div', 'hb-tex', hBody);
-    const hNote = el('p', 'hb-hnote', hBody);
+    const hNote = el('p', 'hb-hnote', pH);
     const pB = el('div', 'hb-panel hb-bands', grid);
     el('h4', '', pB, 'Band structure');
     const cvB = el('canvas', '', pB);
@@ -1106,7 +1106,7 @@ window.Sims = window.Sims || {};
       const D = R.dos, M = R.model, fr = fraction();
       const state = fr <= 0 ? 'empty bands' : fr >= 1 ? 'full bands' : R.gap ? `band insulator, gap ${fmt(R.gap, 3)}` : R.points ? 'semimetal, bands touch at μ' : `metal, N(μ) = ${fmt(dosAt(D, R.mu), 3)} per spin and cell`;
       read.textContent = `μ = ${fmt(R.mu, 3)}  ·  ${state}  ·  ∫N(E)dE = ${fmt(D.total, 3)} for ${M.norb} band${M.norb > 1 ? 's' : ''}  ·  k grid ${R.spec.N}${['', '', '²', '³'][M.dim]}${R.fine ? '' : ' (preview)'}` +
-        (R.sigma > S.sigma + 1e-9 ? `  ·  σ raised to ${fmt(R.sigma, 3)} for this grid` : '');
+        `  ·  DOS broadening σ = ${fmt(R.sigma, 3)}`;
     }
 
     function refresh() {
