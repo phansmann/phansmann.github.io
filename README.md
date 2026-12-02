@@ -20,11 +20,16 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   - `publications/`: the list comes from `data/publications.yaml`.
   - `education/`: FAU courses and topics (see below). The old addresses `/teaching/...`, printed in the
     lecture notes PDFs, are kept as redirects (`aliases` in the front matter). Never remove them.
+  - `playground/`: three sections shown as posters (`layout: "playground"`): Atoms and Molecules
+    (placeholders), Lattices (the Hamiltonian builder, with the Slater-Koster page below it).
   - `software/`, `positions/`, `contact/`: short pages with a banner (`banner:` in the front matter).
   - `impressum.md`, `privacy.md`: legal pages (German binding, English translation).
 - `data/`
   - `publications.yaml`: generated. Update with `python3 tools/orcid_import.py` (merges ORCID and arXiv,
-    prints a report to review), then commit. Fix errors at the source (orcid.org, arxiv.org).
+    prints a report to review), then commit. Fix errors at the source (orcid.org, arxiv.org). If the arXiv
+    interface refuses the request (HTTP 403), do not run the import with ORCID alone: it would drop the
+    arXiv-only works and journal references. Add the new entry by hand in the importer's format instead,
+    and run the full import later.
   - `journals.yaml`: display names and colour families of the journal badges.
   - `pubtitles.yaml`: corrected titles (chemical formulas with subscripts, garbled ORCID titles). The importer
     applies them after every import, so add a correction there rather than in `publications.yaml`.
@@ -57,6 +62,12 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
 
 - `assets/sims/<name>.js` registers `window.Sims["<name>"]`, optional `<name>.css` (scoped) and
   `<name>-data.js` (precomputed data). Colours come from the CSS variables and follow the theme.
+- Formulas typeset in the browser (the Hamiltonian panel of the builder): `assets/js/katex.min.js`
+  (KaTeX 0.16.47, unmodified), loaded only for the simulations listed in `$katexSims` in
+  `layouts/_partials/scripts.html`. Use `katex.render` (builds DOM nodes, allowed by the Content Security
+  Policy), never `renderToString` with `innerHTML` (inline style attributes, blocked), and rename the
+  classes that `assets/css/katex.min.css` prefixes with `katex-` (see `typeset` in `hamiltonian-builder.js`).
+- `tools/figures/playground/posters.py`: the three Playground posters (standard library only).
 - `tools/hydrogen.py`: data of the home-page animation (H2 with PySCF, DMFT with iterated perturbation
   theory): `uv run -p 3.12 --with 'pyscf==2.8.0' --with scipy python tools/hydrogen.py`.
 - `tools/spincharge.py`: spin-charge separation in the t-J chain (QFT course, Sec. 2.4.2).
