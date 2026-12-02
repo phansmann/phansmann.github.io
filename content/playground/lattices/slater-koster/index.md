@@ -2,6 +2,8 @@
 title: "Slater-Koster tables and distance laws"
 description: "How tight-binding hoppings between orbitals on two atoms follow from a few bond integrals, and how these integrals depend on the distance."
 area: "Playground background"
+# The page lived at /playground/slater-koster/ before the Playground got its sections.
+aliases: ["/playground/slater-koster/"]
 math: true
 build:
   list: never
@@ -40,7 +42,7 @@ with dimensionless constants $\eta_{ll'm}$ fitted once for a whole class of mate
 
 ## What the Hamiltonian builder uses
 
-The [builder](/playground/) has one $s$ orbital per site, so only $V_{ss\sigma}$ enters. In the mode "Slater-Koster distance law", every neighbour within the cutoff $r_c$ gets the hopping
+The [builder](/playground/lattices/) has one $s$ orbital per site, so only $V_{ss\sigma}$ enters. In the mode "Slater-Koster distance law", every neighbour within the cutoff $r_c$ gets the hopping
 
 $$
 t(d) = V_{ss\sigma}(d_1)\left(\frac{d_1}{d}\right)^2 ,

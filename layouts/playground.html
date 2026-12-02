@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="page teaching">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{- with .Sections }}
+<section class="row">
+  <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+{{ end }}

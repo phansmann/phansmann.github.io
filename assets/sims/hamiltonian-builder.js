@@ -465,7 +465,7 @@ window.Sims = window.Sims || {};
       return b;
     });
     // explanation of Slater-Koster tables and the distance law, next to the mode buttons
-    const skInfo = el('a', 'hb-info', segH); skInfo.href = '/playground/slater-koster/';
+    const skInfo = el('a', 'hb-info', segH); skInfo.href = '/playground/lattices/slater-koster/';
     skInfo.textContent = 'What is the Slater-Koster table?';
     const resetBtn = el('button', 'pill hb-reset', segH, 'Reset'); resetBtn.type = 'button';
     resetBtn.addEventListener('click', () => { Object.assign(S, { t: [-1, 0, 0], V1: -1, rc: 1.5, delta: 0, fill: 1, kz: 0, sigma: SIGMA0[LAT[S.lat].dim] }); refresh(); });

@@ -7,6 +7,7 @@
 <article class="page page-after-banner">
 {{- else }}
 <article class="page">
+  {{- with .Params.area }}<div class="kicker"><a href="{{ $.Parent.RelPermalink }}">{{ . }}</a></div>{{ end }}
   <h1>{{ .Title }}</h1>
 {{- end }}
   {{ .Content }}
