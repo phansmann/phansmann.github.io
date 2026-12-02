@@ -14,6 +14,7 @@
 {{- end }}
 {{- /* KaTeX styles and fonts (self-hosted) only on pages with formulas. */}}
 {{- if or .Params.math (eq .Layout "quiz") (in .RawContent "$") (in .RawContent "\\(") (in .RawContent "\\[") }}
+{{- $.Store.Set "katexCSS" true }}
 {{- with resources.Get "css/katex.min.css" | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{- end }}

@@ -1,6 +1,11 @@
 {{- /* Site UI on every page. Simulation code only on pages that embed a simulation. */}}
 {{- $js := slice (resources.Get "js/ui.js") }}
+{{- /* Simulations that typeset formulas in the browser need KaTeX before their own script. */}}
+{{- $katexSims := slice "hamiltonian-builder" }}
+{{- $katexJS := false }}
 {{- with .Store.Get "sims" }}
+  {{- range $name, $_ := . }}{{ if in $katexSims $name }}{{ $katexJS = true }}{{ end }}{{ end }}
+  {{- if $katexJS }}{{ $js = $js | append (resources.Get "js/katex.min.js") }}{{ end }}
   {{- range $name, $_ := . }}
     {{- with resources.Get (printf "sims/%s-data.js" $name) }}{{ $js = $js | append . }}{{ end }}
     {{- with resources.Get (printf "sims/%s.js" $name) }}{{ $js = $js | append . }}{{ else }}{{ errorf "Unknown simulation %q" $name }}{{ end }}
@@ -20,6 +25,10 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
 {{- end }}
+{{- /* KaTeX styles for browser-typeset formulas, unless the head has loaded them already. */}}
+{{- if and $katexJS (not (.Store.Get "katexCSS")) }}{{ with resources.Get "css/katex.min.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}{{ end }}
 {{- /* Widget styles: assets/sims/<name>.css, if present. */}}
 {{- with .Store.Get "sims" }}{{ range $name, $_ := . }}{{ with resources.Get (printf "sims/%s.css" $name) }}{{ with . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

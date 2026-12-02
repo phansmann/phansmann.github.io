@@ -129,6 +129,164 @@ window.Sims = window.Sims || {};
     return { lattice: name, dim: g.dim, a: g.a, b: g.b, sites, norb, hoppings, interactions: [] };
   }
 
+  /* ---------------- the Hamiltonian as LaTeX ---------------- */
+  // Real-space form and Bloch form of the current model, generated from its hopping list.
+  // The Bloch form uses the bond vectors delta = R + r_j - r_i, i.e. the basis exp(ik.(R + r_alpha)). Its
+  // matrix is unitarily equivalent to the periodic-gauge matrix of blochKernel, with the same eigenvalues.
+  // Lattice coordinates are multiples of 1/2 and sqrt(3)/2, so the coefficients print exactly.
+  function sqrtTeX(r2) {         // sqrt of a positive rational, such as (d_s / d_1)^2
+    const rt = n => {            // sqrt(n) as k sqrt(m) with m square-free
+      let k = 1, m = n;
+      for (let f = 2; f * f <= m; f++) while (m % (f * f) === 0) { m /= f * f; k *= f; }
+      return m === 1 ? String(k) : `${k === 1 ? '' : k}\\sqrt{${m}}`;
+    };
+    for (let q = 1; q <= 12; q++) {
+      const p = Math.round(r2 * q);
+      if (Math.abs(r2 * q - p) < 1e-6) return q === 1 ? rt(p) : `\\tfrac{${rt(p)}}{${rt(q)}}`;
+    }
+    return Math.sqrt(r2).toFixed(3);
+  }
+  const KS = ['k_x', 'k_y', 'k_z'];
+  // k.v as { num, half, n, bare }: the product is num/2 if half, else num. num has integer or
+  // integer-times-sqrt3 coefficients, n terms. bare: a single term without a coefficient.
+  function kdotTeX(v, dim) {
+    const comps = [];
+    for (let c = 0; c < dim; c++) if (Math.abs(v[c]) > 1e-9) comps.push([c, v[c]]);
+    const form = x => {          // x = p/2 or q sqrt3/2 with integer p or q
+      const p = Math.round(2 * x), q = Math.round(2 * x / S3);
+      return Math.abs(2 * x - p) < 1e-9 ? { k: p, r: '' } : Math.abs(2 * x / S3 - q) < 1e-9 ? { k: q, r: '\\sqrt3' } : null;
+    };
+    const fs = comps.map(([, x]) => form(x));
+    const ok = fs.every(f => f), half = ok && fs.some(f => f.k % 2);
+    let num = '';
+    comps.forEach(([c, x], m) => {
+      let co;
+      if (!ok) co = Math.abs(x).toFixed(3);
+      else { const k = Math.abs(half ? fs[m].k : fs[m].k / 2); co = (k === 1 && fs[m].r ? '' : k === 1 ? '' : String(k)) + fs[m].r; }
+      num += (x < 0 ? '-' : m ? '+' : '') + co + KS[c];
+    });
+    return { num, half, n: comps.length, single: comps.length === 1 && !half };
+  }
+  const flipPos = v => (v.find(x => Math.abs(x) > 1e-9) < 0 ? scl(v, -1) : v);
+  function cosTeX(v, dim) {       // cos is even: flip v so that the first coefficient is positive
+    const k = kdotTeX(flipPos(v), dim);
+    return k.half ? `\\cos\\frac{${k.num}}{2}` : k.single ? `\\cos ${k.num}` : `\\cos(${k.num})`;
+  }
+  function expTeX(v, dim) {
+    const f = flipPos(v), sg = f === v ? '' : '-', k = kdotTeX(f, dim);
+    if (k.half) return `e^{${sg}i${k.n > 1 ? '(' + k.num + ')' : k.num}/2}`;
+    if (k.single) { const [, co, kc] = k.num.match(/^(.*)(k_.)$/); return `e^{${sg}${co}i${kc}}`; }
+    return `e^{${sg}i(${k.num})}`;
+  }
+  // Canonical order of the bond vectors in a sum: fewer components first, then by axes, then + before -.
+  function bondKey(v, dim) {
+    const f = flipPos(v), axes = [], neg = [];
+    for (let c = 0; c < dim; c++) if (Math.abs(f[c]) > 1e-9) { axes.push(c); if (f[c] < 0) neg.push(c); }
+    return [axes.length, ...axes, 9, neg.length, ...neg, 9, ...f.map(x => -Math.abs(x))];
+  }
+  const cmpKey = (a, b) => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i]; return a.length - b.length; };
+
+  // One matrix element as a list of groups { head, atoms, close }, one group per shell.
+  function entryGroups(list, dim, sym) {
+    const byShell = new Map();
+    for (const x of list) { if (!byShell.has(x.shell)) byShell.set(x.shell, []); byShell.get(x.shell).push(x.v); }
+    const groups = [];
+    for (const s of [...byShell.keys()].sort((a, b) => a - b)) {
+      const vs = byShell.get(s).sort((a, b) => cmpKey(bondKey(a, dim), bondKey(b, dim))), used = new Array(vs.length).fill(false), cos = [], exps = [];
+      vs.forEach((v, a) => {
+        if (used[a]) return;
+        used[a] = true;
+        const b = vs.findIndex((w, c) => !used[c] && norm(add(v, w)) < 1e-9);
+        if (b >= 0) { used[b] = true; cos.push(cosTeX(v, dim)); } else exps.push(expTeX(v, dim));
+      });
+      const c = sym(s), [L, Rb] = cos.some(x => x.includes('\\frac')) ? ['\\Bigl[', '\\Bigr]'] : ['\\bigl[', '\\bigr]'];
+      if (!exps.length) groups.push(cos.length === 1 ? { head: `2${c}`, atoms: cos, close: '' } : { head: `2${c}${L}`, atoms: cos, close: Rb });
+      else {
+        const atoms = [...exps, ...cos.map(x => '2' + x)];
+        groups.push(atoms.length === 1 ? { head: c + '\\,', atoms, close: '' } : { head: `${c}${L}`, atoms, close: Rb });
+      }
+    }
+    return groups;
+  }
+  // Join groups with a line break after every `per` terms. Continuation lines start with the operator.
+  function joinGroups(groups, per) {
+    let out = '', cnt = 0;
+    groups.forEach((g, gi) => {
+      if (gi) { if (cnt && cnt + g.atoms.length > per) { out += ' \\\\ &\\quad '; cnt = 0; } out += ' + '; }
+      out += g.head;
+      g.atoms.forEach((a, ai) => {
+        if (ai) { if (cnt >= per) { out += ' \\\\ &\\qquad '; cnt = 0; } out += ' + '; }
+        out += a; cnt++;
+      });
+      out += g.close;
+    });
+    return out;
+  }
+  // P as for makeModel. Returns { real, bloch, defs } (defs may be '') and a plain-text note.
+  function hamiltonianTeX(M, P) {
+    const g = geometry(M.lattice), ns = M.sites.length, dim = M.dim, names = M.sites.map(s => s.name);
+    const shells = [...new Set(M.hoppings.map(h => h.shell))].sort((a, b) => a - b);
+    const onsite = ns > 1 && P.delta !== 0;
+    const hop = '\\bigl(c^\\dagger_{i\\sigma} c^{\\vphantom\\dagger}_{j\\sigma} + \\text{h.c.}\\bigr)';
+    // real space
+    const terms = !shells.length ? [] : P.mode === 'shell'
+      ? [shells.length === 1 ? `t_{${shells[0]}} \\sum_{\\langle ij\\rangle_{${shells[0]}},\\,\\sigma} ${hop}`
+        : `\\sum_{s ${shells.every((x, n) => x === n + 1) ? '= 1}^{' + shells.length : '\\in \\{' + shells.join(', ') + '\\}}'}} t_s \\sum_{\\langle ij\\rangle_s,\\,\\sigma} ${hop}`]
+      : [`\\sum_{\\langle ij\\rangle,\\, d_{ij} \\le r_c} \\, \\sum_\\sigma t(d_{ij})\\, ${hop}`];
+    if (onsite) terms.push('\\sum_{i\\sigma} \\varepsilon_i\\, n_{i\\sigma}');
+    const real = 'H = ' + (terms.join(' + ') || '0');
+    // Bloch form: one entry per pair alpha <= beta
+    const per = dim === 3 ? 3 : 4, sym = s => `t_{${s}}`;
+    const lists = {};
+    for (const h of M.hoppings) {
+      if (h.i > h.j) continue;
+      const v = sub(add(latVec(M.a, h.R), M.sites[h.j].pos), M.sites[h.i].pos);
+      (lists[h.i + ',' + h.j] = lists[h.i + ',' + h.j] || []).push({ shell: h.shell, v });
+    }
+    const defs = [];
+    let bloch;
+    if (ns === 1) {
+      const gr = entryGroups(lists['0,0'] || [], dim, sym);
+      bloch = '\\begin{aligned} \\varepsilon(\\mathbf k) &= ' + (gr.length ? joinGroups(gr, per) : '0') + ' \\end{aligned}';
+    } else {
+      const hname = (a, b) => `h_{${names[a]}${names[b]}}`, cell = [], diag = [];
+      for (let a = 0; a < ns; a++) {
+        const row = [];
+        for (let b = 0; b < ns; b++) {
+          const lo = Math.min(a, b), hi = Math.max(a, b), gr = entryGroups(lists[lo + ',' + hi] || [], dim, sym);
+          if (a === b) {
+            const parts = [];
+            if (onsite) parts.push(`\\varepsilon_${names[a]}`);
+            if (gr.length) parts.push(hname(a, a));
+            row.push(parts.join(' + ') || '0');
+            if (gr.length) {
+              const rhs = joinGroups(gr, per), same = diag.find(d => d.rhs === rhs);
+              if (same) same.lhs.push(hname(a, a)); else diag.push({ lhs: [hname(a, a)], rhs });
+            }
+          } else {
+            row.push(gr.length ? hname(lo, hi) + (a > b ? '^*' : '') : '0');
+            if (gr.length && a < b) defs.push(`${hname(a, b)}(\\mathbf k) &= ${joinGroups(gr, per)}`);
+          }
+        }
+        cell.push(row.join(' & '));
+      }
+      bloch = 'H(\\mathbf k) = \\begin{pmatrix} ' + cell.join(' \\\\ ') + ' \\end{pmatrix}';
+      // diagonal entries first (equal ones on one line), then the rest in the order of the matrix
+      defs.unshift(...diag.map(d => `${d.lhs.map(x => x + '(\\mathbf k)').join(' = ')} &= ${d.rhs}`));
+      if (onsite) defs.push(ns === 2 ? '\\varepsilon_A &= -\\varepsilon_B = \\Delta/2' : '\\varepsilon_A &= \\Delta/2, \\quad \\varepsilon_B = \\varepsilon_C = -\\Delta/2');
+    }
+    if (P.mode === 'sk' && shells.length) {
+      const ds = shells.map(s => sqrtTeX((g.shellD[s - 1] / g.d1) ** 2));
+      defs.push(`t_s &= V_{ss\\sigma}(d_1)\\,(d_1/d_s)^2, \\quad d_s/d_1 = ${ds.join(',\\ ')} \\quad (s = ${shells.length > 2 ? '1, \\dots, ' + shells.length : shells.join(', ')})`);
+    }
+    const nn = ['honeycomb', 'kagome'].includes(M.lattice);
+    const note = (P.mode === 'shell' ? '⟨ij⟩<sub>s</sub> runs over the pairs of s-th neighbours, ' : '⟨ij⟩ runs over the pairs of sites, ') +
+      'each pair once. ' + (nn ? 'Lengths in units of the nearest-neighbour distance d<sub>1</sub>.' : 'Lengths in units of the lattice constant a.') +
+      (ns > 1 ? ' Bloch basis with the phases exp(ik·(R + r<sub>α</sub>)) of the site positions, so the entries depend on the bond vectors.' +
+        (onsite ? ' Δ = ε<sub>A</sub> - ε<sub>B</sub> is set by the on-site slider.' : '') : '');
+    return { real, bloch, defs: defs.length ? '\\begin{aligned} ' + defs.join(' \\\\ ') + ' \\end{aligned}' : '', note };
+  }
+
   /* ---------------- eigenvalues of small Hermitian matrices ---------------- */
   function eig2(Hr, Hi, ev) {
     const m = 0.5 * (Hr[0] + Hr[3]), h = 0.5 * (Hr[0] - Hr[3]);
@@ -369,7 +527,7 @@ window.Sims = window.Sims || {};
     }
   }
 
-  const Core = { LAT, geometry, makeModel, blochKernel, pathBands, spectrum, dos, dosAt, chemicalPotential, fractionBelow, bzCut, fsGrid, contour, reciprocal };
+  const Core = { LAT, geometry, makeModel, hamiltonianTeX, blochKernel, pathBands, spectrum, dos, dosAt, chemicalPotential, fractionBelow, bzCut, fsGrid, contour, reciprocal };
 
   /* ======================================================================================== */
   /* ---------------- the widget ---------------- */
@@ -501,6 +659,12 @@ window.Sims = window.Sims || {};
     slider('fill', 'filling n (electrons per site)', 0, 2, 0.005, 3, () => S.fill, v => { S.fill = v; }, { what: MU, snap: v => snapFill(v) });
     slider('kz', 'Fermi cut k<sub>z</sub> (2π/a)', 0, 1, 0.005, 3, () => S.kz, v => { S.kz = v; }, { what: FS, three: true });
     slider('sigma', 'DOS broadening σ', 0.01, 0.3, 0.005, 3, () => S.sigma, v => { S.sigma = v; }, { what: DOSF });
+
+    // the Hamiltonian of the current model, typeset with KaTeX (assets/js/katex.min.js)
+    const pH = el('div', 'hb-panel hb-ham', root);
+    el('h4', '', pH, 'Hamiltonian');
+    const texR = el('div', 'hb-tex', pH), texK = el('div', 'hb-tex', pH), texD = el('div', 'hb-tex', pH);
+    const hNote = el('p', 'hb-hnote', pH);
 
     const grid = el('div', 'hb-grid', root);
     const pB = el('div', 'hb-panel hb-bands', grid);
@@ -893,9 +1057,31 @@ window.Sims = window.Sims || {};
       cvF.setAttribute('aria-label', `Fermi surface at energy ${fmt(mu, 3)} inside the ${M.dim === 3 ? 'cut of the ' : ''}first Brillouin zone.`);
     }
 
+    // KaTeX output with the class names of assets/css/katex.min.css, which prefixes these with katex-
+    // to match the server-side formulas of Hugo (transform.ToMath)
+    const KX = ['accent', 'base', 'fix', 'hdashline', 'hline', 'inner', 'sizing', 'stretchy', 'strut', 'tag', 'thinbox'];
+    function typeset(node, tex) {
+      node.textContent = '';
+      node.hidden = !tex;
+      if (!tex) return;
+      // katex.render builds DOM nodes and sets styles through the style object, which the page's
+      // Content Security Policy allows (renderToString with innerHTML would need inline style attributes)
+      window.katex.render(tex, node, { displayMode: true, throwOnError: false });
+      for (const c of KX) node.querySelectorAll('.' + c).forEach(e => e.classList.replace(c, 'katex-' + c));
+    }
+    let hamKey = '';
+    function drawHam() {
+      if (!window.katex) { pH.hidden = true; return; }
+      const T = hamiltonianTeX(R.model, S), key = [T.real, T.bloch, T.defs, T.note].join('\n');
+      if (key === hamKey) return;
+      hamKey = key;
+      typeset(texR, T.real); typeset(texK, T.bloch); typeset(texD, T.defs);
+      hNote.innerHTML = T.note;
+    }
+
     function drawAll() {
       for (const c of Object.values(SL)) c.show();
-      drawBands(); drawDOS(); drawLattice(); drawFS(); updateLegend();
+      drawHam(); drawBands(); drawDOS(); drawLattice(); drawFS(); updateLegend();
       const D = R.dos, M = R.model, fr = fraction();
       const state = fr <= 0 ? 'empty bands' : fr >= 1 ? 'full bands' : R.gap ? `band insulator, gap ${fmt(R.gap, 3)}` : R.points ? 'semimetal, bands touch at μ' : `metal, N(μ) = ${fmt(dosAt(D, R.mu), 3)} per spin and cell`;
       read.textContent = `μ = ${fmt(R.mu, 3)}  ·  ${state}  ·  ∫N(E)dE = ${fmt(D.total, 3)} for ${M.norb} band${M.norb > 1 ? 's' : ''}  ·  k grid ${R.spec.N}${['', '', '²', '³'][M.dim]}${R.fine ? '' : ' (preview)'}` +
