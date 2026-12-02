@@ -54,3 +54,6 @@ figure[data-sim="hamiltonian-builder"] .hb-tex { overflow: auto hidden; color: v
 figure[data-sim="hamiltonian-builder"] .hb-tex .katex-display { margin: .5em 0; }
 figure[data-sim="hamiltonian-builder"] .hb-hnote { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 figure[data-sim="hamiltonian-builder"] .hb-tex + .hb-tex { max-height: 22em; overflow-y: auto; }
+figure[data-sim="hamiltonian-builder"] .hb-hhead { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+figure[data-sim="hamiltonian-builder"] .hb-hhead h4 { flex: 1 1 auto; margin: 0; }
+figure[data-sim="hamiltonian-builder"] .hb-small { min-height: 28px; padding: 3px 10px; font-size: 12px; }
