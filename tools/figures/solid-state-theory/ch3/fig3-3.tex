@@ -8,19 +8,39 @@
 \usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
 \input{../../tvb-src/Colors.tex}
 \begin{document}
-\begin{tikzpicture}[scale=0.85]
-    % axes
-    \draw[->,thick] (-0.3,0) -- (4.5,0) node[right] {$q$};
-    \draw[->,thick] (0,-0.3) -- (0,3.6) node[above] {$\omega_j(\vb q)$};
-    \node[below left,font=\footnotesize] at (0,0) {$0$};
-    % 3 acoustic branches — all linear near origin, different slopes
-    \draw[very thick,domain=0:4.0,samples=100,smooth]
-      plot (\x, {3.0*sin(\x*22.5)});
-    \draw[very thick,domain=0:4.0,samples=100,smooth]
-      plot (\x, {2.1*sin(\x*22.5)});
-    \draw[very thick,domain=0:4.0,samples=100,smooth]
-      plot (\x, {1.5*sin(\x*22.5)});
-    % label
-    \node[font=\footnotesize] at (1.0,3.2) {3D};
+\begin{tikzpicture}[scale=1]
+    % --- 1D: ring of atoms ---
+    \begin{scope}
+      \node[font=\small\bfseries] at (0,2.5) {1D};
+      \def\natoms{8}
+      \def\rad{1.5}
+      \foreach \k in {1,...,\natoms}{
+        \pgfmathsetmacro{\angle}{90 + 360/\natoms*(\k-1)}
+        \fill ({\rad*cos(\angle)},{\rad*sin(\angle)}) circle (2.5pt);
+      }
+      % connecting arcs
+      \draw[thin,gray] (0,0) circle (\rad);
+      \node[font=\footnotesize,gray] at (0,-2.2) {ring};
+    \end{scope}
+    %
+    % --- 2D: torus (schematic) ---
+    \begin{scope}[xshift=5.5cm]
+      \node[font=\small\bfseries] at (0,2.5) {2D};
+      % simple torus outline
+      \draw[thick] (0,0) ellipse (1.6 and 0.9);
+      \draw[thick] (-1.6,0) arc (180:360:1.6 and 0.5);
+      \draw[thick,dashed] (-1.6,0) arc (180:0:1.6 and 0.5);
+      % inner hole
+      \draw[thick] (-0.5,0.15) arc (180:360:0.5 and 0.25);
+      \draw[thick,dashed] (-0.5,0.15) arc (180:0:0.5 and 0.25);
+      \node[font=\footnotesize,gray] at (0,-2.2) {torus};
+    \end{scope}
+    %
+    % --- 3D: question mark ---
+    \begin{scope}[xshift=11cm]
+      \node[font=\small\bfseries] at (0,2.5) {3D};
+      \node[font=\Huge,gray] at (0,0) {?};
+      \node[font=\footnotesize,gray] at (0,-2.2) {3-torus};
+    \end{scope}
   \end{tikzpicture}
 \end{document}

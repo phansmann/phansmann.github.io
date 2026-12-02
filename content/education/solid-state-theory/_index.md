@@ -5,23 +5,13 @@ semester: "Summer term 2026"
 status: "Full course"
 poster: "posters/tvb.svg"
 description: "Crystal lattices, lattice vibrations, electrons in periodic potentials and the many-electron problem. The lecture notes in short study units, with interactive figures and a self-assessment for every chapter."
-notesVersion: "1 December 2026"
+notesVersion: "2 December 2026"
 layout: "course"
 # Address printed in the lecture notes PDF
 aliases: ["/teaching/solid-state-theory/"]
 weight: 20
 # Converted from the notes repository at the commit recorded in data/notes-sources.yaml (ssth).
-# OFFLINE since 2026-12-02 (copyright check: parts follow Czycholl's textbook closely). The files stay in the
-# repository, but nothing of the course is built or listed. To bring it back, delete the two build blocks.
-build:
-  render: never
-  list: never
-  publishResources: false
 cascade:
-  - build:
-      render: never
-      list: never
-      publishResources: false
   - target: {kind: section}
     layout: "chapter"
   - target: {kind: page}
@@ -51,7 +41,7 @@ Figure 2 shows a magnet that levitates above a pellet of the cuprate ceramic YBa
 
 By the end of the semester you will *not* be able to calculate the critical temperature of the cuprate superconductor in Figure 2: it is one of the great challenges in solid state theory. But you will have built the conceptual and technical foundation for subsequent advanced courses on quantum many-body theory, in which you may come to appreciate that solid state physics at a deeper level is much more like **particle physics** than like materials engineering. Each piece of material can be thought of as a tiny universe, with its own emergent elementary particles and interactions that reveal themselves at low temperatures.
 
-The first part of the course follows the logic of the textbook *Solid State Theory, Vol. 1* by G. Czycholl (Czycholl 2023).
+As accompanying reading we recommend the textbook *Solid State Theory, Vol. 1* by G. Czycholl (Czycholl 2023). Where a section or a problem follows it closely, this is stated there.
 
 ## References
 

@@ -18,7 +18,7 @@ Consider a 1D lattice with lattice constant $a$ and $N$ unit cells with periodic
 
 {{< /box >}}
 
-{{< box type="exercise" title="Problem 4.2: Nearly-free electrons in 1D: band gap" >}}
+{{< box type="exercise" title="Problem 4.2: Nearly-free electrons in 1D: band gap (after Czycholl, Problem 5.5)" >}}
 
 Consider a 1D lattice with potential $V(x) = 2V_1\cos(2\pi x/a)$ (so $V_G = V_1$ for $G = \pm 2\pi/a$ and zero otherwise).
 
@@ -64,7 +64,7 @@ Consider a 1D chain with lattice constant $a$. Each site hosts two orbitals (lab
 
 {{< /box >}}
 
-{{< box type="exercise" title="Problem 4.5: Wannier functions and localisation" >}}
+{{< box type="exercise" title="Problem 4.5: Wannier functions and localisation (after Czycholl, Sec. 5.4 and Problem 5.9)" >}}
 
 For the 1D tight-binding model $\varepsilon(k) = -2t\cos(ka)$ with $N$ sites and periodic boundary conditions:
 
@@ -78,10 +78,14 @@ For the 1D tight-binding model $\varepsilon(k) = -2t\cos(ka)$ with $N$ sites and
 
 {{< box type="exercise" title="Problem 4.6: Electron counting and band filling" >}}
 
-**(a)** Copper has an fcc lattice with one atom per unit cell ($Z_e' = 11$ valence electrons from the $3d^{10}4s^1$ configuration). How many bands are completely filled? Is copper a metal or an insulator?
+**(a)** Copper has an fcc lattice with one atom per unit cell ($n_v = 11$ valence electrons from the $3d^{10}4s^1$ configuration). How many bands are completely filled? Is copper a metal or an insulator?
 
 **(b)** Silicon crystallises in the diamond structure with 2 atoms per unit cell. Each Si atom has 4 valence electrons ($3s^2 3p^2$). How many electrons per unit cell? How many bands are filled? Explain why Si is a semiconductor.
 
 **(c)** NaCl has the rock-salt structure with 2 atoms per unit cell. Na contributes 1 valence electron ($3s^1$), Cl contributes 7 ($3s^2 3p^5$). Determine the total number of valence electrons per unit cell and predict whether NaCl is a metal or insulator.
 
 {{< /box >}}
+
+## References
+
+- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

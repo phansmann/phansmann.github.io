@@ -5,7 +5,7 @@ description: "Volume of the Brillouin zone, the reciprocal of the reciprocal lat
 minutes: 90
 weight: 900
 ---
-{{< box type="exercise" title="Problem 1.1: Bravais lattices and reciprocal lattice" >}}
+{{< box type="exercise" title="Problem 1.1: Bravais lattices and reciprocal lattice (parts (b) and (c) after Czycholl, Problem 2.2)" >}}
 Consider a three-dimensional Bravais lattice with primitive vectors $\vb a_i$ and primitive cell volume $V_\text{p} = |\vb a_1 \cdot (\vb a_2 \times \vb a_3)|$.
 
 (a) Prove that the volume of the first Brillouin zone is $V_\text{rec} = (2\pi)^3 / V_\text{p}$.
@@ -33,3 +33,7 @@ $$
 
 (c) For the infinite 1D lattice with spacing $a$, compute the Fourier transform of $f_{ja} = e^{-\kappa|j|}$ and verify that it is periodic with period $2\pi/a$.
 {{< /box >}}
+
+## References
+
+- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

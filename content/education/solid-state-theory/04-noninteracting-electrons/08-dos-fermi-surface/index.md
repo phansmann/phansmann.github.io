@@ -32,11 +32,11 @@ The Fermi energy is then determined by the particle-number condition:
 
 $$
 \begin{align}
-Z_e' \;=\; \int_{-\infty}^{E_F} \mathrm{d}E\;\rho(E) , \tag{4.64}
+n_v \;=\; \int_{-\infty}^{E_F} \mathrm{d}E\;\rho(E) , \tag{4.64}
 \end{align}
 $$
 
-where $Z_e'$ is the number of valence electrons per unit cell.
+where $n_v$ is the number of valence electrons per unit cell.
 
 ## 4.6.2 Band-edge singularities
 

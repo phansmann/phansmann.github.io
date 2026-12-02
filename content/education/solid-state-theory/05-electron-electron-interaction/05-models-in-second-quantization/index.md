@@ -60,11 +60,11 @@ U_{n_1\vb R_1, n_2\vb R_2, n_3\vb R_3, n_4\vb R_4} &= \int \dd^3r\,\dd^3r'\; w_{
 \end{align}
 $$
 
-In a solid the bare $1/r$ repulsion is strongly screened, so it is often justified to replace it by a **short-ranged** effective interaction, $V^{\mathrm{eff}}(\vb r) \sim \frac{1}{r}e^{-\lambda r}$ instead of $\sim \frac{1}{r}$. If, on top of this, we keep *one* Wannier function per unit cell, retain only **nearest-neighbour hopping** $t$, and keep only the dominant **on-site** interaction $U$, the entire apparatus collapses to a single line:
+In a solid the bare $1/r$ repulsion is strongly screened, so it is often justified to replace it by a **short-ranged** effective interaction, $V^{\mathrm{eff}}(\vb r) \sim \frac{1}{r}e^{-\lambda r}$ instead of $\sim \frac{1}{r}$. If, on top of this, we keep *one* Wannier function per unit cell, retain only **nearest-neighbour hopping** $t > 0$, and keep only the dominant **on-site** interaction $U$, the entire apparatus collapses to a single line:
 
 {{< box type="key" >}}
 $$
-H = \sum_{\langle \vb R \vb R'\rangle,\sigma} t\;c^\dagger_{\vb R\sigma} c_{\vb R'\sigma} + U\sum_{\vb R} \hat n_{\vb R\uparrow}\,\hat n_{\vb R\downarrow} = \sum_{\vb k,\sigma}\varepsilon(\vb k)\,\hat n_{\vb k\sigma} + U\sum_{\vb R}\hat n_{\vb R\uparrow}\,\hat n_{\vb R\downarrow} , \tag{5.52}
+H = -t\sum_{\langle \vb R \vb R'\rangle,\sigma} c^\dagger_{\vb R\sigma} c_{\vb R'\sigma} + U\sum_{\vb R} \hat n_{\vb R\uparrow}\,\hat n_{\vb R\downarrow} = \sum_{\vb k,\sigma}\varepsilon(\vb k)\,\hat n_{\vb k\sigma} + U\sum_{\vb R}\hat n_{\vb R\uparrow}\,\hat n_{\vb R\downarrow} , \tag{5.52}
 $$
 {{< /box >}}
 

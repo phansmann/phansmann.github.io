@@ -21,16 +21,16 @@ questions:
         correct: true
       - text: 'It is an eigenstate of the momentum operator $\hat{\vb p}$ with eigenvalue $\hbar\vb k$.'
       - text: 'The wave function $\psi_{n\vb k}$ itself is lattice-periodic.'
-    explain: 'Secs. 4.1.1 and 4.1.4. The Bloch condition (4.9) gives $\psi(\vb r + \vb R) = e^{i\vb k\cdot\vb R}\psi(\vb r)$, so only the density is periodic. The momentum operator gives $e^{i\vb k\cdot\vb r}(\hbar\vb k + \hat{\vb p})u_{n\vb k}/\sqrt V$, which equals $\hbar\vb k\,\psi_{n\vb k}$ only for constant $u_{n\vb k}$, that is for free electrons. $\hbar\vb k$ is a crystal momentum.'
-  - q: 'A crystal of $N = N_1\cdots N_d$ unit cells has Born-von Kármán boundary conditions. Which statements about the labels $\vb k$ and $n$ of the Bloch states are correct?'
+    explain: 'Secs. 4.1.3 and 4.1.5. The Bloch condition (4.11) gives $\psi(\vb r + \vb R) = e^{i\vb k\cdot\vb R}\psi(\vb r)$, so only the density is periodic. The momentum operator gives $e^{i\vb k\cdot\vb r}(\hbar\vb k + \hat{\vb p})u_{n\vb k}/\sqrt V$, which equals $\hbar\vb k\,\psi_{n\vb k}$ only for constant $u_{n\vb k}$, that is for free electrons. $\hbar\vb k$ is a crystal momentum.'
+  - q: 'A crystal of $N = N_1\cdots N_d$ unit cells has Born-von Kármán boundary conditions. Which statements about the lattice translations and the labels of the Bloch states are correct?'
     options:
-      - text: 'There are exactly $N$ allowed $\vb k$-points in the first Brillouin zone.'
+      - text: 'The lattice translations form a finite abelian group of $N$ elements.'
         correct: true
-      - text: 'The band index $n$ runs over a countably infinite set.'
+      - text: 'The irreducible representations of this group are labelled by the $N$ allowed wave vectors $\vb k$ in the first Brillouin zone.'
         correct: true
-      - text: 'The band index runs from $1$ to $dN_{\mathrm{at}}$, like the phonon branch index.'
+      - text: 'The wave vectors $\vb k$ and $\vb k + \vb G$ label different irreducible representations.'
       - text: 'The band index $n$ plays the role of $m_l$: it labels the states inside one irreducible representation of the translation group.'
-    explain: 'Secs. 4.1.2, 4.1.5 and 4.1.6. The cell problem (4.14) has infinitely many discrete eigenvalues for each $\vb k$, because the function space on the unit cell is infinite-dimensional. The irreducible representations of the translations are one-dimensional, so $n$ is not a multiplet index: it counts the eigenstates of the Hamiltonian within one translation irrep.'
+    explain: 'Secs. 4.1.2 and 4.1.3, and the insight in Sec. 4.1.7. The boundary conditions (4.7) make $T_{N_\alpha\vb a_\alpha}$ the identity. The phases $c(\vb R) = e^{i\vb k\cdot\vb R}$ of Eq. (4.9) do not change under $\vb k \to \vb k + \vb G$, and Eq. (4.10) leaves $N$ distinct values of $\vb k$ in the first Brillouin zone. The irreducible representations are one-dimensional, so $n$ is not a multiplet index: it counts the eigenstates of the Hamiltonian within one irreducible representation.'
   - q: 'Why does a single wave vector $\vb k$, without any internal index, suffice to label how the lattice translations act on a Bloch state?'
     options:
       - text: 'The translation group is abelian, so by Schur''s lemma its complex irreducible representations are one-dimensional: each $T_{\vb R}$ acts as a phase.'
@@ -38,7 +38,7 @@ questions:
       - text: 'The periodic potential is weak, so the eigenstates are close to plane waves.'
       - text: 'Time-reversal symmetry pairs $\vb k$ with $-\vb k$ and removes the internal index.'
       - text: 'The translation operators are unitary.'
-    explain: 'Sec. 4.1.6, insight on abelian translations and non-abelian rotations. The rotations are non-abelian, their irreducible representations have dimension $2l+1$, and two labels $(l, m_l)$ are needed.'
+    explain: 'Sec. 4.1.3 and the insight on abelian translations and non-abelian rotations in Sec. 4.1.7. The rotations are non-abelian, their irreducible representations have dimension $2l+1$, and two labels $(l, m_l)$ are needed.'
   - q: 'In the nearly-free-electron picture two free-electron bands $\vb G_0$ and $\vb G_1$ are degenerate at the zone boundary. What gap opens there to first order in the periodic potential?'
     options:
       - text: '$\Delta E = 2\,|V_{\vb G_0 - \vb G_1}|$'
@@ -63,7 +63,7 @@ questions:
         correct: true
       - text: 'The effective mass is always larger than the free-electron mass $m$.'
       - text: 'A Bloch wave packet moves with the velocity $\hbar\vb k/m$, as a free particle.'
-    explain: 'Secs. 4.3.1 to 4.3.3. The mass can be much larger, much smaller or negative. The wave packet moves with the group velocity $\vb v_n = \hbar^{-1}\nabla_{\vb k}\varepsilon_n(\vb k)$, Eq. (4.37).'
+    explain: 'Secs. 4.3.1 to 4.3.3. By Eq. (4.35) bands below band $n$ make it lighter and bands above make it heavier: the conduction band of InSb has $m^* \approx 0.014\,m$, and near the top of a valence band $1/m^*$ can be negative. The wave packet moves with the group velocity $\vb v_n = \hbar^{-1}\nabla_{\vb k}\varepsilon_n(\vb k)$, Eq. (4.37).'
   - q: 'Under which condition does $\varepsilon_n(\vb k) = \varepsilon_n(-\vb k)$ hold?'
     options:
       - text: 'Always for the Hamiltonian (4.1), as a consequence of time-reversal symmetry, even without inversion symmetry of the crystal'
@@ -71,7 +71,7 @@ questions:
       - text: 'Only if the crystal potential has inversion symmetry'
       - text: 'Only at the high-symmetry points of the Brillouin zone'
       - text: 'Only for bands built from $s$ orbitals'
-    explain: 'Sec. 4.3.4, Eq. (4.39). Since $H$ is real, $\psi^*_{n\vb k}$ is an eigenfunction with the same energy, and it satisfies the Bloch condition with $-\vb k$.'
+    explain: 'Sec. 4.3.4, Eq. (4.40). Since $H$ is real, $\psi^*_{n\vb k}$ is an eigenfunction with the same energy, and it satisfies the Bloch condition (4.11) with $-\vb k$. Inversion symmetry gives the same relation independently, through Eq. (4.41).'
   - q: 'Which statements about the tight-binding construction are correct?'
     options:
       - text: 'Atomic orbitals on different sites are not orthogonal, so the Bloch sums lead to a generalised eigenvalue problem with the overlap matrix $S(\vb k)$.'
@@ -82,15 +82,15 @@ questions:
         correct: true
       - text: 'The Wannier functions of a band are uniquely fixed by the band structure.'
     explain: 'Secs. 4.4.3 to 4.4.6. The Bloch states can be multiplied by a $\vb k$-dependent phase $e^{i\theta_n(\vb k)}$ without changing any observable, and this gauge freedom changes the Wannier functions. It is used to construct maximally localised Wannier functions. For $s$ orbitals $\beta < 0$, so the cosine band has its minimum at $k = 0$ with the positive effective mass $m^* = \hbar^2/(2|\beta|a^2)$ (Sec. 4.4.5).'
-  - q: 'Non-interacting electrons, no spin-orbit coupling. Which statements about electron counting are correct?'
+  - q: 'No spin-orbit coupling. Which statements about counting the $n_v$ valence electrons per primitive cell are correct?'
     options:
-      - text: 'An odd number of valence electrons per unit cell gives a metal.'
+      - text: 'For non-interacting electrons, an odd $n_v$ gives a metal.'
         correct: true
-      - text: 'Mg, Ca and Be have two valence electrons per cell and are nevertheless metals, because the $s$ and $p$ bands overlap.'
+      - text: 'Ca has $n_v = 2$ and is nevertheless a metal, because its bands overlap.'
         correct: true
-      - text: 'An even number of valence electrons per unit cell always gives a semiconductor or an insulator.'
-      - text: 'A single non-degenerate band holds $N$ electrons, one per $\vb k$-point.'
-    explain: 'Secs. 4.5.2 and 4.5.4. Each band holds $2N$ electrons because of the spin. With an odd count the topmost occupied band is half-filled. With an even count the material is insulating only if a gap separates the filled from the empty bands.'
+      - text: 'An even $n_v$ always gives a semiconductor or an insulator.'
+      - text: 'CoO has an odd number of electrons per primitive cell and is therefore a metal.'
+    explain: 'Secs. 4.5.2 and 4.5.4. Each band holds $2N$ electrons because of the spin, so with an odd $n_v$ the highest occupied band is half filled. With an even $n_v$ the crystal is insulating only if a gap separates the filled from the empty bands: Ca is a metal and Bi a semimetal. The rule holds for non-interacting electrons only. CoO is an insulator because the Coulomb repulsion localises the $d$ electrons (a Mott insulator).'
   - q: 'Close to a parabolic band edge $E_c$, how does the density of states behave in two dimensions?'
     options:
       - text: 'It jumps to a constant: $\rho_n(E) \propto \Theta(E - E_c)$.'

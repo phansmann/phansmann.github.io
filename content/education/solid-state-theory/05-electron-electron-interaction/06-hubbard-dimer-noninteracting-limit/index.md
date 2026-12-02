@@ -15,7 +15,7 @@ The Hamiltonian reads
 
 {{< box type="key" >}}
 $$
-H^{\mathrm{Dimer}} = t\sum_{\sigma}\bigl(c^\dagger_{1\sigma}c_{2\sigma} + c^\dagger_{2\sigma}c_{1\sigma}\bigr) + U\bigl(\hat n_{1\uparrow}\hat n_{1\downarrow} + \hat n_{2\uparrow}\hat n_{2\downarrow}\bigr) + \varepsilon\,\hat N_e , \tag{5.53}
+H^{\mathrm{Dimer}} = -t\sum_{\sigma}\bigl(c^\dagger_{1\sigma}c_{2\sigma} + c^\dagger_{2\sigma}c_{1\sigma}\bigr) + U\bigl(\hat n_{1\uparrow}\hat n_{1\downarrow} + \hat n_{2\uparrow}\hat n_{2\downarrow}\bigr) + \varepsilon\,\hat N_e , \tag{5.53}
 $$
 {{< /box >}}
 
@@ -84,16 +84,16 @@ $$
 **One electron, $N_e = 1$, $S_z = \pm\tfrac12$.** In the basis $\{\ket{\uparrow,-}, \ket{-,\uparrow}\}$ the diagonal elements are $\varepsilon$. The off-diagonal element follows from the anticommutation relations [Eq. (5.20)](../03-creation-annihilation-operators/):
 
 $$
-\mel{\uparrow,-}{H}{-,\uparrow} = t\,\mel{0}{c_{1\uparrow}\,c^\dagger_{1\uparrow}c_{2\uparrow}\,c^\dagger_{2\uparrow}}{0} = t\,\mel{0}{\bigl(1 - c^\dagger_{1\uparrow}c_{1\uparrow}\bigr)\bigl(1 - c^\dagger_{2\uparrow}c_{2\uparrow}\bigr)}{0} = t . \tag{5.60}
+\mel{\uparrow,-}{H}{-,\uparrow} = -t\,\mel{0}{c_{1\uparrow}\,c^\dagger_{1\uparrow}c_{2\uparrow}\,c^\dagger_{2\uparrow}}{0} = -t\,\mel{0}{\bigl(1 - c^\dagger_{1\uparrow}c_{1\uparrow}\bigr)\bigl(1 - c^\dagger_{2\uparrow}c_{2\uparrow}\bigr)}{0} = -t . \tag{5.60}
 $$
 
 Hence
 
 $$
-H^{N_e=1} = \begin{pmatrix} \varepsilon & t \\ t & \varepsilon \end{pmatrix},
+H^{N_e=1} = \begin{pmatrix} \varepsilon & -t \\ -t & \varepsilon \end{pmatrix},
 \qquad
 \frac{1}{\sqrt2}\bigl(\ket{\uparrow,-} \pm \ket{-,\uparrow}\bigr)
-\quad\text{with energy}\quad \varepsilon \pm t , \tag{5.61}
+\quad\text{with energy}\quad \varepsilon \mp t , \tag{5.61}
 $$
 
 and the same for spin down. These are the bonding and antibonding orbitals of the dimer, the two-site version of a tight-binding band.
@@ -102,19 +102,19 @@ and the same for spin down. These are the bonding and antibonding orbitals of th
 
 $$
 \begin{align}
-t\,c^\dagger_{2\downarrow}c_{1\downarrow}\;c^\dagger_{1\uparrow}c^\dagger_{1\downarrow}c^\dagger_{2\uparrow}\ket{0}
-&= -t\,c^\dagger_{2\downarrow}\,c^\dagger_{1\uparrow}\,c_{1\downarrow}c^\dagger_{1\downarrow}\,c^\dagger_{2\uparrow}\ket{0} = -t\,c^\dagger_{2\downarrow}c^\dagger_{1\uparrow}c^\dagger_{2\uparrow}\ket{0} \notag \\
-&= -t\,c^\dagger_{1\uparrow}c^\dagger_{2\uparrow}c^\dagger_{2\downarrow}\ket{0} = -t\,\ket{\uparrow,\uparrow\downarrow} . \tag{5.62}
+{-t}\,c^\dagger_{2\downarrow}c_{1\downarrow}\;c^\dagger_{1\uparrow}c^\dagger_{1\downarrow}c^\dagger_{2\uparrow}\ket{0}
+&= t\,c^\dagger_{2\downarrow}\,c^\dagger_{1\uparrow}\,c_{1\downarrow}c^\dagger_{1\downarrow}\,c^\dagger_{2\uparrow}\ket{0} = t\,c^\dagger_{2\downarrow}c^\dagger_{1\uparrow}c^\dagger_{2\uparrow}\ket{0} \notag \\
+&= t\,c^\dagger_{1\uparrow}c^\dagger_{2\uparrow}c^\dagger_{2\downarrow}\ket{0} = t\,\ket{\uparrow,\uparrow\downarrow} . \tag{5.62}
 \end{align}
 $$
 
 The first sign comes from moving $c_{1\downarrow}$ past $c^\dagger_{1\uparrow}$. Moving $c^\dagger_{2\downarrow}$ to the right past two creation operators gives no further sign. Therefore
 
 $$
-H^{N_e=3} = \begin{pmatrix} 3\varepsilon & -t \\ -t & 3\varepsilon \end{pmatrix},
+H^{N_e=3} = \begin{pmatrix} 3\varepsilon & t \\ t & 3\varepsilon \end{pmatrix},
 \qquad
 \frac{1}{\sqrt2}\bigl(\ket{\uparrow\downarrow,\uparrow} \pm \ket{\uparrow,\uparrow\downarrow}\bigr)
-\quad\text{with energy}\quad 3\varepsilon \mp t , \tag{5.63}
+\quad\text{with energy}\quad 3\varepsilon \pm t , \tag{5.63}
 $$
 
 and again the same for $S_z = -\tfrac12$. Three electrons behave like a single hole.
@@ -122,18 +122,18 @@ and again the same for $S_z = -\tfrac12$. Three electrons behave like a single h
 **Two electrons, $N_e = 2$, $S_z = 0$.** This is the only sector left, and the only one that requires some work. We order the basis as $\{\ket{\uparrow,\downarrow},\ \ket{\downarrow,\uparrow},\ \ket{\uparrow\downarrow,-},\ \ket{-,\uparrow\downarrow}\}$. With the convention Eq. (5.55), for example,
 
 $$
-H_t\ket{\uparrow,\downarrow} = t\bigl(c^\dagger_{1\downarrow}c_{2\downarrow} + c^\dagger_{2\uparrow}c_{1\uparrow}\bigr)c^\dagger_{1\uparrow}c^\dagger_{2\downarrow}\ket{0} = t\bigl(c^\dagger_{1\uparrow}c^\dagger_{1\downarrow} + c^\dagger_{2\uparrow}c^\dagger_{2\downarrow}\bigr)\ket{0} = t\bigl(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow}\bigr), \tag{5.64}
+H_t\ket{\uparrow,\downarrow} = -t\bigl(c^\dagger_{1\downarrow}c_{2\downarrow} + c^\dagger_{2\uparrow}c_{1\uparrow}\bigr)c^\dagger_{1\uparrow}c^\dagger_{2\downarrow}\ket{0} = -t\bigl(c^\dagger_{1\uparrow}c^\dagger_{1\downarrow} + c^\dagger_{2\uparrow}c^\dagger_{2\downarrow}\bigr)\ket{0} = -t\bigl(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow}\bigr), \tag{5.64}
 $$
 
-where $H_t$ denotes the hopping part of Eq. (5.53). In the same way one finds $H_t\ket{\downarrow,\uparrow} = -t\,(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow})$. The Hamiltonian matrix in this sector is
+where $H_t$ denotes the hopping part of Eq. (5.53). In the same way one finds $H_t\ket{\downarrow,\uparrow} = t\,(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow})$. The Hamiltonian matrix in this sector is
 
 $$
 H^{N_e=2,\,S_z=0}_{U=0} =
 \begin{pmatrix}
-2\varepsilon & 0 & t & t \\
-0 & 2\varepsilon & -t & -t \\
-t & -t & 2\varepsilon & 0 \\
-t & -t & 0 & 2\varepsilon
+2\varepsilon & 0 & -t & -t \\
+0 & 2\varepsilon & t & t \\
+{-t} & t & 2\varepsilon & 0 \\
+{-t} & t & 0 & 2\varepsilon
 \end{pmatrix} . \tag{5.65}
 $$
 
@@ -155,8 +155,8 @@ R = \frac{1}{\sqrt2}
 R^\dagger H R =
 \begin{pmatrix}
 2\varepsilon & 0 & 0 & 0 \\
-0 & 2\varepsilon & 2t & 0 \\
-0 & 2t & 2\varepsilon & 0 \\
+0 & 2\varepsilon & -2t & 0 \\
+0 & -2t & 2\varepsilon & 0 \\
 0 & 0 & 0 & 2\varepsilon
 \end{pmatrix} , \tag{5.66}
 $$
@@ -170,11 +170,11 @@ $$
 \tfrac{1}{\sqrt2}\bigl(\ket{\uparrow\downarrow,-} - \ket{-,\uparrow\downarrow}\bigr) . \tag{5.67}
 $$
 
-The first and the last decouple and are eigenstates with energy $2\varepsilon$. The second and third are coupled by $2t$, which leaves a trivial $2\times2$ problem:
+The first and the last decouple and are eigenstates with energy $2\varepsilon$. The second and third are coupled by $-2t$, which leaves a trivial $2\times2$ problem:
 
 $$
 \frac12\Bigl[\bigl(\ket{\uparrow,\downarrow} - \ket{\downarrow,\uparrow}\bigr) \pm \bigl(\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow}\bigr)\Bigr]
-\quad\text{with energy}\quad 2(\varepsilon \pm t) . \tag{5.68}
+\quad\text{with energy}\quad 2(\varepsilon \mp t) . \tag{5.68}
 $$
 
 **Summary for $U=0$.** We have found all 16 eigenstates:
@@ -184,10 +184,10 @@ $$
 \begin{array}{c|l|l}
 N_e & \text{eigenstates} & \text{energy} \\\hline
 0 & \ket{0} & 0 \\
-1 & \tfrac{1}{\sqrt2}(\ket{\sigma,-} \pm \ket{-,\sigma}),\quad \sigma = \uparrow,\downarrow & \varepsilon \pm t \\
+1 & \tfrac{1}{\sqrt2}(\ket{\sigma,-} \pm \ket{-,\sigma}),\quad \sigma = \uparrow,\downarrow & \varepsilon \mp t \\
 2 & \ket{\uparrow,\uparrow},\ \ket{\downarrow,\downarrow},\ \tfrac{1}{\sqrt2}(\ket{\uparrow,\downarrow} + \ket{\downarrow,\uparrow}),\ \tfrac{1}{\sqrt2}(\ket{\uparrow\downarrow,-} - \ket{-,\uparrow\downarrow}) & 2\varepsilon \\
-2 & \tfrac12\bigl[(\ket{\uparrow,\downarrow} - \ket{\downarrow,\uparrow}) \pm (\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow})\bigr] & 2(\varepsilon \pm t) \\
-3 & \tfrac{1}{\sqrt2}(\ket{\uparrow\downarrow,\sigma} \pm \ket{\sigma,\uparrow\downarrow}),\quad \sigma = \uparrow,\downarrow & 3\varepsilon \mp t \\
+2 & \tfrac12\bigl[(\ket{\uparrow,\downarrow} - \ket{\downarrow,\uparrow}) \pm (\ket{\uparrow\downarrow,-} + \ket{-,\uparrow\downarrow})\bigr] & 2(\varepsilon \mp t) \\
+3 & \tfrac{1}{\sqrt2}(\ket{\uparrow\downarrow,\sigma} \pm \ket{\sigma,\uparrow\downarrow}),\quad \sigma = \uparrow,\downarrow & 3\varepsilon \pm t \\
 4 & \ket{\uparrow\downarrow,\uparrow\downarrow} & 4\varepsilon
 \end{array} \tag{5.69}
 $$

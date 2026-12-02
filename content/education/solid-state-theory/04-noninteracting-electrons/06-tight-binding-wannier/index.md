@@ -186,7 +186,7 @@ $$
 \end{align}
 $$
 
-For the 1D chain this gives $\varepsilon(k) = \bar\varepsilon + 2t\cos(ka)$, with $t = \beta < 0$ for $s$-orbitals, matching (4.53). A widespread alternative convention pulls this sign out of the hopping and writes $\varepsilon(k) = \bar\varepsilon - 2t\cos(ka)$ with $t > 0$. We use it in Eq. (4.67) and in the [problems of this chapter](../problems/). The hopping integrals can be either computed *ab initio* from explicit Wannier functions, or treated as free parameters of an effective lattice model to be fitted to experiment or density-functional theory calculations.
+For the 1D chain this gives $\varepsilon(k) = \bar\varepsilon + 2t\cos(ka)$, with $t = \beta < 0$ for $s$-orbitals, matching (4.53). A widespread alternative convention pulls this sign out of the hopping and writes $\varepsilon(k) = \bar\varepsilon - 2t\cos(ka)$ with $t > 0$. We use it in Eq. (4.67), in the [problems of this chapter](../problems/) and for the Hubbard model in [Chapter 5](../../05-electron-electron-interaction/). The hopping integrals can be either computed *ab initio* from explicit Wannier functions, or treated as free parameters of an effective lattice model to be fitted to experiment or density-functional theory calculations.
 
 {{< box type="insight" >}}
 

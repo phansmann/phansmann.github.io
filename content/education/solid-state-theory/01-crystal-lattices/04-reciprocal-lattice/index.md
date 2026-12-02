@@ -51,24 +51,12 @@ $$
 \vb G \;=\; \frac{2\pi}{d}\,\hat{\vb n}. \tag{1.12}
 $$
 
-**Why?** Take two lattice points $\vb R_1, \vb R_2$ that lie in the *same* plane of the family. Then $\vb R_1-\vb R_2$ lies in the plane and is therefore perpendicular to $\hat{\vb n}$, so
-
-$$
-\vb G\cdot(\vb R_1-\vb R_2) \;=\; 0. \tag{1.13}
-$$
-
-If instead $\vb R_1$ and $\vb R_2$ are in two different planes of the same family, separated by $\ell$ inter-plane spacings ($\ell\in\mathbb{N}$), the projection of $\vb R_1-\vb R_2$ onto $\hat{\vb n}$ has length $\ell d$ and we get
-
-$$
-\vb G\cdot(\vb R_1-\vb R_2) \;=\; \frac{2\pi}{d}\cdot \ell d \;=\; 2\pi\,\ell . \tag{1.14}
-$$
-
-Since the origin can always be taken to lie in one of the planes, this gives $\vb G\cdot \vb R = 2\pi\ell$ for every lattice point $\vb R$, i.e. exactly the property Eq. (1.10) that characterises a reciprocal lattice vector. So $\vb G = (2\pi/d)\hat{\vb n}$ is indeed a reciprocal lattice vector.
+**Why?** Consider the plane wave $e^{i\vb G\cdot\vb r}$ with $\vb G = (2\pi/d)\,\hat{\vb n}$. It is constant on every plane perpendicular to $\hat{\vb n}$ and takes the value $1$ on a stack of such planes with spacing $2\pi/\abs{\vb G} = d$. If we put the origin on a lattice point, this stack is exactly our family of lattice planes. Every lattice point lies on one of these planes, so $e^{i\vb G\cdot\vb R} = 1$ for all $\vb R$, which is the property Eq. (1.10) of a reciprocal lattice vector. Conversely, every reciprocal lattice vector $\vb G$ defines through $e^{i\vb G\cdot\vb r} = 1$ a stack of planes with spacing $2\pi/\abs{\vb G}$ that contains all lattice points. For the shortest $\vb G$ in a given direction these planes are lattice planes, and the longer ones $n\vb G$ give spacings $d/n$.
 
 **Miller indices.** The shortest reciprocal lattice vector associated with a given family of lattice planes has the form
 
 $$
-\vb G_{hk\ell} \;=\; h\,\vb b_1 + k\,\vb b_2 + \ell\,\vb b_3, \tag{1.15}
+\vb G_{hk\ell} \;=\; h\,\vb b_1 + k\,\vb b_2 + \ell\,\vb b_3, \tag{1.13}
 $$
 
 and the integer triple $(h k \ell)$ is, by definition, the set of **Miller indices** of the corresponding plane family. The associated inter-plane spacing is $d_{hk\ell} = 2\pi / |\vb G_{hk\ell}|$.

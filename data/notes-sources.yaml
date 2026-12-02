@@ -22,10 +22,10 @@ qft:
 ssth:
   title: "Solid State Theory"
   course: "/education/solid-state-theory"
-  commit: "faccfdb"          # notes repository (SS2026/TVB), 2026-12-01 23:47 (error fixes in all chapters, Mermin 1965 added)
-  converted: "2026-12-01"
-  pdf: "notes.pdf compiled locally from faccfdb (latexmk with biber, see tools/notes-update.md)"
-  web_deviations: "recurring Czycholl credits removed (chapter pages, lesson credits, inline citations), one reference at course level (_index.md) and the problem attributions kept"
+  commit: "49b1831"          # notes repository (SS2026/TVB), 2026-12-02 (restructured to be independent of Czycholl, see RESTRUCTURING_PLAN.md there, last steps Ch. 3 equations of motion and Ch. 5 decoupling)
+  converted: "2026-12-02"
+  pdf: "notes.pdf compiled locally from 49b1831 (latexmk with biber, see tools/notes-update.md)"
+  web_deviations: "none for the credits: section-level and problem credits to Czycholl as in the notes, Czycholl as recommended reading at course level (_index.md)"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Part1.tex": "01-crystal-lattices, 02-lattice-and-electron-dynamics"

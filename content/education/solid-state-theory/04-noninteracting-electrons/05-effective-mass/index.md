@@ -1,8 +1,8 @@
 ---
 title: "Effective Mass Tensor"
 section: "4.3"
-description: "The k·p expansion around the Gamma point, the effective mass tensor and holes, the group velocity of Bloch wave packets, and the symmetries of the band structure."
-minutes: 12
+description: "The k·p expansion around the Gamma point, the effective mass tensor, light electrons and holes, the group velocity of Bloch wave packets, and the symmetries of the band structure with time reversal, the point group and Kramers degeneracy."
+minutes: 15
 weight: 50
 ---
 In the previous section we expanded around $V = 0$ (weak potential). We now take a complementary perspective and expand around a specific $\vb k$-point in the Brillouin zone, typically the $\Gamma$-point $\vb k = \vb 0$, to study the *local curvature* of the bands.
@@ -48,7 +48,7 @@ $$
 \end{align}
 $$
 
-If $m^*$ is diagonal and isotropic, $m^*_{n,\alpha\beta} = m^*_n\,\delta_{\alpha\beta}$, then (4.34) reduces to $\varepsilon_n(\vb k) \approx \varepsilon_n(\vb 0) + \hbar^2 k^2/(2m^*_n)$: a free-particle dispersion with renormalised mass. The effective mass can differ drastically from the free-electron mass: it can be much larger, much smaller, or even **negative**. A negative effective mass corresponds to a band with downward curvature and is the origin of the **hole** concept: an empty state near the top of an otherwise filled band behaves like a positively charged particle with positive effective mass $|m^*|$.
+Equation (4.35) shows where the renormalisation comes from. Every other band $n'$ contributes with the sign of $\varepsilon_n(\vb 0) - \varepsilon_{n'}(\vb 0)$: bands below make band $n$ lighter, bands above make it heavier. The contribution is large for a small gap and a large momentum matrix element. In a cubic crystal with only two bands $c$ (conduction) and $v$ (valence) separated by the gap $E_g$, the conduction band has $1/m^*_c = 1/m + 2\abs{\langle c\vb 0|p_x|v\vb 0\rangle}^2/(m^2E_g)$. This explains the very light electrons of narrow-gap semiconductors, e.g. $m^* \approx 0.014\,m$ in InSb. The valence band is pushed in the opposite direction. If the second term dominates, $1/m^*$ is **negative** and the band curves downward. An empty state near the top of such a band behaves like a particle with charge $+e$ and positive mass $\abs{m^*}$, the **hole**.
 
 ## 4.3.2 Group velocity
 
@@ -84,32 +84,36 @@ $$
 
 and the dispersion locally reads $\varepsilon_n(\vb k) \approx \varepsilon_n(\vb k_0) + \hbar\,\vb v_n(\vb k_0)\cdot(\vb k - \vb k_0) + \frac{1}{2}\sum_{\alpha\beta}\frac{\hbar^2(k_\alpha - k_{0,\alpha})(k_\beta - k_{0,\beta})}{m^*_{n,\alpha\beta}(\vb k_0)}$. This is the Taylor expansion one would write for any smooth function; the effective mass tensor simply packages the curvature information.
 
-## 4.3.4 Kramers' theorem
+## 4.3.4 Symmetries of the band structure
 
-Two important symmetries constrain the band structure. First, from time-reversal invariance it follows that
-
-$$
-\begin{align}
-\varepsilon_n(\vb k) \;=\; \varepsilon_n(-\vb k) \qquad \text{(Kramers' theorem)} . \tag{4.39}
-\end{align}
-$$
-
-This holds even if the crystal potential does *not* have inversion symmetry; it is a consequence of the fundamental time-reversal symmetry of the Schrödinger equation. The proof is elementary: if $\psi_{n\vb k}(\vb r)$ is an eigenfunction with energy $\varepsilon_n(\vb k)$, then $\psi_{n\vb k}^*(\vb r)$ is also an eigenfunction (since $H$ is real) and satisfies the Bloch condition with wave vector $-\vb k$. Therefore $\varepsilon_n(-\vb k) = \varepsilon_n(\vb k)$.
-
-Second, if $\mathcal D$ is a point-group symmetry operation of the lattice, then
+Symmetries of the Hamiltonian restrict $\varepsilon_n(\vb k)$. Since $\vb k$ and $\vb k + \vb G$ label the same irrep of the translation group, the bands are periodic in reciprocal space,
 
 $$
 \begin{align}
-\varepsilon_n(\mathcal D\,\vb k) \;=\; \varepsilon_n(\vb k) , \tag{4.40}
+\varepsilon_n(\vb k + \vb G) \;=\; \varepsilon_n(\vb k) , \tag{4.39}
 \end{align}
 $$
 
-so the band structure inherits the full point-group symmetry. Finally, we note the trivial periodicity
+which justifies restricting $\vb k$ to the first Brillouin zone.
+
+**Time reversal.** Without spin the time-reversal operator is complex conjugation. $H$ is real, so with $\psi_{n\vb k}$ also $\psi_{n\vb k}^*$ is an eigenstate with the same energy, and it satisfies the Bloch condition (4.11) with $-\vb k$. Therefore
 
 $$
 \begin{align}
-\varepsilon_n(\vb k + \vb G) \;=\; \varepsilon_n(\vb k) \tag{4.41}
+\varepsilon_n(-\vb k) \;=\; \varepsilon_n(\vb k) , \tag{4.40}
 \end{align}
 $$
 
-for any reciprocal lattice vector $\vb G$, which justifies restricting $\vb k$ to the first Brillouin zone.
+for every crystal, with or without inversion symmetry.
+
+**Inversion and point group.** If $V(\mathcal D\vb r) = V(\vb r)$ for a rotation, reflection or the inversion $\mathcal D$ of the point group, then $\psi_{n\vb k}(\mathcal D^{-1}\vb r)$ is an eigenstate with the same energy and wave vector $\mathcal D\vb k$, so that
+
+$$
+\begin{align}
+\varepsilon_n(\mathcal D\,\vb k) \;=\; \varepsilon_n(\vb k) . \tag{4.41}
+\end{align}
+$$
+
+The band structure has the full point-group symmetry, and it suffices to compute it in the irreducible wedge of the Brillouin zone. For the inversion, (4.41) is again $\varepsilon_n(-\vb k) = \varepsilon_n(\vb k)$, independently of time reversal.
+
+**Spin and Kramers degeneracy.** With spin, time reversal is $\Theta = -i\sigma_y K$ ($K$ is complex conjugation), which flips both $\vb k$ and the spin and satisfies $\Theta^2 = -1$. For any time-reversal invariant Hamiltonian, also with spin-orbit coupling, $\psi$ and $\Theta\psi$ are then orthogonal states of the same energy (**Kramers' theorem**). In a crystal they sit at $\vb k$ and $-\vb k$. If the crystal also has inversion symmetry, which maps $\vb k \to -\vb k$ without flipping the spin, every band is twofold degenerate at every $\vb k$. Without inversion, spin-orbit coupling splits the bands, and the **Kramers degeneracy** survives only at the time-reversal invariant momenta $\vb k \equiv -\vb k$ (modulo $\vb G$), e.g. at $\Gamma$.

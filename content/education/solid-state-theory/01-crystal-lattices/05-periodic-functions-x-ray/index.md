@@ -8,40 +8,32 @@ weight: 50
 Many physical quantities in a crystal (the effective single-particle potential $V(\vb r)$ seen by an electron, the electron density $\rho(\vb r)$, the local magnetization, etc.) inherit the symmetry of the underlying lattice. They satisfy
 
 $$
-f(\vb r) \;=\; f(\vb r + \vb R)\qquad\text{for all } \vb R \in\text{Bravais lattice}. \tag{1.16}
+f(\vb r) \;=\; f(\vb r + \vb R)\qquad\text{for all } \vb R \in\text{Bravais lattice}. \tag{1.14}
 $$
 
 A function with this property is fully determined by its values inside a single primitive cell. The natural representation of such a function is a Fourier series over reciprocal lattice vectors:
 
 $$
-f(\vb r) \;=\; \sum_{\vb G}\, f_{\vb G}\, e^{i\vb G \cdot \vb r}, \tag{1.17}
+f(\vb r) \;=\; \sum_{\vb G}\, f_{\vb G}\, e^{i\vb G \cdot \vb r}, \tag{1.15}
 $$
 
 with discrete Fourier coefficients
 
 $$
-f_{\vb G} \;=\; \frac{1}{V_\text{p}} \int_{\text{p.c.}}\!\! d^3r\, f(\vb r)\, e^{-i\vb G\cdot \vb r}, \tag{1.18}
+f_{\vb G} \;=\; \frac{1}{V_\text{p}} \int_{\text{p.c.}}\!\! d^3r\, f(\vb r)\, e^{-i\vb G\cdot \vb r}, \tag{1.16}
 $$
 
 where the integral runs over a primitive (or Wigner-Seitz) unit cell of volume $V_\text{p}$.
 
-**Why must $\vb G$ be a reciprocal lattice vector?** Plugging Eq. (1.17) into the periodicity condition Eq. (1.16) gives $f_{\vb G}\,e^{i\vb G\cdot\vb r}\,(e^{i\vb G\cdot\vb R}-1) = 0$ for every $\vb R$, which forces $e^{i\vb G\cdot\vb R} = 1$, i.e. $\vb G\cdot \vb R \in 2\pi\mathbb{Z}$. By [Eq. (1.10)](../04-reciprocal-lattice/) this is exactly the defining property of a reciprocal lattice vector. So Eq. (1.17) is the expansion of $f(\vb r)$ in the basis of plane waves $\{e^{i\vb G\cdot \vb r}\}_{\vb G\,\in\,\text{recip.\ lattice}}$.
+**Why must $\vb G$ be a reciprocal lattice vector?** Plugging Eq. (1.15) into the periodicity condition Eq. (1.14) gives $f_{\vb G}\,e^{i\vb G\cdot\vb r}\,(e^{i\vb G\cdot\vb R}-1) = 0$ for every $\vb R$, which forces $e^{i\vb G\cdot\vb R} = 1$, i.e. $\vb G\cdot \vb R \in 2\pi\mathbb{Z}$. By [Eq. (1.10)](../04-reciprocal-lattice/) this is exactly the defining property of a reciprocal lattice vector. So Eq. (1.15) is the expansion of $f(\vb r)$ in the basis of plane waves $\{e^{i\vb G\cdot \vb r}\}_{\vb G\,\in\,\text{recip.\ lattice}}$.
 
-For these basis functions one has the useful orthonormality and completeness relations
-
-$$
-\frac{1}{V_\text{p}} \int_{\text{p.c.}}\!\! d^3 r\, e^{i(\vb G - \vb G')\cdot\vb r} \;=\; \delta_{\vb G,\vb G'},
-\qquad
-\sum_{\vb G} e^{i\vb G\cdot \vb r} \;=\; V_\text{p} \sum_{\vb R} \delta(\vb r - \vb R). \tag{1.19}
-$$
-
-Note that Eq. (1.19) also encodes the dual fact that the real-space lattice is the reciprocal of its own reciprocal lattice:
+The coefficients (1.16) follow from the orthonormality of these plane waves on the primitive cell,
 
 $$
-\frac{V_\text{p}}{(2\pi)^3} \int_{\text{BZ}}\!\! d^3 k\, e^{i\vb k\cdot(\vb R - \vb R')} \;=\; \delta_{\vb R,\vb R'},
-\qquad
-\frac{V_\text{p}}{(2\pi)^3} \sum_{\vb R} e^{i\vb k\cdot \vb R} \;=\; \sum_{\vb G}\delta(\vb k - \vb G). \tag{1.20}
+\frac{1}{V_\text{p}} \int_{\text{p.c.}}\!\! d^3 r\, e^{i(\vb G - \vb G')\cdot\vb r} \;=\; \delta_{\vb G,\vb G'} . \tag{1.17}
 $$
+
+To see this, write $\vb G - \vb G' = \sum_j m_j\vb b_j$ with integers $m_j$ and $\vb r = \sum_i x_i\vb a_i$ with $0 \leq x_i < 1$. Then $(\vb G - \vb G')\cdot\vb r = 2\pi\sum_j m_jx_j$, and the integral factorises into $\prod_j\int_0^1 dx_j\,e^{2\pi i m_jx_j} = \prod_j\delta_{m_j,0}$.
 
 ## 1.3.1 Application: X-ray diffraction and Bragg's law
 
@@ -49,45 +41,31 @@ As a first physical application, consider the elastic scattering of an X-ray pho
 
 $$
 \bra{\vb k'} V(\vb r) \ket{\vb k}
-\;=\; \frac{1}{N V_\text{p}}\int_{N V_\text{p}}\!\! d^3r\, e^{-i\vb k'\cdot\vb r}\,V(\vb r)\,e^{i\vb k\cdot\vb r}. \tag{1.21}
+\;=\; \frac{1}{N V_\text{p}}\int_{N V_\text{p}}\!\! d^3r\, e^{-i\vb k'\cdot\vb r}\,V(\vb r)\,e^{i\vb k\cdot\vb r}. \tag{1.18}
 $$
 
-Inserting the Fourier expansion Eq. (1.17) of $V(\vb r)$ and carrying out the spatial integral yields
+Inserting the Fourier expansion Eq. (1.15) of $V(\vb r)$ and carrying out the spatial integral yields
 
 $$
 \begin{aligned}
 \bra{\vb k'} V(\vb r) \ket{\vb k}
 &= \frac{1}{N V_\text{p}}\int_{N V_\text{p}}\!\! d^3r \sum_{\vb G} V_{\vb G}\, e^{i(\vb k + \vb G - \vb k')\cdot\vb r}\\
 &= \sum_{\vb G} V_{\vb G}\, \delta_{\vb k'-\vb k,\,\vb G}.
-\end{aligned} \tag{1.22}
+\end{aligned} \tag{1.19}
 $$
 
 The Kronecker delta enforces the **selection rule**
 
 $$
-\boxed{\;\vb k' \;=\; \vb k + \vb G\;} \tag{1.23}
+\boxed{\;\vb k' \;=\; \vb k + \vb G\;} \tag{1.20}
 $$
 
 which is the celebrated **Laue condition**: a scattered wave appears only in those directions in which the momentum transfer $\vb k'-\vb k$ matches a vector of the reciprocal lattice. The crystal acts as a discrete momentum reservoir.
 
-**From the Laue condition to Bragg's law.** For *elastic* scattering, $|\vb k'|=|\vb k|$. Squaring the Laue condition $\vb k' = \vb k + \vb G$ and using $|\vb k'|^2 = |\vb k|^2$ gives
+**From the Laue condition to Bragg's law.** For *elastic* scattering, $|\vb k'|=|\vb k|$, and squaring the Laue condition gives $2\,\vb k\cdot\vb G + |\vb G|^2 = 0$. The component of $\vb k$ along $-\vb G$ is therefore $|\vb G|/2$. With $|\vb k| = 2\pi/\lambda$, the glancing angle $\theta$ between $\vb k$ and the lattice planes perpendicular to $\vb G$, and $|\vb G| = 2\pi n/d$ from the [previous section](../04-reciprocal-lattice/), this is **Bragg's law**,
 
 $$
-2\,\vb k\cdot\vb G + |\vb G|^2 \;=\; 0. \tag{1.24}
-$$
-
-For a family of lattice planes with spacing $d$, the relevant reciprocal vector has magnitude $|\vb G|=2\pi n/d$ (where $n$ counts the order of the diffraction). Together with $|\vb k| = 2\pi/\lambda$, this becomes
-
-$$
-2\,\frac{2\pi}{\lambda}\,\frac{2\pi n}{d}\,\cos\bigl(\angle(\vb k,\vb G)\bigr) + \Bigl(\frac{2\pi n}{d}\Bigr)^2 \;=\; 0
-\quad\Longrightarrow\quad
-2 d \cos\bigl(\angle(\vb k,\vb G)\bigr) \;=\; -\,n\lambda. \tag{1.25}
-$$
-
-Since $\vb G$ is the *normal* to the diffracting planes, the angle between $\vb k$ and $\vb G$ is related to the Bragg angle $\theta$ between $\vb k$ and the plane itself by $\angle(\vb k,\vb G) = \pi/2 + \theta$, so $\cos(\angle(\vb k,\vb G)) = -\sin\theta$ and we recover the familiar form of **Bragg's law**,
-
-$$
-\boxed{\;2\,d\,\sin\theta \;=\; n\,\lambda\;} \tag{1.26}
+\boxed{\;2\,d\,\sin\theta \;=\; n\,\lambda\;} \tag{1.21}
 $$
 
 This is the basis of essentially all diffraction-based structure determination: by sweeping over scattering angles and looking for constructive interference, one maps out the reciprocal lattice and from it reconstructs the crystal structure in real space.

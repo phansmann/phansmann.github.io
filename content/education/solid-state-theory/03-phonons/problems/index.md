@@ -12,7 +12,7 @@ Consider the quantum harmonic oscillator with Hamiltonian
 
 $$
 \begin{align}
-H = \tfrac{1}{2}\!\left(P^2 + \omega^2 X^2\right), \qquad [P,X] = -i\hbar, \tag{3.95}
+H = \tfrac{1}{2}\!\left(P^2 + \omega^2 X^2\right), \qquad [P,X] = -i\hbar, \tag{3.73}
 \end{align}
 $$
 
@@ -21,7 +21,7 @@ and the ladder operators
 $$
 \begin{align}
 a = \sqrt{\frac{\omega}{2\hbar}}\,X + i\sqrt{\frac{1}{2\hbar\omega}}\,P, \qquad
-a^\dagger = \sqrt{\frac{\omega}{2\hbar}}\,X - i\sqrt{\frac{1}{2\hbar\omega}}\,P. \tag{3.96}
+a^\dagger = \sqrt{\frac{\omega}{2\hbar}}\,X - i\sqrt{\frac{1}{2\hbar\omega}}\,P. \tag{3.74}
 \end{align}
 $$
 
@@ -39,13 +39,13 @@ $$
 
 {{< /box >}}
 
-{{< box type="exercise" title="Problem 3.2: Vibrational modes of a 1D three-atomic molecule (after Czycholl, Problem 4.1)" >}}
+{{< box type="exercise" title="Problem 3.2: Vibrational modes of a 1D three-atomic molecule (from Czycholl, Problem 4.1)" >}}
 
 A linear three-atomic molecule consists of two masses $m$ coupled harmonically (spring constant $k$) to a central mass $M$, modelling e.g. CO$_2$ (restricted to longitudinal motion).
 
 **(a)** Write down the coupled equations of motion for displacements $u_1, u_2, u_3$ from equilibrium.
 
-**(b)** Rewrite as a matrix equation and, using the rescaling $\tilde u_i = \sqrt{m_i}\,u_i$, derive the dynamic matrix $D_{ij} = \Phi_{ij}/\sqrt{m_i m_j}$. Compute $\boldsymbol\Phi$ and $\mathbf{D}$ explicitly.
+**(b)** Rewrite as a matrix equation and, using the rescaling $\tilde u_i = \sqrt{m_i}\,u_i$, derive the dynamical matrix $D_{ij} = \Phi_{ij}/\sqrt{m_i m_j}$. Compute $\boldsymbol\Phi$ and $\mathbf{D}$ explicitly.
 
 **(c)** Diagonalise $\mathbf{D}$ analytically to obtain the three eigenfrequencies and eigenvectors.
 
@@ -65,13 +65,13 @@ In many materials, symmetric structures undergo distortions (Jahn-Teller, Peierl
 
 {{< /box >}}
 
-{{< box type="exercise" title="Problem 3.4: Anharmonic corrections and thermal expansion (after Czycholl, Problem 4.15)" >}}
+{{< box type="exercise" title="Problem 3.4: Anharmonic corrections and thermal expansion (from Czycholl, Problem 4.15)" >}}
 
 To investigate the consequences of anharmonicity at the simplest level, consider a single oscillator with an anharmonic perturbation:
 
 $$
 \begin{align}
-H \;=\; \frac{p^2}{2M} + \frac{k}{2}\,x^2 - \alpha\,x^3, \qquad (\alpha > 0). \tag{3.97}
+H \;=\; \frac{p^2}{2M} + \frac{k}{2}\,x^2 - \alpha\,x^3, \qquad (\alpha > 0). \tag{3.75}
 \end{align}
 $$
 
@@ -92,3 +92,7 @@ Consider a monatomic chain with lattice constant $a$. The first Brillouin zone i
 **(c)** What is the minimum value of $|q_1| + |q_2|$ (with both wavevectors positive) for which an Umklapp process becomes possible? Express your answer in terms of $\pi/a$ and discuss why Umklapp processes are exponentially rare at low temperatures.
 
 {{< /box >}}
+
+## References
+
+- G. Czycholl, *Solid State Theory, Volume 1: Basics: Phonons and Electrons in Crystals* (Springer, Berlin, Heidelberg, 2023).

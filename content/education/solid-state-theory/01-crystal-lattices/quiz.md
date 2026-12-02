@@ -78,8 +78,8 @@ questions:
         correct: true
       - text: '$\vb G = (d/2\pi)\,\hat{\vb n}$'
       - text: '$\vb G = 2\pi d\,\hat{\vb n}$'
-      - text: 'Any vector in the planes, since $\vb G\cdot(\vb R_1-\vb R_2) = 0$ for two points of the same plane'
-    explain: 'Eq. (1.12) in Sec. 1.2.2: for two lattice points $\ell$ planes apart the projection on $\hat{\vb n}$ is $\ell d$, so $\vb G\cdot\vb R = 2\pi\ell$, which is the defining property Eq. (1.10). The spacing follows back as $d_{hk\ell} = 2\pi/\abs{\vb G_{hk\ell}}$ for the shortest such vector.'
+      - text: 'Any vector lying in the planes'
+    explain: 'Eq. (1.12) in Sec. 1.2.2: the plane wave $e^{i\vb G\cdot\vb r}$ with this $\vb G$ equals $1$ on a stack of planes perpendicular to $\hat{\vb n}$ with spacing $d$. With the origin on a lattice point these are the lattice planes, so $e^{i\vb G\cdot\vb R} = 1$ for every lattice point, which is the defining property Eq. (1.10). The spacing follows back as $d_{hk\ell} = 2\pi/\abs{\vb G_{hk\ell}}$ for the shortest such vector, Eq. (1.13).'
   - q: 'A function $f(\vb r)$ is lattice periodic, $f(\vb r) = f(\vb r + \vb R)$ for all Bravais lattice vectors $\vb R$. Which statements are correct?'
     options:
       - text: 'Its Fourier series contains only plane waves $e^{i\vb G\cdot\vb r}$ with $\vb G$ in the reciprocal lattice.'
@@ -88,7 +88,7 @@ questions:
         correct: true
       - text: 'Plane waves $e^{i\vb k\cdot\vb r}$ with $\vb k$ inside the first Brillouin zone and $\vb k \neq 0$ are needed as well, because $f$ is defined on all of space.'
       - text: 'Its Fourier coefficients must be computed with the volume of the whole crystal and therefore vanish for an infinite crystal.'
-    explain: 'Sec. 1.3: inserting the series into the periodicity condition requires $e^{i\vb G\cdot\vb R} = 1$ for every $\vb R$, which singles out the reciprocal lattice vectors, Eq. (1.17). The coefficients are given by Eq. (1.18), an integral over one primitive cell divided by $V_\text{p}$. A function periodic on the lattice is fixed by its values in one primitive cell.'
+    explain: 'Sec. 1.3: inserting the series into the periodicity condition requires $e^{i\vb G\cdot\vb R} = 1$ for every $\vb R$, which singles out the reciprocal lattice vectors, Eq. (1.15). The coefficients are given by Eq. (1.16), an integral over one primitive cell divided by $V_\text{p}$, which follows from the orthonormality of the plane waves on the primitive cell, Eq. (1.17). A function periodic on the lattice is fixed by its values in one primitive cell.'
   - q: 'Elastic X-ray scattering from a crystal in first-order Born approximation. When does a scattered wave $\vb k''$ appear?'
     options:
       - text: 'Only if the momentum transfer $\vb k'' - \vb k$ is a reciprocal lattice vector $\vb G$'
@@ -96,7 +96,7 @@ questions:
       - text: 'Only in forward direction, $\vb k'' = \vb k$, because the potential is periodic'
       - text: 'For every direction, with an intensity that decreases smoothly with the scattering angle'
       - text: 'Only if $\vb k''$ is perpendicular to $\vb k$'
-    explain: 'Sec. 1.3.1: the matrix element of the periodic potential is $\sum_{\vb G} V_{\vb G}\,\delta_{\vb k''-\vb k,\vb G}$, Eq. (1.22), which gives the Laue condition $\vb k'' = \vb k + \vb G$, Eq. (1.23). Forward scattering is only the term $\vb G = 0$.'
+    explain: 'Sec. 1.3.1: the matrix element of the periodic potential is $\sum_{\vb G} V_{\vb G}\,\delta_{\vb k''-\vb k,\vb G}$, Eq. (1.19), which gives the Laue condition $\vb k'' = \vb k + \vb G$, Eq. (1.20). Forward scattering is only the term $\vb G = 0$.'
   - q: 'X-rays of wavelength $\lambda$ are reflected by lattice planes with spacing $d$. For first-order reflection ($n = 1$), which relation holds for the Bragg angle $\theta$ between the incoming beam and the planes?'
     options:
       - text: '$\sin\theta = \lambda/(2d)$'
@@ -104,6 +104,6 @@ questions:
       - text: '$\cos\theta = \lambda/(2d)$'
       - text: '$\sin\theta = \lambda/d$'
       - text: '$\sin\theta = 2d/\lambda$'
-    explain: 'Bragg''s law $2d\sin\theta = n\lambda$, Eq. (1.26) in Sec. 1.3.1, follows from the Laue condition and $\abs{\vb k''} = \abs{\vb k}$. The cosine appears only for the angle between $\vb k$ and the plane normal $\vb G$, which is $\pi/2 + \theta$.'
+    explain: 'Bragg''s law $2d\sin\theta = n\lambda$, Eq. (1.21) in Sec. 1.3.1, follows from the Laue condition and $\abs{\vb k''} = \abs{\vb k}$: the component of $\vb k$ along $-\vb G$ must be $\abs{\vb G}/2 = \pi n/d$. For the glancing angle $\theta$ between $\vb k$ and the planes this component is $\abs{\vb k}\sin\theta = (2\pi/\lambda)\sin\theta$. The cosine would belong to the angle between $\vb k$ and the plane normal.'
 ---
 Twelve questions on the central ideas of Chapter 1. Some have one correct answer, some several. Each explanation names the section to go back to.

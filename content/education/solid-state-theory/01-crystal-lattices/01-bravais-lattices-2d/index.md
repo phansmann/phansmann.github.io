@@ -61,11 +61,11 @@ $$
 In two dimensions the area of the primitive cell is obtained from the magnitude of the cross product $\vb a_1 \times \vb a_2$, evaluated as the $z$-component of the three-dimensional embedding:
 
 $$
-A_{\mathrm{p}}
-= \abs{\vb a_1 \times \vb a_2}
-= \lvert\det\!\begin{pmatrix} a/2 & a/2 \\ b/2 & -b/2 \end{pmatrix}\rvert
-= \lvert-\tfrac{ab}{4} - \tfrac{ab}{4}\rvert
-= \frac{ab}{2}. \tag{1.4}
+A_{\mathrm{p}} =
+\abs{\vb a_1 \times \vb a_2} =
+\lvert\det\!\begin{pmatrix} a/2 & a/2 \\ b/2 & -b/2 \end{pmatrix}\rvert =
+\lvert-\tfrac{ab}{4} - \tfrac{ab}{4}\rvert =
+\frac{ab}{2}. \tag{1.4}
 $$
 
 The conventional rectangular cell has area $A_{\mathrm{conv}} = ab$, so $A_{\mathrm{p}} = A_{\mathrm{conv}}/2$, in agreement with the fact that the conventional cell contains exactly 2 lattice points (one at the corner, one at the centre).

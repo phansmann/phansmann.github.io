@@ -8,58 +8,24 @@
 \usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
 \input{../../tvb-src/Colors.tex}
 \begin{document}
-\begin{tikzpicture}[
-      x={(1cm,0cm)},
-      y={(0.55cm,0.42cm)},
-      z={(0cm,1cm)},
-      scale=2.4,
-      edge/.style={black, thick, line cap=round},
-      hidden/.style={black!55, thick, dashed, line cap=round},
-      nnspring/.style={blue!70!black, very thick, decorate,
-                       decoration={coil, aspect=0.55,
-                         segment length=1.6mm, amplitude=0.9mm,
-                         pre length=1mm, post length=1mm}},
-      nnnspring/.style={red!75!black, very thick, decorate,
-                        decoration={coil, aspect=0.55,
-                          segment length=1.6mm, amplitude=0.9mm,
-                          pre length=1mm, post length=1mm}},
-    ]
-    % --- cube edges ---
-    % bottom face (the front-diagonal will be replaced by k_2 spring below;
-    % we still draw the four bottom edges)
-    \draw[edge] (0,0,0) -- (1,0,0) -- (1,1,0) -- (0,1,0) -- cycle;
-    % top face
-    \draw[edge] (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
-    % vertical edges (skip back-right one — replaced by k_1 spring)
-    \draw[edge] (0,0,0) -- (0,0,1);
-    \draw[edge] (1,0,0) -- (1,0,1);
-    \draw[edge] (0,1,0) -- (0,1,1);
-
-    % --- atoms (8 corner sites) ---
-    \foreach \p in {(0,0,0),(1,0,0),(0,1,0),(1,1,0),%
-                    (0,0,1),(1,0,1),(0,1,1),(1,1,1)} {%
-      \shade[ball color=black!55] \p circle (0.9pt);
-    }
-
-    % --- nn spring k_1: back-right vertical edge, length a ---
-    \draw[nnspring] (1,1,0) -- (1,1,1);
-    \node[blue!70!black, font=\small] at (0.5, 2.5) {$k_1$};
-    \node[blue!50!black, font=\scriptsize] at (1.0, 1.74) {(nn, $a$)};
-
-    % --- nnn spring k_2: face diagonal of bottom face, length sqrt(2) a ---
-    \draw[nnnspring] (0,0,0) -- (1,1,0);
-    \node[red!75!black, font=\small] at (0.7, 0.24) {$k_2$};
-    \node[red!55!black, font=\scriptsize] at (0.7, -0.4) {(nnn, $\sqrt{2}\,a$)};
-
-    % --- lattice constant a along the top-front edge ---
-    \draw[<->, thin, gray!70!black]
-      (0,0,1.18) -- node[midway, above, font=\footnotesize, gray!50!black] {$a$} (1,0,1.18);
-
-    % --- coordinate axes (lower-left, off the cube) ---
-    \begin{scope}[shift={(-0.55,0,0)}]
-      \draw[->, thin, gray!60!black] (0,0,0) -- (0.32,0,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$x$};
-      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0.32,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$y$};
-      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0,0.32) node[above, font=\scriptsize, gray!50!black]{$z$};
-    \end{scope}
+  \begin{tikzpicture}[xscale=2.5, yscale=1.8]
+    \draw[->,thick] (-0.1,0) -- (3.5,0) node[right] {$qa/2$};
+    \draw[->,thick] (0,-0.1) -- (0,2.6) node[above] {$\omega(\vb q)$};
+    \node[below,font=\footnotesize] at (0,-0.05) {$0$};
+    \node[below,font=\footnotesize] at (3.14159,-0.05) {$\pi$};
+    \node[below,font=\small] at (0,-0.35) {$\Gamma$};
+    \node[below,font=\small] at (3.14159,-0.35) {$X$};
+    \draw[thin,gray,dashed] (3.14159,0) -- (3.14159,2.4);
+    \draw[very thick,blue!70!black,domain=0:3.14159,samples=100,smooth]
+      plot (\x, {2.4*sin(\x*28.6479)});
+    \node[font=\footnotesize,blue!70!black,right] at (3.2,2.35) {$\omega_L$};
+    \draw[very thick,red!70!black,domain=0:3.14159,samples=100,smooth]
+      plot (\x, {1.697*sin(\x*28.6479)});
+    \node[font=\footnotesize,red!70!black,right] at (3.2,1.65) {$\omega_T$ ($2\!\times$)};
+    \draw[thin,dashed,gray] (0,2.4) -- (3.14159,2.4);
+    \node[left,font=\scriptsize] at (0,2.4) {$\sqrt{8k/M}$};
+    \draw[thin,dashed,gray] (0,1.697) -- (3.14159,1.697);
+    \node[left,font=\scriptsize] at (0,1.697) {$2\sqrt{k/M}$};
+    \node[font=\footnotesize,gray] at (1.6,2.55) {$\vb q = (q,0,0)$};
   \end{tikzpicture}
 \end{document}

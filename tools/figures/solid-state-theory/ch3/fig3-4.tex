@@ -8,45 +8,40 @@
 \usetikzlibrary{arrows.meta,math,backgrounds,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,angles,quotes,matrix,shadings,3d}
 \input{../../tvb-src/Colors.tex}
 \begin{document}
-\begin{tikzpicture}
-    % === LEFT PANEL: C_v vs T ===
-    \begin{scope}
-      \draw[->,thick] (-0.3,0) -- (5.5,0) node[right] {$T$};
-      \draw[->,thick] (0,-0.3) -- (0,3.8) node[above] {$C_V$};
-      % Dulong-Petit plateau
-      \draw[dashed,gray] (0,3.0) -- (5.2,3.0);
-      \node[left,font=\footnotesize] at (0,3.0) {$3\frac{N}{V}k_B$};
-      % Debye curve: T^3 at low T, saturates to constant
-      \draw[very thick,blue!70!black,domain=0:5.0,samples=150,smooth]
-        plot (\x, {3.0*(1 - exp(-0.4*\x*\x*\x))});
-      % Theta_D tick
-      \draw[thin] (1.8,-0.08) -- (1.8,0.08);
-      \node[below,font=\footnotesize] at (1.8,-0.08) {$\Theta_D$};
-      % T^3 label
-      \node[font=\footnotesize,blue!70!black] at (0.42,0.7) {$\sim T^3$};
-    \end{scope}
-    %
-    % === RIGHT PANEL: omega(q) with Debye + Einstein ===
-    \begin{scope}[xshift=7.5cm]
-      \draw[->,thick] (-0.3,0) -- (4.5,0) node[right] {$q$};
-      \draw[->,thick] (0,-0.3) -- (0,3.8) node[above] {$\omega(\vb q)$};
-      % acoustic branch (realistic, sin-like)
-      \draw[very thick,domain=0:3.8,samples=100,smooth]
-        plot (\x, {1.8*sin(\x*23.7)});
-      \node[font=\footnotesize,anchor=west] at (3.9,1.65) {acoustic};
-      % optical branch (realistic, slight downward curve)
-      \draw[very thick,domain=0:3.8,samples=80,smooth]
-        plot (\x, {2.8 - 0.3*sin(\x*23.7)});
-      \node[font=\footnotesize,anchor=west] at (3.9,2.55) {optical};
-      % Debye approximation: linear
-      \draw[thick,dashed,blue!70!black,domain=0:2.8,samples=2]
-        plot (\x, {0.65*\x});
-      \node[font=\footnotesize,blue!70!black,rotate=30] at (1.2,1.25) {$c_s q$};
-      \node[font=\footnotesize,blue!70!black] at (1.8,0.7) {Debye};
-      % Einstein approximation: flat line at omega_0
-      \draw[thick,dashed,red!70!black] (0,2.8) -- (3.8,2.8);
-      \node[font=\footnotesize,red!70!black,left] at (0,2.8) {$\omega_0$};
-      \node[font=\footnotesize,red!70!black] at (3.2,3.0) {Einstein};
+  \begin{tikzpicture}[
+      x={(1cm,0cm)},
+      y={(0.55cm,0.42cm)},
+      z={(0cm,1cm)},
+      scale=2.4,
+      edge/.style={black, thick, line cap=round},
+      nnspring/.style={blue!70!black, very thick, decorate,
+                       decoration={coil, aspect=0.55,
+                         segment length=1.6mm, amplitude=0.9mm,
+                         pre length=1mm, post length=1mm}},
+    ]
+    \draw[edge] (0,0,0) -- (1,0,0) -- (1,1,0) -- (0,1,0) -- cycle;
+    \draw[edge] (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
+    \draw[edge] (0,0,0) -- (0,0,1);
+    \draw[edge] (1,0,0) -- (1,0,1);
+    \draw[edge] (0,1,0) -- (0,1,1);
+    \draw[edge] (1,1,0) -- (1,1,1);
+    \draw[nnspring] (0,0,0) -- (0.5,0.5,0);
+    \draw[nnspring] (0,0,0) -- (0.5,0,0.5);
+    \foreach \p in {(0,0,0),(1,0,0),(0,1,0),(1,1,0),%
+                    (0,0,1),(1,0,1),(0,1,1),(1,1,1)} {%
+      \shade[ball color=black!55] \p circle (0.9pt);
+    }
+    \foreach \p in {(0.5,0.5,0),(0.5,0.5,1),(0.5,0,0.5),(0.5,1,0.5),(0,0.5,0.5),(1,0.5,0.5)} {%
+      \shade[ball color=red!60] \p circle (0.9pt);
+    }
+    \node[blue!70!black, font=\small, anchor=east] at (0.2,0,0.32) {$k$};
+    \node[blue!70!black, font=\small] at (0.36,0.2,-0.12) {$k$};
+    \draw[<->, thin, gray!70!black]
+      (0,0,-0.12) -- node[midway, below, font=\footnotesize, gray!50!black] {$a$} (1,0,-0.12);
+    \begin{scope}[shift={(-0.55,0,0)}]
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0.32,0,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$x$};
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0.32,0) node[right=-1pt, font=\scriptsize, gray!50!black]{$y$};
+      \draw[->, thin, gray!60!black] (0,0,0) -- (0,0,0.32) node[above, font=\scriptsize, gray!50!black]{$z$};
     \end{scope}
   \end{tikzpicture}
 \end{document}

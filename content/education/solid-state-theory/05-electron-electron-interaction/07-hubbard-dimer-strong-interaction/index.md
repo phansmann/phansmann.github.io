@@ -39,9 +39,9 @@ $$
 \begin{array}{c|l|l}
 N_e & \text{eigenstates} & \text{energy} \\\hline
 0 & \ket{0} & 0 \\
-1 & \tfrac{1}{\sqrt2}(\ket{\sigma,-} \pm \ket{-,\sigma}) & \varepsilon \pm t \\
+1 & \tfrac{1}{\sqrt2}(\ket{\sigma,-} \pm \ket{-,\sigma}) & \varepsilon \mp t \\
 2 & \ket{\uparrow,\uparrow},\ \ket{\downarrow,\downarrow} & 2\varepsilon \\
-3 & \tfrac{1}{\sqrt2}(\ket{\uparrow\downarrow,\sigma} \pm \ket{\sigma,\uparrow\downarrow}) & 3\varepsilon \mp t + U \\
+3 & \tfrac{1}{\sqrt2}(\ket{\uparrow\downarrow,\sigma} \pm \ket{\sigma,\uparrow\downarrow}) & 3\varepsilon \pm t + U \\
 4 & \ket{\uparrow\downarrow,\uparrow\downarrow} & 4\varepsilon + 2U
 \end{array} \tag{5.72}
 $$
@@ -52,8 +52,8 @@ $$
 R^\dagger H R =
 \begin{pmatrix}
 2\varepsilon & 0 & 0 & 0 \\
-0 & 2\varepsilon & 2t & 0 \\
-0 & 2t & 2\varepsilon + U & 0 \\
+0 & 2\varepsilon & -2t & 0 \\
+0 & -2t & 2\varepsilon + U & 0 \\
 0 & 0 & 0 & 2\varepsilon + U
 \end{pmatrix} . \tag{5.73}
 $$
@@ -62,7 +62,7 @@ Two eigenstates can be read off, $\tfrac{1}{\sqrt2}(\ket{\uparrow,\downarrow} + 
 
 {{< box type="key" >}}
 $$
-\begin{pmatrix} 2\varepsilon & 2t \\ 2t & 2\varepsilon + U \end{pmatrix}
+\begin{pmatrix} 2\varepsilon & -2t \\ -2t & 2\varepsilon + U \end{pmatrix}
 \quad\Longrightarrow\quad
 E_\mp = 2\varepsilon + \frac{U}{2} \mp \sqrt{4t^2 + \frac{U^2}{4}} . \tag{5.74}
 $$

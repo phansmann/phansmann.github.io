@@ -13,7 +13,7 @@ A widely used heuristic pair potential for covalently bonded systems is the **Mo
 
 $$
 \begin{align}
-v(r) \;=\; D\bigl(e^{-2\alpha(r - r_0)} - 2\,e^{-\alpha(r - r_0)}\bigr) , \tag{2.36}
+v(r) \;=\; D\bigl(e^{-2\alpha(r - r_0)} - 2\,e^{-\alpha(r - r_0)}\bigr) , \tag{2.27}
 \end{align}
 $$
 
@@ -31,7 +31,7 @@ $$
 \begin{align}
 v(r) \;\approx\; V_0 \;+\; \frac{K}{2}\,(r - r_0)^2 ,
 \qquad
-K \;=\; v''(r)\big|_{r = r_0} , \tag{2.37}
+K \;=\; v''(r)\big|_{r = r_0} , \tag{2.28}
 \end{align}
 $$
 

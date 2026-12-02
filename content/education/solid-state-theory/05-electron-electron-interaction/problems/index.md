@@ -1,8 +1,8 @@
 ---
 title: "Problems for Chapter 5"
 section: "P"
-description: "Fermionic operator algebra, spin and the Coulomb interaction in second quantization, and the two-site Hubbard model with its superexchange energy."
-minutes: 150
+description: "Fermionic operator algebra, spin and the Coulomb interaction in second quantization."
+minutes: 110
 weight: 900
 ---
 {{< box type="exercise" title="Problem 5.1: Fermionic algebra" >}}
@@ -31,14 +31,4 @@ Using the representation [Eq. (5.37)](../04-one-and-two-particle-operators/) of 
 (b) Compute the Fourier transform $\tilde U(\vb q) = \int \dd^3r\; e^{-i\vb q\cdot\vb r}\,e^2/r$ and confirm $\tilde U(\vb q) = 4\pi e^2/\vb q^2$. *Hint:* regularise with a Yukawa factor $e^{-\lambda r}$ and take $\lambda \to 0^+$ at the end.
 
 (c) Discuss the physical origin and resolution of the divergence of $\tilde U(\vb q)$ at $\vb q = 0$ in the homogeneous electron gas.
-{{< /box >}}
-
-{{< box type="exercise" title="Problem 5.4: The two-site Hubbard model" >}}
-Consider the Hubbard model [Eq. (5.52)](../05-models-in-second-quantization/) on just two sites ($\vb R \in \{1,2\}$) with hopping $t$ and on-site repulsion $U$, at half filling (two electrons).
-
-(a) Enumerate the basis of the two-electron Hilbert space. Using $\dim\mathcal F^{(2)} = \binom{4}{2}$, how many states are there?
-
-(b) Restrict to the $S_z = 0$ sector and write the Hamiltonian as a matrix in the basis of the two singly-occupied and two doubly-occupied configurations. Diagonalise it.
-
-(c) Show that the ground state is a spin singlet, and that for $U \gg t$ its energy is lowered relative to the fully localised state by the **superexchange** energy $J = 4t^2/U$. Comment on why this favours antiferromagnetic correlations.
 {{< /box >}}

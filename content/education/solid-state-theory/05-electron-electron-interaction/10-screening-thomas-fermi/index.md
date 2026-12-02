@@ -1,76 +1,68 @@
 ---
-title: "Screening I: dielectric function and Thomas-Fermi theory"
+title: "Screening I: dielectric function, Lindhard theory and the Thomas-Fermi limit"
 section: "5.7"
-description: "The dielectric function and the charge susceptibility of the electron gas, Thomas-Fermi theory and the exponential screening of a point charge."
-minutes: 25
+description: "The dielectric function and the charge susceptibility of the electron gas, the Lindhard susceptibility of independent electrons, its long-wavelength Thomas-Fermi limit and the exponential screening of a point charge."
+minutes: 30
 weight: 100
 ---
 In classical electrodynamics the polarisation of a medium and its dielectric constant are introduced phenomenologically. Here we want a microscopic derivation for the electron gas. The setup is the following: we bring an external charge into the electron gas. The mobile electrons respond, and the potential that is actually felt inside the system is the sum of the external potential and the potential of the rearranged electrons.
 
 ## 5.7.1 Dielectric function and susceptibility
 
-We need the external potential $\Phi^{\mathrm{ext}}$ and the total potential $\Phi$, as well as the external charge density $\rho^{\mathrm{ext}}$, the induced charge density $\rho^{\mathrm{ind}}$ and the total charge density $\rho = \rho^{\mathrm{ext}} + \rho^{\mathrm{ind}}$. In Fourier space they are related by
-
-$$
-\begin{align}
-\Phi^{\mathrm{ext}}(\vb q) &= \varepsilon(\vb q)\,\Phi(\vb q) && \text{(definition of the \textbf{dielectric function})}, \notag \\
-q^2\,\Phi^{\mathrm{ext}}(\vb q) &= 4\pi\,\rho^{\mathrm{ext}}(\vb q) && \text{(Poisson equation, external)}, \notag \\
-q^2\,\Phi(\vb q) &= 4\pi\,\rho(\vb q) && \text{(Poisson equation, total)}, \notag \\
-\rho^{\mathrm{ind}}(\vb q) &= \rho(\vb q) - \rho^{\mathrm{ext}}(\vb q) = \chi(\vb q)\,\Phi(\vb q) && \text{(definition of the \textbf{susceptibility})}. \tag{5.109}
-\end{align}
-$$
-
-The susceptibility $\chi(\vb q)$ is a response function: it tells us how much charge is induced by a given total potential, to linear order. Combining the four relations gives our target:
+An external charge density $\rho^{\mathrm{ext}}$ induces a charge density $\rho^{\mathrm{ind}}$ in the electron gas. The electrons feel the total potential $\Phi$, which obeys the Poisson equation with the total charge, $q^2\Phi(\vb q) = 4\pi\bigl(\rho^{\mathrm{ext}}(\vb q) + \rho^{\mathrm{ind}}(\vb q)\bigr)$ in Fourier space. For weak perturbations the induced charge is linear in the total potential, $\rho^{\mathrm{ind}}(\vb q) = \chi(\vb q)\,\Phi(\vb q)$, which defines the **susceptibility** $\chi(\vb q)$. Solving for $\Phi$ gives $\Phi(\vb q) = \Phi^{\mathrm{ext}}(\vb q)/\varepsilon(\vb q)$, with the external potential $\Phi^{\mathrm{ext}}(\vb q) = 4\pi\rho^{\mathrm{ext}}(\vb q)/q^2$ and the **dielectric function**
 
 {{< box type="key" >}}
 $$
-\varepsilon(\vb q) = 1 - \frac{4\pi}{q^2}\,\chi(\vb q) = 1 - \frac{4\pi}{q^2}\,\frac{\rho^{\mathrm{ind}}(\vb q)}{\Phi(\vb q)} . \tag{5.110}
+\varepsilon(\vb q) = 1 - \frac{4\pi}{q^2}\,\chi(\vb q) . \tag{5.111}
 $$
 {{< /box >}}
 
-Note the self-consistency hidden in $q^2\Phi(\vb q) = 4\pi\bigl(\rho^{\mathrm{ext}}(\vb q) + \rho^{\mathrm{ind}}(\vb q)\bigr)$: the total potential depends on the induced charge, which in turn is caused by the total potential. The task is to compute $\rho^{\mathrm{ind}}$ for a given $\Phi$.
+The self-consistency is hidden in $\chi$: the induced charge depends on the total potential, which in turn contains the induced charge. The task is to compute $\chi(\vb q)$ for the electron gas.
 
-## 5.7.2 Thomas-Fermi theory
+## 5.7.2 Lindhard theory
 
-Solving the full many-electron Schrödinger equation in the presence of $\Phi$ is impossible. We start instead from a *single-particle* Schrödinger equation for an electron (charge $-e$) in the total electrostatic potential $\phi(\vb r)$,
-
-$$
-\displaystyle -\frac{\hbar^2\nabla^2}{2m}\,\psi_i(\vb r) - e\,\phi(\vb r)\,\psi_i(\vb r) = \varepsilon_i\,\psi_i(\vb r) . \tag{5.111}
-$$
-
-**Approximation 1.** We assume that $\phi(\vb r)$ varies slowly in space. The system can then be divided into subsystems that are small enough for $\phi$ to be constant within each of them, yet large enough to be treated as a free electron gas in thermal equilibrium. In each subsystem the free-electron parabola is simply shifted by the local potential energy $-e\phi(\vb r)$, while the chemical potential $\mu$ is the same everywhere (Fig. 5.12). The local electron density is
+We treat the electrons as independent particles in the total potential, $H = H_0 + H_1$ with $H_0 = -\hbar^2\nabla^2/2m$ and $H_1 = -e\,\phi(\vb r)$ for an electron of charge $-e$. In thermal equilibrium the one-particle density matrix of independent fermions is the Fermi function of the single-particle Hamiltonian, $f(H) = [e^{\beta(H - \mu)} + 1]^{-1}$, and the electron density is its diagonal, $n(\vb r) = 2\mel{\vb r}{f(H)}{\vb r}$ (the factor 2 counts the spin). We need $f(H)$ to first order in $H_1$. For $f(x) = x^n$ the first-order term of $(H_0 + H_1)^n$ is $\sum_{m=0}^{n-1}H_0^m H_1 H_0^{n-1-m}$, whose matrix element between eigenstates $\ket a$, $\ket b$ of $H_0$ is $(\varepsilon_a^n - \varepsilon_b^n)/(\varepsilon_a - \varepsilon_b)\,\mel{a}{H_1}{b}$. By linearity, for any $f$ that can be expanded in powers,
 
 $$
-n(\vb r) = \int\frac{\dd^3k}{4\pi^3}\,\frac{1}{e^{\beta\left(\frac{\hbar^2k^2}{2m} - e\phi(\vb r) - \mu\right)} + 1} . \tag{5.112}
+\mel{a}{f(H_0 + H_1)}{b} \;=\; f(\varepsilon_a)\,\delta_{ab} \;+\; \frac{f(\varepsilon_a) - f(\varepsilon_b)}{\varepsilon_a - \varepsilon_b}\,\mel{a}{H_1}{b} \;+\; \mathcal{O}(H_1^2) , \tag{5.112}
 $$
 
-Without the potential the density is $n_0(\mu) = \int\frac{\dd^3k}{4\pi^3}\bigl[e^{\beta(\hbar^2k^2/2m - \mu)} + 1\bigr]^{-1}$. The potential therefore acts as a position-dependent shift of the chemical potential,
+with the derivative $f'(\varepsilon_a)$ in place of the fraction for $\varepsilon_a = \varepsilon_b$. The eigenstates of $H_0$ are plane waves $\ket{\vb k}$ with $\varepsilon_{\vb k} = \hbar^2k^2/2m$ and occupations $f_{\vb k} = f(\varepsilon_{\vb k})$. With $\phi(\vb r) = \sum_{\vb q}\phi(\vb q)\,e^{i\vb q\cdot\vb r}$ the perturbation connects $\ket{\vb k}$ only to $\ket{\vb k + \vb q}$, with $\mel{\vb k+\vb q}{H_1}{\vb k} = -e\,\phi(\vb q)$. The Fourier component of the density, $n(\vb q) = \frac{2}{V}\sum_{\vb k}\mel{\vb k+\vb q}{f(H)}{\vb k}$, therefore changes to first order by
 
 $$
-n(\vb r) = n_0\bigl(\mu + e\phi(\vb r)\bigr) . \tag{5.113}
+\delta n(\vb q) \;=\; -\frac{2e}{V}\sum_{\vb k}\frac{f_{\vb k+\vb q} - f_{\vb k}}{\varepsilon_{\vb k+\vb q} - \varepsilon_{\vb k}}\;\phi(\vb q) . \tag{5.113}
 $$
 
-{{< fig src="fig5-12.svg" caption="**Figure 5.12:** Approximation 1 of Thomas-Fermi theory. In a slowly varying potential every region of space is treated as a free electron gas whose parabola is shifted by the local potential energy $-e\phi(\vb r)$ and filled up to the common chemical potential $\mu$." alt="Five parabolas along a position axis, shifted by a curved potential energy and all filled up to a common dashed chemical potential." width="540" >}}
-
-**Approximation 2.** For weak potentials we linearise in $\phi(\vb r)$. The induced charge density is
-
-$$
-\rho^{\mathrm{ind}}(\vb r) = -e\Bigl(n_0\bigl(\mu + e\phi(\vb r)\bigr) - n_0(\mu)\Bigr) \simeq -e^2\,\frac{\partial n_0}{\partial \mu}\,\phi(\vb r) . \tag{5.114}
-$$
-
-Comparison with Eq. (5.109) gives a susceptibility that does not depend on $\vb q$, and with Eq. (5.110)
+With $\rho^{\mathrm{ind}} = -e\,\delta n$ we can read off the
 
 {{< box type="key" >}}
 $$
-\chi^{\mathrm{TF}} = -e^2\,\frac{\partial n_0}{\partial \mu},
+\text{\textbf{Lindhard susceptibility}}\qquad
+\chi(\vb q) = \frac{2e^2}{V}\sum_{\vb k}\frac{f_{\vb k+\vb q} - f_{\vb k}}{\varepsilon_{\vb k+\vb q} - \varepsilon_{\vb k}} . \tag{5.114}
+$$
+{{< /box >}}
+
+Since $f$ decreases with energy, every term is negative, $\chi < 0$ and $\varepsilon(\vb q) > 1$: the electrons always screen. The numerator is non-zero only if one of the two states $\vb k$, $\vb k + \vb q$ is occupied and the other one empty. Screening is the creation of virtual particle-hole pairs across the Fermi surface, weighted with the inverse of their energy.
+
+## 5.7.3 The Thomas-Fermi limit
+
+For $q \to 0$ the fraction in Eq. (5.114) becomes the derivative $\partial f/\partial\varepsilon = -\partial f/\partial\mu$, and with $n_0 = \frac2V\sum_{\vb k}f_{\vb k}$
+
+{{< box type="key" >}}
+$$
+\chi^{\mathrm{TF}} = \chi(q \to 0) = -e^2\,\frac{\partial n_0}{\partial \mu},
 \qquad
-\varepsilon^{\mathrm{TF}}(\vb q) = 1 + \frac{4\pi e^2}{q^2}\,\frac{\partial n_0}{\partial \mu} = 1 + \frac{k_{\mathrm{TF}}^2}{q^2},
+\varepsilon^{\mathrm{TF}}(\vb q) = 1 + \frac{k_{\mathrm{TF}}^2}{q^2},
 \qquad
 k_{\mathrm{TF}}^2 = 4\pi e^2\,\frac{\partial n_0}{\partial \mu} . \tag{5.115}
 $$
 {{< /box >}}
 
 $k_{\mathrm{TF}}$ is the **Thomas-Fermi wave number**. At $T = 0$, $\partial n_0/\partial\mu$ is the density of states at the Fermi energy, $mk_F/(\pi^2\hbar^2)$, so that $k_{\mathrm{TF}}^2 = 4mk_Fe^2/(\pi\hbar^2)$.
+
+The result has a simple real-space interpretation. A potential with only small Fourier components varies slowly in space. Every region then behaves like a free electron gas whose parabola is shifted by the local potential energy $-e\phi(\vb r)$ and filled up to the common chemical potential $\mu$ (Fig. 5.12). The local density is $n_0(\mu + e\phi(\vb r))$, and to linear order the induced charge is $\rho^{\mathrm{ind}} = -e^2(\partial n_0/\partial\mu)\,\phi$, i.e. $\chi^{\mathrm{TF}}$. This local approximation is the original **Thomas-Fermi theory**. The Lindhard function contains it as its long-wavelength limit.
+
+{{< fig src="fig5-12.svg" caption="**Figure 5.12:** Thomas-Fermi picture. In a slowly varying potential every region of space is treated as a free electron gas whose parabola is shifted by the local potential energy $-e\phi(\vb r)$ and filled up to the common chemical potential $\mu$." alt="Five parabolas along a position axis, shifted by a curved potential energy and all filled up to a common dashed chemical potential." width="540" >}}
 
 {{< box type="example" title="Example 5.3: Screened point charge" >}}
 For an external point charge $Q$,
@@ -94,14 +86,12 @@ The electrons accumulate around (or are depleted from) the external charge and c
 
 {{< fig src="fig5-13.svg" caption="**Figure 5.13:** Thomas-Fermi screening of a point charge $Q$ in the electron gas: bare Coulomb potential and screened potential Eq. (5.116)." alt="The bare potential Q over r and the faster decaying screened potential against k_TF times r, with a dashed line at r equal to the screening length." width="440" >}}
 
-**Back to jellium.** With the screened interaction $4\pi e^2/(q^2 + k_{\mathrm{TF}}^2)$ in place of $4\pi e^2/q^2$, the problematic terms of [Eq. (5.101)](../09-electron-gas-in-hartree-fock/) become
+**Back to jellium.** With the screened interaction $4\pi e^2/(q^2 + k_{\mathrm{TF}}^2)$ in place of $4\pi e^2/q^2$, the problematic terms of [Eq. (5.103)](../09-electron-gas-in-hartree-fock/) become
 
 $$
-\sum_{\vb k,\vb q,\sigma}\frac{4\pi e^2}{q^2 + k_{\mathrm{TF}}^2}\,\bigl(n_0 - n_0\bigr)\,\delta_{\vb q,0}\;c^\dagger_{\vb k-\vb q,\sigma}c_{\vb k\sigma} = 0 , \tag{5.117}
+\sum_{\vb k,\vb q,\sigma}\frac{4\pi e^2}{q^2 + k_{\mathrm{TF}}^2}\,\bigl(n_0 - n_0\bigr)\,\delta_{\vb q,0}\;c^\dagger_{\vb k+\vb q,\sigma}c_{\vb k\sigma} = 0 , \tag{5.117}
 $$
 
 and the cancellation between the Hartree potential and the positive background is now a subtraction of two finite quantities.
 
-{{< box type="remark" >}}
-A critical remark is in order. We used Hartree-Fock for the interacting problem, but the screening that repairs it was derived from an approximation that assumes non-interacting electrons. One could think of introducing self-consistency in a combined Hartree-Fock and Thomas-Fermi scheme. This is not worthwhile, because the Thomas-Fermi approximation itself is not good enough. Its weak point is Approximation 1, which is dubious and, as we will see now, unnecessary: it can be avoided by simple perturbation theory.
-{{< /box >}}
+This repair is not fully consistent: we used Hartree-Fock for the interacting problem, but the screening was derived for non-interacting electrons.

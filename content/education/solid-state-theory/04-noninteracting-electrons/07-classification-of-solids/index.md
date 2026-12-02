@@ -1,7 +1,7 @@
 ---
 title: "Electronic Classification of Solids"
 section: "4.5"
-description: "The many-electron ground state of non-interacting electrons, the Fermi energy, and how electron counting separates metals from semiconductors and insulators."
+description: "The many-electron ground state of non-interacting electrons, the Fermi energy, how electron counting separates metals from semiconductors and insulators, and where the counting fails (Mott insulators)."
 minutes: 12
 weight: 70
 ---
@@ -47,7 +47,7 @@ $$
 \end{align}
 $$
 
-Because of the spin degeneracy (and assuming no spin-orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $Z_e'$ valence electrons in total (summed over its $N_{\mathrm{at}}$ atoms), then $N_e = Z_e' N$, and one fills $Z_e'/2$ bands per spin direction.
+Because of the spin degeneracy (and assuming no spin-orbit coupling), each band and $\vb k$-point accommodates two electrons. In each band there are exactly $N$ allowed $\vb k$-values, so a single non-degenerate band holds $2N$ electrons. If the unit cell contains $n_v$ valence electrons in total (summed over its $N_{\mathrm{at}}$ atoms), then $N_e = n_v N$, and one fills $n_v/2$ bands per spin direction.
 
 ## 4.5.3 Metals, semiconductors, and insulators
 
@@ -59,10 +59,12 @@ There are two qualitatively different scenarios:
 
 ## 4.5.4 Electron-counting rules
 
-The electronic classification can often be predicted from simple electron counting. Let $Z_e'$ be the number of valence electrons per unit cell:
+Since every band holds two electrons per primitive cell, the number $n_v$ of valence electrons per cell often decides the classification:
 
-- **Odd $Z_e'$:** The topmost occupied band is necessarily only half-filled $\Rightarrow$ **metal**. Examples: alkali metals (Li, Na, K with $Z_e' = 1$), noble metals (Cu, Ag, Au with $Z_e' = 1$ in the $s$-band), trivalent metals (Al, Ga with $Z_e' = 3$).
+- **Odd $n_v$:** the highest occupied band is half filled $\Rightarrow$ **metal**. Examples: Na ($n_v = 1$), Al ($n_v = 3$).
 
-- **Even $Z_e'$:** The topmost occupied band could be completely filled, leading to a semiconductor or insulator. However, this is only the case if there is a gap between the filled and empty bands. If bands overlap, the material remains metallic despite having an even number of electrons. Examples of the first case: Si, Ge (diamond structure, $Z_e' = 8$ per 2-atom cell, semiconductor), NaCl ($Z_e' = 8$, insulator). Example of the second case: alkaline-earth metals (Be, Mg, Ca with $Z_e' = 2$, metallic because $s$- and $p$-bands overlap).
+- **Even $n_v$:** the occupied bands can be completely filled. The crystal is a semiconductor or insulator if a gap separates them from the empty bands, as in diamond and GaAs ($n_v = 8$ per two-atom cell) or MgO ($n_v = 8$). If bands overlap, it remains a metal (Ca, $n_v = 2$) or a semimetal with a small overlap (Bi, $n_v = 10$ per two-atom cell).
+
+The rule holds for non-interacting electrons. CoO has an odd number of electrons per primitive cell and is nevertheless an insulator: the Coulomb repulsion localises the $d$ electrons (a Mott insulator, [Chapter 5](../../05-electron-electron-interaction/)).
 
 {{< fig src="fig4-5.svg" width="520" alt="Three band schemes: a metal with one band filled up to the dashed Fermi energy, a semiconductor with a filled valence band and an empty conduction band separated by a small gap Delta, and an insulator with a large gap." caption=`**Figure 4.5:** Schematic band filling for a metal (partially filled band, Fermi energy inside a band), a semiconductor (small gap), and an insulator (large gap). The shaded regions indicate filled states.` >}}
