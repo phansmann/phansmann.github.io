@@ -11,6 +11,14 @@
   <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
 </section>
 {{ end }}
+{{- $notes := where .Sections "Layout" "notes" }}
+{{ with $notes }}
+<section class="row">
+  <h2>Lecture notes</h2>
+  <p class="row-sub">Notes of earlier lecture courses as PDF, without study units on this site.</p>
+  <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
+</section>
+{{ end }}
 {{- $topics := where .Sections "Layout" "topic" }}
 {{ with $topics }}
 <section class="row">

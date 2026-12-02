@@ -32,3 +32,9 @@ ssth:
     "Contents/Part3.tex": "03-phonons"
     "Contents/Part4.tex": "04-noninteracting-electrons"
     "Contents/Part5.tex": "05-electron-electron-interaction"
+cm:
+  title: "Theoretical Physics 1: Classical Mechanics"
+  course: "/education/classical-mechanics"
+  commit: "4a8a4b8"          # notes repository (SS2021/latex_notes), 2026-12-02 (open notes removed, disclaimer page)
+  converted: "none (PDF only, no study units yet)"
+  pdf: "notes.pdf compiled locally from 4a8a4b8 (latexmk with biber, clean copy via git archive), 195 pages"

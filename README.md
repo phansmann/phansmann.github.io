@@ -50,6 +50,9 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   chapter, one page bundle per lesson (`section`, `minutes`, `weight`), `problems/`, and `quiz.md` with
   `layout: "quiz"` (questions in the front matter). The lecture notes go next to it as `notes.pdf`.
 - A topic (crash course, spin-off, special) sets `layout: "topic"` and holds its lessons directly.
+- Lecture notes offered only as a PDF set `layout: "notes"`: `_index.md` (description, contents) and
+  `notes.pdf`, shown in the row "Lecture notes" of the Education page. Turning one into a course later means
+  switching to `layout: "course"` and adding the lessons.
 - Lessons converted from LaTeX notes: the version is recorded in `data/notes-sources.yaml`, and
   `tools/notes-update.md` describes how to carry a revision of the notes over. Pages that repeat course
   text show it with `{{< include "/education/..." "3.5.6" >}}` instead of copying it.
