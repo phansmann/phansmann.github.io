@@ -5,6 +5,16 @@
 # `confirmed: true` is required before a figure under the second rule is shown on the site.
 # `short`: the visible credit line next to the thumbnail (the full `credit` is the tooltip).
 
+- arxiv: "2612.00835"
+  file: "pubfigs/2612-00835.webp"
+  alt: "Band structure of silicon from the LDA target and from the inverted Kohn-Sham potential, lying on top of each other"
+  caption: "LDA band structure of silicon from the target calculation (dashed) and from the potential recovered by the inverse Kohn-Sham method in the projector-augmented-wave framework (solid): the two coincide across occupied and unoccupied bands."
+  credit: "Figure from: P. Dabbaghi, Y. Schmerwitz, V. Korpelin, H. Jónsson, P. Hansmann, J. M. Garcia Lastra, P. de Silva, E. Ö. Jónsson, Kohn-Sham Inversion within the Projector-Augmented-Wave Method, arXiv:2612.00835 (2026), Fig. 1(a), CC BY 4.0, cropped and resized."
+  licence: "CC BY 4.0 (arXiv version)"
+  rule: "open licence"
+  short: "Figure from the preprint, CC BY 4.0, cropped and resized."
+  source: "https://arxiv.org/e-print/2612.00835 (figures/LDA_bandstructures.pdf, panel (a))"
+
 - arxiv: "2611.20263"
   file: "pubfigs/2611-20263.webp"
   alt: "Grid of twelve DMFT spectral functions for adatom lattices on cubic boron nitride"
