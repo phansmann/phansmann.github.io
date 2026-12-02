@@ -7,15 +7,7 @@
 {{ with $courses }}
 <section class="row">
   <h2>Full courses</h2>
-  <p class="row-sub">Lecture courses at Friedrich-Alexander-Universität Erlangen-Nürnberg, with notes, study units and self-assessment.</p>
-  <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
-</section>
-{{ end }}
-{{- $notes := where .Sections "Layout" "notes" }}
-{{ with $notes }}
-<section class="row">
-  <h2>Lecture notes</h2>
-  <p class="row-sub">Notes of earlier lecture courses as PDF, without study units on this site.</p>
+  <p class="row-sub">Lecture courses at Friedrich-Alexander-Universität Erlangen-Nürnberg: lecture notes, and for most courses study units and self-assessment.</p>
   <div class="posters">{{ range .ByWeight }}{{ partial "poster.html" . }}{{ end }}</div>
 </section>
 {{ end }}
