@@ -16,7 +16,7 @@ It is half covalent and half ionic at every bond length. Near equilibrium that i
 
 The script computes both curves in the cc-pVDZ basis (ten orbitals for H₂). The exact answer is full configuration interaction (FCI): the Hamiltonian diagonalised in the space of all Slater determinants of two electrons in ten orbitals.
 
-{{< fig src="h2_curves.svg" alt="Potential energy curves of H2: Hartree-Fock and exact, relative to two hydrogen atoms, for bond lengths from 0.4 to 3 angstrom" caption="**Figure 1:** H₂ in the cc-pVDZ basis, energy relative to two hydrogen atoms. Both curves have their minimum at $R \approx 0.75$ Å. The exact binding energy in this basis is 4.49 eV (experiment 4.75 eV, the rest is missing in the basis), RHF gives 3.54 eV. At $R = 3$ Å the exact curve has reached the two atoms, RHF lies 4.7 eV above them." >}}
+{{< fig src="h2_curves.svg" alt="Potential energy curves of H2: Hartree-Fock and exact, relative to two hydrogen atoms, for bond lengths from 0.4 to 3 angstrom" caption="**Figure 1:** H₂ in the cc-pVDZ basis, energy relative to two hydrogen atoms. Both curves have their minimum at $R \approx 0.75$ Å. The binding energy with FCI in this basis is 4.49 eV (the exact value is 4.75 eV, the rest is missing in the basis), RHF gives 3.54 eV. At $R = 3$ Å the exact curve has reached the two atoms, RHF lies 4.7 eV above them." >}}
 
 ## The Hamiltonian in second quantisation
 

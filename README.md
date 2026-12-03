@@ -58,7 +58,13 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   `tools/notes-update.md` describes how to carry a revision of the notes over. Pages that repeat course
   text show it with `{{< include "/education/..." "3.5.6" >}}` instead of copying it.
 - Shortcodes: `box` (key, remark, example, insight, side, exercise), `reveal` (fold-out answer), `fig`,
-  `video`, `sim` (interactive figure; `widget="true"` gives the script an empty div).
+  `video`, `sim` (interactive figure; `widget="true"` gives the script an empty div), `pycode` (an excerpt
+  of the topic's Python script: `{{< pycode has="def name(" >}}` shows the first block of the file, split at
+  double blank lines, that contains the text, so a lesson quotes the script instead of copying it).
+- A topic may carry a script for download: `script: "name.py"` in its `_index.md`, the file next to it. The
+  topic page then shows a download button with the licence line (MIT). Stretching Hydrogen does this.
+- Code is highlighted with CSS classes (`[markup.highlight] noClasses = false` in `hugo.toml`, colours in
+  `.chroma` in `main.css`), because inline styles are blocked by the Content Security Policy.
 - Formulas: `$...$` inline, `$$...$$` display, numbered with `\tag{}`. A line inside `$$...$$` must not
   start with `+`, `-` or `=`. A LaTeX error stops the build.
 
@@ -79,6 +85,10 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
   `tools/figures/build.sh tools/figures/crystal-field`. Figures with many shaded facets are published as
   WebP with `tools/figures/rasterise.py`. `tools/figures/research/art.py` draws the posters of the
   research page and the page banners. `tools/figures/zeta/` makes the prime-staircase figure.
+  `tools/figures/stretching-hydrogen/figures.py` runs the script of the Stretching Hydrogen topic (about a
+  minute) and draws the figures of its episodes, the comparison with the IPT data of the home animation and
+  the poster `assets/posters/hydrogen.svg`. The home animation links to that topic (`heroLink` in
+  `content/_index.md`, the optional `link` of the `sim` partial).
 
 ## Security rules
 

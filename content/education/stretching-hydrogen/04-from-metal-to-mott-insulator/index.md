@@ -16,14 +16,14 @@ At small $R$ the band is about as wide as the bare one, $2D \approx 150$ eV at $
 
 {{< fig src="z.svg" alt="Quasi-particle weight against R for exact diagonalisation and iterated perturbation theory: both start near 1 and drop to zero near R = 2.1 angstrom" caption="**Figure 4:** Quasi-particle weight $Z$. The two solvers agree up to $R \approx 1.3$ Å, where $Z$ is still above 0.7. Closer to the transition exact diagonalisation gives a smaller $Z$." >}}
 
-Both solvers lose the metal between $U/D = 3.18$ ($R = 2.05$ Å) and $U/D = 3.46$ ($R = 2.10$ Å). The most accurate solvers place this end point of the metallic solution, $U_{c2}$, near $2.9\,D$ (numerical renormalisation group, R. Bulla, Phys. Rev. Lett. 83, 136 (1999)). Here it comes out higher: for exact diagonalisation because of the small bath and the fit, for IPT because its self-energy is approximate.
+Both solvers lose the metal between $U/D = 3.18$ ($R = 2.05$ Å) and $U/D = 3.46$ ($R = 2.10$ Å). The most accurate solvers place this end point of the metallic solution, $U_{c2}$, at $2.94\,D$ (numerical renormalisation group, R. Bulla, Phys. Rev. Lett. 83, 136 (1999)). The same paper gives $3.3\,D$ for IPT, inside the interval found here. For exact diagonalisation the interval lies above $2.94\,D$ because the bath is small and fitted.
 
 ## Exact solver, approximate bath
 
 The two columns of Figure 3 differ in a characteristic way. IPT gives smooth Hubbard bands, but its self-energy is an approximation. Exact diagonalisation solves its impurity exactly, but the impurity has only five bath orbitals: its Green's function consists of a few poles, and the Hubbard bands break up into stripes. Low energies, where the fit is best, come out reliably, as $Z$ shows. More bath orbitals make the stripes finer, at the price of a larger Hilbert space: seven bath orbitals already need 4900 determinants for the ground state.
 
 {{< box type="side" title="What the calculation does not ask" >}}
-The loop looks for a paramagnetic solution: spin up and spin down are treated alike. At half filling on a lattice like this one, the true ground state at large $U$ is an antiferromagnet, which a calculation with two sublattices would find. The loop also only follows the metal from small $R$. Coming from the insulator, the insulating solution survives down to a smaller $U_{c1}$, and between $U_{c1}$ and $U_{c2}$ both solutions coexist.
+The loop looks for a paramagnetic solution: spin up and spin down are treated alike. At half filling on a lattice like this one, the true ground state at large $U$ is an antiferromagnet, which a calculation with two sublattices would find. The loop also only follows the metal from small $R$. Coming from the insulator, the insulating solution survives down to a smaller $U_{c1} \approx 2.5\,D$ (same reference), and between $U_{c1}$ and $U_{c2}$ both solutions coexist.
 {{< /box >}}
 
 {{< box type="exercise" title="Things to try with the script" >}}
