@@ -4,7 +4,7 @@
     <h1>{{ .Params.headline }}</h1>
     <div class="lede">{{ .Content }}</div>
   </div>
-  {{ partial "sim.html" (dict "page" . "name" "hydrogen" "caption" .Params.heroCaption) }}
+  {{ partial "sim.html" (dict "page" . "name" "hydrogen" "caption" .Params.heroCaption "link" .Params.heroLink) }}
 </div>
 
 {{ with site.GetPage "/research" }}
