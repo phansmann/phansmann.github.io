@@ -71,7 +71,7 @@ questions:
       - text: '$\cre{\lambda_i}\cre{\lambda_j}\ann{\lambda_l}\ann{\lambda_k}$'
       - text: '$\cre{\lambda_l}\cre{\lambda_k}\ann{\lambda_i}\ann{\lambda_j}$'
       - text: '$\cre{\lambda_i}\cre{\lambda_j}\ann{\lambda_i}\ann{\lambda_j}$'
-    explain: 'Particle 1 goes from $l$ to $i$ and particle 2 from $k$ to $j$, so the indices are nested: $\hat a^\dagger_i\hat a^\dagger_j\hat a_k\hat a_l$ (Sec. 1.5). For fermions the second option has the opposite sign, because exchanging $k \leftrightarrow l$ in the operator string changes the sign.'
+    explain: 'Particle 1 goes from $l$ to $i$ and particle 2 from $k$ to $j$, so the indices are nested: $\hat a^\dagger_i\hat a^\dagger_j\hat a_k\hat a_l$ (Sec. 1.5). For fermions the string with $\hat a_l\hat a_k$ at the end has the opposite sign, because exchanging $k \leftrightarrow l$ in the operator string changes the sign.'
   - q: 'Which statements about the Coulomb interaction in the momentum basis, Eq. (1.58), are correct?'
     options:
       - text: 'The total momentum of the two scattering particles is conserved.'

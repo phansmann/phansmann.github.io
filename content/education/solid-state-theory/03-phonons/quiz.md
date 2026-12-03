@@ -62,7 +62,7 @@ questions:
         correct: true
       - text: 'The temperature above which $C_V$ grows as $T^3$'
       - text: '$\hbar\bar c_s\pi/(a k_B)$, with $\pi/a$ the boundary of the first Brillouin zone along a cubic axis'
-    explain: 'The Debye model replaces the Brillouin zone by a sphere of radius $q_D$ that holds $N$ wavevectors and defines $\Theta_D = \hbar\omega_D/k_B$ with the Debye frequency $\omega_D = \bar c_s q_D$, Eq. (3.46) (Sec. 3.5). The first option is the Einstein temperature $\Theta_E$, Eq. (3.47). The $T^3$ law holds for $T \ll \Theta_D$, not above (Sec. 3.6.4).'
+    explain: 'The Debye model replaces the Brillouin zone by a sphere of radius $q_D$ that holds $N$ wavevectors and defines $\Theta_D = \hbar\omega_D/k_B$ with the Debye frequency $\omega_D = \bar c_s q_D$, Eq. (3.46) (Sec. 3.5). The Einstein temperature $\Theta_E$, Eq. (3.47), is $\hbar\omega_0/k_B$ with one frequency for all modes. The $T^3$ law holds for $T \ll \Theta_D$, not above (Sec. 3.6.4).'
   - q: 'Face-centred cubic lattice with nearest-neighbour central springs $k$. Which statements about the branches along $\Gamma \to X$, $\vb q = (q,0,0)$, are correct?'
     options:
       - text: 'The dynamical matrix is diagonal along this direction, and the two transverse branches are degenerate.'

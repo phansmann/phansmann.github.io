@@ -4,6 +4,19 @@
     var qs = Array.prototype.slice.call(quiz.querySelectorAll('fieldset.q'));
     var score = quiz.querySelector('.score');
 
+    // Answer order is shuffled in the browser (Fisher-Yates), at page load and on "Start again",
+    // so the position of an option says nothing about whether it is correct.
+    function shuffle(q) {
+      var opts = Array.prototype.slice.call(q.querySelectorAll('.opt'));
+      var anchor = q.querySelector('.q-actions');
+      for (var i = opts.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = opts[i]; opts[i] = opts[j]; opts[j] = t;
+      }
+      opts.forEach(function (o) { q.insertBefore(o, anchor); });
+    }
+    qs.forEach(shuffle);
+
     function update() {
       var done = qs.filter(function (q) { return q.dataset.result; });
       var right = done.filter(function (q) { return q.dataset.result === 'right'; });
@@ -45,7 +58,7 @@
     });
 
     quiz.querySelector('[data-reset]').addEventListener('click', function () {
-      qs.forEach(function (q) { clear(q); q.querySelectorAll('input').forEach(function (i) { i.checked = false; }); });
+      qs.forEach(function (q) { clear(q); q.querySelectorAll('input').forEach(function (i) { i.checked = false; }); shuffle(q); });
       update();
       qs[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
