@@ -62,7 +62,19 @@ $$
 \zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right) \Gamma(1-s)\, \zeta(1-s) .
 $$
 
-For $\operatorname{Re} s \leq 0$ the right-hand side needs $\zeta$ only at $\operatorname{Re}(1-s) \geq 1$, where it is already known. (At $s = 0$ the zero of the sine cancels the pole of $\zeta(1-s)$ and gives $\zeta(0) = -1/2$.) An equivalent, symmetric form is
+For $\operatorname{Re} s \leq 0$ the right-hand side needs $\zeta$ only at $\operatorname{Re}(1-s) \geq 1$, where it is already known. (At $s = 0$ the zero of the sine cancels the pole of $\zeta(1-s)$ and gives $\zeta(0) = -1/2$.)
+
+{{< box type="remark" title="The Gamma function" >}}
+Euler's Gamma function is defined for $\operatorname{Re} s > 0$ by the integral
+
+$$
+\Gamma(s) = \int_0^\infty x^{s-1} e^{-x}\, dx .
+$$
+
+Integration by parts gives $\Gamma(s+1) = s\,\Gamma(s)$, and with $\Gamma(1) = 1$ the function interpolates the factorial, $\Gamma(n+1) = n!$. Used the other way round, $\Gamma(s) = \Gamma(s+1)/s$ continues it strip by strip to the whole plane. The continuation is analytic except for simple poles at $s = 0, -1, -2, \dots$, and it has no zeros (this follows from the reflection formula $\Gamma(s)\,\Gamma(1-s) = \pi/\sin(\pi s)$). In the functional equation the poles of $\Gamma(1-s)$ therefore sit at $s = 1, 2, 3, \dots$
+{{< /box >}}
+
+An equivalent, symmetric form of the functional equation is
 
 $$
 \pi^{-s/2}\, \Gamma\!\left(\frac{s}{2}\right) \zeta(s) = \pi^{-(1-s)/2}\, \Gamma\!\left(\frac{1-s}{2}\right) \zeta(1-s) ,
