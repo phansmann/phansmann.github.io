@@ -6,13 +6,13 @@ weight: 10
 ---
 ## Static correlation
 
-Restricted Hartree-Fock (RHF - which prohibits the mean-field artifact of spin-polarization) puts both electrons of H₂ into the same bonding orbital $\sigma_g$, one with spin up and one with spin down. In a minimal basis, $\sigma_g \propto 1s_A + 1s_B$, this single Slater determinant reads
+Restricted Hartree-Fock (RHF, which excludes the spin-polarised solution of unrestricted Hartree-Fock) puts both electrons of H₂ into the same bonding orbital $\sigma_g$, one with spin up and one with spin down. In a minimal basis, $\sigma_g \propto 1s_A + 1s_B$, this single Slater determinant reads
 
 $$
 \ket{\sigma_{g\uparrow}\sigma_{g\downarrow}} \propto \underbrace{\ket{A_\uparrow B_\downarrow} + \ket{B_\uparrow A_\downarrow}}_{\text{covalent}} \; + \; \underbrace{\ket{A_\uparrow A_\downarrow} + \ket{B_\uparrow B_\downarrow}}_{\text{ionic}} .
 $$
 
-In a sense, it is half covalent and half ionic at every bond length. Near equilibrium that is an OKish compromise. When the atoms are pulled apart the ionic half means H⁺ and H⁻ instead of two neutral atoms, and the RHF energy rises far above that of two hydrogen atoms. The exact ground state removes the ionic half by mixing in the antibonding determinant $\ket{\sigma_{u\uparrow}\sigma_{u\downarrow}}$. This failure of a single determinant, which no small correction can repair, is called static correlation (This is quantum chemistry terminology).
+In a sense, it is half covalent and half ionic at every bond length. Near equilibrium that is a reasonable compromise. When the atoms are pulled apart the ionic half means H⁺ and H⁻ instead of two neutral atoms, and the RHF energy rises far above that of two hydrogen atoms. The exact ground state removes the ionic half by mixing in the antibonding determinant $\ket{\sigma_{u\uparrow}\sigma_{u\downarrow}}$. This failure of a single determinant, which no small correction can repair, is called static correlation in quantum chemistry.
 
 The script computes both curves in the cc-pVDZ basis (ten orbitals for H₂). The exact answer is full configuration interaction (FCI): the Hamiltonian diagonalised in the space of all Slater determinants of two electrons in ten orbitals.
 
