@@ -48,7 +48,9 @@ Work on a branch from `main`, check the preview, then fast-forward `main` and pu
 
 - A course is a folder in `content/education/` whose `_index.md` sets `layout: "course"`: one folder per
   chapter, one page bundle per lesson (`section`, `minutes`, `weight`), `problems/`, and `quiz.md` with
-  `layout: "quiz"` (questions in the front matter). The lecture notes go next to it as `notes.pdf`.
+  `layout: "quiz"` (questions in the front matter). The browser shuffles the answers at every page load,
+  so an explanation names an option by its content, never by its position. The lecture notes go next to
+  it as `notes.pdf`.
 - A topic (crash course, spin-off, special) sets `layout: "topic"` and holds its lessons directly.
 - A course may start as its `_index.md` and `notes.pdf` alone (Classical Mechanics): it shows the PDF and
   the contents from `_index.md`, and the chapter list fills in once lessons are added.
