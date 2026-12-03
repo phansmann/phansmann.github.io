@@ -10,6 +10,10 @@
     <p><a class="btn" href="{{ .RelPermalink }}" download>Notes (PDF{{ with $.Params.notesVersion }}, version of {{ . }}{{ end }})</a></p>
     <p class="fine">© Philipp Hansmann. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to share unchanged, non-commercially, with credit to the author.</p>
     {{- end }}
+    {{- with .Params.script }}{{ with $.Resources.Get . }}
+    <p><a class="btn" href="{{ .RelPermalink }}" download>Python script ({{ path.Base .Name }})</a></p>
+    <p class="fine">© Philipp Hansmann. The script is free to use, change and share under the <a href="https://opensource.org/license/mit">MIT licence</a>.</p>
+    {{- end }}{{ end }}
   </div>
 </div>
 <article class="page course">

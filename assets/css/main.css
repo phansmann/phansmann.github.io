@@ -272,3 +272,20 @@ a.jr-link:hover { background: color-mix(in srgb, var(--jc) 22%, transparent); }
 .research-pubs h2 { margin-bottom: 6px; }
 .pub-sources { margin: 0 0 10px; color: var(--muted); font: 15px var(--sans); }
 h3.pub-group { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 30px 0 8px; }
+
+/* code: excerpts of scripts (pycode shortcode) and fenced blocks, highlighted with classes (no inline styles) */
+.highlight pre, .page pre { font: 13.5px/1.5 var(--mono); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; overflow-x: auto; color: var(--ink); margin: 18px 0; }
+.code-excerpt { margin: 18px 0 22px; }
+.code-excerpt .highlight pre { margin: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.code-src { font: 12.5px var(--sans); color: var(--muted); margin: 0; padding: 4px 16px; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 6px 6px; }
+.page p.code-src { color: var(--muted); }
+.page :not(pre) > code { font: .9em var(--mono); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch, .chroma .sd { color: var(--muted); font-style: italic; }
+.chroma .k, .chroma .kn, .chroma .kc, .chroma .kd, .chroma .kr, .chroma .ow { color: var(--accent); }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .si, .chroma .se { color: var(--charge); }
+.chroma .m, .chroma .mi, .chroma .mf, .chroma .mh { color: var(--spin); }
+.chroma .nf, .chroma .nc { color: var(--ink); font-weight: 600; }
+
+/* small link under an interactive figure (home page: how the animation is computed) */
+.sim-link { display: block; text-align: right; font: 12.5px var(--sans); color: var(--muted); text-decoration: none; margin-top: 4px; }
+.sim-link:hover { color: var(--accent); text-decoration: underline; }

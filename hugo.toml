@@ -51,3 +51,8 @@ enableRobotsTXT = true
   [markup.goldmark.extensions.passthrough.delimiters]
     block = [['\[', '\]'], ['$$', '$$']]
     inline = [['\(', '\)'], ['$', '$']]
+
+# Code blocks: CSS classes instead of inline styles (the Content Security Policy blocks inline styles).
+# The colours are in assets/css/main.css (.chroma).
+[markup.highlight]
+  noClasses = false

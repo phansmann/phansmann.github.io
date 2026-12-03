@@ -1,0 +1,18 @@
+{{- /* An excerpt of a Python file of the topic, highlighted: {{< pycode has="def name(" file="script.py" >}}
+     The file is split at double blank lines (the separators between top-level blocks in PEP 8 style), and the
+     first block that contains the text of "has" is shown, comments above a definition included. The file is
+     looked up next to the page, then next to its parent, so the lessons quote the script of their topic and
+     the code exists only once. */}}
+{{- $file := .Get "file" | default (.Page.Parent.Params.script | default .Page.Params.script) }}
+{{- $res := or (.Page.Resources.Get $file) (.Page.Parent.Resources.Get $file) }}
+{{- if not $res }}{{ errorf "pycode: %q not found for %s" $file .Page.File.Path }}{{ end }}
+{{- $has := .Get "has" }}
+{{- $pick := "" }}
+{{- range split (replace $res.Content "\r\n" "\n") "\n\n\n" }}
+  {{- if and (not $pick) (strings.Contains . $has) }}{{ $pick = strings.TrimSpace . }}{{ end }}
+{{- end }}
+{{- if not $pick }}{{ errorf "pycode: no block with %q in %s (%s)" $has $file .Page.File.Path }}{{ end }}
+<div class="code-excerpt">
+{{ highlight $pick "python" "noClasses=false" }}
+<p class="code-src">from <a href="{{ $res.RelPermalink }}" download>{{ $file }}</a></p>
+</div>
