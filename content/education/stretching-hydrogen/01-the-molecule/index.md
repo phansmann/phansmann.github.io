@@ -6,13 +6,13 @@ weight: 10
 ---
 ## Static correlation
 
-Restricted Hartree-Fock (RHF) puts both electrons of H₂ into the same bonding orbital $\sigma_g$, one with spin up and one with spin down. In a minimal basis, $\sigma_g \propto 1s_A + 1s_B$, this single Slater determinant reads
+Restricted Hartree-Fock (RHF - which prohibits the mean-field artifact of spin-polarization) puts both electrons of H₂ into the same bonding orbital $\sigma_g$, one with spin up and one with spin down. In a minimal basis, $\sigma_g \propto 1s_A + 1s_B$, this single Slater determinant reads
 
 $$
 \ket{\sigma_{g\uparrow}\sigma_{g\downarrow}} \propto \underbrace{\ket{A_\uparrow B_\downarrow} + \ket{B_\uparrow A_\downarrow}}_{\text{covalent}} \; + \; \underbrace{\ket{A_\uparrow A_\downarrow} + \ket{B_\uparrow B_\downarrow}}_{\text{ionic}} .
 $$
 
-It is half covalent and half ionic at every bond length. Near equilibrium that is a fair compromise. When the atoms are pulled apart the ionic half means H⁺ and H⁻ instead of two neutral atoms, and the RHF energy rises far above that of two hydrogen atoms. The exact ground state removes the ionic half by mixing in the antibonding determinant $\ket{\sigma_{u\uparrow}\sigma_{u\downarrow}}$. This failure of a single determinant, which no small correction can repair, is called static correlation.
+In a sense, it is half covalent and half ionic at every bond length. Near equilibrium that is an OKish compromise. When the atoms are pulled apart the ionic half means H⁺ and H⁻ instead of two neutral atoms, and the RHF energy rises far above that of two hydrogen atoms. The exact ground state removes the ionic half by mixing in the antibonding determinant $\ket{\sigma_{u\uparrow}\sigma_{u\downarrow}}$. This failure of a single determinant, which no small correction can repair, is called static correlation (This is quantum chemistry terminology).
 
 The script computes both curves in the cc-pVDZ basis (ten orbitals for H₂). The exact answer is full configuration interaction (FCI): the Hamiltonian diagonalised in the space of all Slater determinants of two electrons in ten orbitals.
 
@@ -36,7 +36,7 @@ With one electron of each spin in ten orbitals there are $10 \times 10 = 100$ Sl
 
 {{< pycode has="def h2_energies(" >}}
 
-For H₂ in cc-pVDZ this is a small calculation. The number of determinants grows combinatorially with orbitals and electrons, and exact diagonalisation soon becomes impossible. SOLAX was written for that regime too: with a neural network it selects the determinants that matter. Here every determinant is kept.
+For H₂ in cc-pVDZ this is a small calculation. The number of determinants grows combinatorially with orbitals and electrons, and exact diagonalisation soon becomes impossible. SOLAX was written for that regime too: with a neural network it selects the determinants that matter. Here, however, every determinant is kept.
 
 {{< box type="insight" >}}
 In the minimal basis, keeping only the hopping $t$ and the on-site repulsion $U$, H₂ becomes the two-site Hubbard model. RHF then gives $U/2$ above the two atoms when they are far apart (the ionic half of the determinant), the exact energy goes to zero. The same competition between hopping and repulsion, on a lattice instead of two sites, drives the Mott transition of [episode 4](../04-from-metal-to-mott-insulator/).
