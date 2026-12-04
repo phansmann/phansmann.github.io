@@ -5,15 +5,16 @@
 qft:
   title: "Quantum Field Theory in Condensed Matter"
   course: "/education/quantum-field-theory-in-condensed-matter"
-  commit: "05746d8"          # notes repository, 2026-12-01 23:17 (side remark on exchange statistics, Sec. 1.1)
-  converted: "2026-12-01"
-  pdf: "notes.pdf compiled locally from 05746d8 (latexmk with biber, see tools/notes-update.md)"
+  commit: "6ef8308"          # notes repository, 2026-12-04 09:20 (new Chapter 5, Perturbation Theory and Feynman Diagrams)
+  converted: "2026-12-04"
+  pdf: "notes.pdf compiled locally from 6ef8308 (latexmk with biber, see tools/notes-update.md)"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Chapter1_SecondQuantization.tex": "01-second-quantization"
     "Contents/Chapter2_Models.tex": "02-models"
     "Contents/Chapter3_GreensFunctions.tex": "03-greens-functions"
     "Contents/Chapter4_FermiLiquid.tex": "04-fermi-liquid"
+    "Contents/Chapter5_PerturbationTheory.tex": "05-perturbation-theory"
   derived:
     - page: "/education/analytic-functions-as-conformal-maps"
       kind: "include"        # shows the course lessons 3.5.1 to 3.5.6 directly, updates itself
