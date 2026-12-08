@@ -5,9 +5,9 @@
 qft:
   title: "Quantum Field Theory in Condensed Matter"
   course: "/education/quantum-field-theory-in-condensed-matter"
-  commit: "6ef8308"          # notes repository, 2026-12-04 09:20 (new Chapter 5, Perturbation Theory and Feynman Diagrams)
-  converted: "2026-12-04"
-  pdf: "notes.pdf compiled locally from 6ef8308 (latexmk with biber, see tools/notes-update.md)"
+  commit: "ab8f7b8"          # notes repository, 2026-12-08 10:00 (Chapter 5, Secs. 5.4 to 5.7: Feynman rules, Matsubara sums, Dyson equation, skeleton diagrams)
+  converted: "2026-12-08"
+  pdf: "notes.pdf compiled locally from ab8f7b8 (latexmk with biber, see tools/notes-update.md)"
   chapters:
     "Contents/Introduction.tex": "_index.md (Introduction)"
     "Contents/Chapter1_SecondQuantization.tex": "01-second-quantization"

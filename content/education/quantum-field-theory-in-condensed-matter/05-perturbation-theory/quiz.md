@@ -2,7 +2,7 @@
 title: "Self-assessment: Perturbation Theory and Feynman Diagrams"
 description: "Multiple-choice questions on Chapter 5."
 layout: "quiz"
-minutes: 20
+minutes: 30
 weight: 999
 questions:
   - q: 'In the interaction picture, with $\hat H_0 = \sum_{\vb k}\xi_{\vb k}\,\ccre{\vb k}\cann{\vb k}$, what is $\hat c_{\vb k,I}(\tau)$?'
@@ -103,5 +103,53 @@ questions:
       - text: 'Because the Hartree loop is not summed over spin'
       - text: 'Because the Fock term vanishes for a contact interaction'
     explain: 'The Hartree term contains both spins of the loop, the Fock term only $\sigma'' = \sigma$. For $V(\vb q) = U$ the Fock term exactly cancels the equal-spin part of the Hartree term: by the Pauli principle two particles with equal spin are never at the same place, so they do not feel a contact interaction. See Exercise 5.4.'
+  - q: 'A diagram of the Green''s function for spin-$\frac12$ fermions has two wavy lines and one closed loop of propagator lines. What is its prefactor by rule (iv)?'
+    options:
+      - text: '$-2$'
+        correct: true
+      - text: '$+2$'
+      - text: '$-1$'
+      - text: '$+\frac14$, from the factor $\frac12$ of each $\hat H_1$'
+    explain: 'The prefactor is $(-1)^{n+F}\,(2s+1)^F$ with $n = 2$ and $F = 1$, so $(-1)^3\cdot2 = -2$. The factors $\frac12$ of $\hat H_1$ and $1/n!$ do not appear: each diagram stands for $2^n\,n!$ equal contractions, which cancel them. See Sec. 5.4.2.'
+  - q: 'Why does the loop of the Hartree diagram carry the convergence factor $e^{i\omega_{n''}0^+}$?'
+    options:
+      - text: 'It is a contraction of two operators of the same $\hat H_1(\tau_1)$ with the creator at $\tau_1^+$, the equal-time function $G^0(\vb k'',0^-)$, and without the factor the frequency sum is not defined'
+        correct: true
+      - text: 'It makes the momentum sum converge for the Coulomb interaction'
+      - text: 'It is needed for every internal line of every diagram'
+      - text: 'It removes the bosonic frequencies from the sum'
+    explain: 'Only a line that closes on itself, or connects the two ends of one wavy line, is an equal-time Green''s function. Its Fourier series at $\tau = 0^-$ contains the factor, and since $G^0$ decays only as $1/i\omega_{n''}$ the sum would otherwise depend on how it is cut off. Lines between different vertices need no such factor, as in the bubble diagram. See Secs. 5.4.2 and 5.5.4.'
+  - q: 'What is $\frac1\beta\sum_n e^{i\omega_n0^+}/(i\omega_n - \xi)$ for fermionic Matsubara frequencies?'
+    options:
+      - text: '$n_F(\xi)$'
+        correct: true
+      - text: '$n_F(\xi) - 1$'
+      - text: '$-n_B(\xi)$'
+      - text: '$0$, since the terms with $\pm\omega_n$ cancel'
+    explain: 'Write the sum as a contour integral with $n_F(z)$, whose poles at $i\omega_n$ have the residue $-1/\beta$, and deform the contour around the pole of the summand at $z = \xi$. The result is Eq. (5.24). The opposite convergence factor $e^{-i\omega_n0^+}$ gives $n_F(\xi) - 1$ (Exercise 5.6). See Secs. 5.5.1 and 5.5.2.'
+  - q: 'Which diagrams make up the self-energy $\Sigma$ in the Dyson equation $G = G^0 + G^0\Sigma G$?'
+    options:
+      - text: 'All one-particle irreducible diagrams without external legs'
+        correct: true
+      - text: 'All connected diagrams of the Green''s function without external legs'
+      - text: 'Only the first-order Hartree and Fock diagrams'
+      - text: 'All diagrams that fall apart when one internal line is cut'
+    explain: 'The Dyson equation generates every chain of self-energy pieces along the line. A diagram that falls apart when one internal line is cut (one-particle reducible, type A) is such a chain, and including it in $\Sigma$ would count it twice. See Sec. 5.6.4.'
+  - q: 'Why is the Green''s function to first order, $G^{(1)} = G^0 + G^0\,\Sigma^{(1)}\,G^0$, unphysical close to $i\omega_n = \xi_{\vb k}$, while $G[\Sigma^{(1)}] = (i\omega_n - \xi_{\vb k} - \Sigma^{(1)})^{-1}$ is not?'
+    options:
+      - text: '$G^{(1)}$ has a double pole at the unperturbed energy, which the Lehmann representation does not allow, while $G[\Sigma^{(1)}]$ has a simple pole at the shifted energy'
+        correct: true
+      - text: '$G^{(1)}$ violates momentum conservation'
+      - text: '$G[\Sigma^{(1)}]$ contains only diagrams of first order'
+      - text: 'The two are identical, they differ only in notation'
+    explain: 'The term $G^0\Sigma^{(1)}G^0$ is proportional to $(i\omega_n - \xi_{\vb k})^{-2}$. The solution of the Dyson equation sums all chains of Hartree and Fock insertions, diagrams of all orders, and moves the simple pole to $\xi_{\vb k} + \Sigma^{(1)}(\vb k)$. Perturbation theory for $G$ and for $\Sigma$ in the same order are different. See Sec. 5.6.4.'
+  - q: 'You compute a self-consistent self-energy $\Sigma[G]$ with full propagators (double lines). Which second-order diagrams do you include?'
+    options:
+      - text: 'Only the bubble and the exchange diagram with crossed interaction lines, the skeleton diagrams of second order'
+        correct: true
+      - text: 'All six one-particle irreducible diagrams of second order'
+      - text: 'None, the self-consistency generates all of them from the first-order diagrams'
+      - text: 'The Hartree diagram with a Hartree insertion on its loop, since it has no counterpart in first order'
+    explain: 'A diagram with a self-energy insertion on one of its lines (type B, it falls apart when two lines are cut) is already contained in a first-order diagram with a double line, and including it would count it twice. The new diagrams of type C are not generated and must be drawn. See Secs. 5.7.1 and 5.7.2.'
 ---
-Twelve questions on Chapter 5. Some have one correct answer, some several. Try them after the seven lessons.
+Eighteen questions on Chapter 5. Some have one correct answer, some several. Try them after the fourteen lessons.
