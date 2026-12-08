@@ -25,6 +25,15 @@ conversion of that source, not of the PDF. `data/notes-sources.yaml` records the
    `lipo <texlive>/bin/universal-darwin/biber -thin arm64 -output ~/.local/bin/biber`, because the packed
    universal biber fails with the current `lipo`. Check that no citation key like `[Name2020]` is left in
    the PDF (`pdftotext main.pdf - | grep -c '\[[A-Z][A-Za-z]*[0-9]\{4\}\]'` gives 0).
+5b. Figures of the QFT notes (TikZ in `Figures/`, Feynman-diagram styles in `FeynmanDiagrams.tex`) are
+   compiled with the notes' own preamble, one figure per page, so they look as in the PDF. In the clean copy:
+   take lines 1 to 52 of `main.tex` (the preamble without the title page), append a body such as
+   `tools/figures/qft/ch5-diagrams-body.tex`, run `pdflatex`, then `pdfcrop --margins 4` and
+   `pdftocairo -svg -f i -l i` for page i. Display equations that contain inline diagrams (`\fdchain`,
+   `\fdamp`, `\fdfull`, `\fdfree`) cannot be typeset by KaTeX: they go into the same document as pages and
+   appear on the site as `fig` images without caption, with the number written into the image, an alt text
+   that reads the equation, and `width` = 1.3 times the natural width (the notes use 11 pt). Inline diagrams
+   in running text become words (single line, double line).
 6. Set `commit` and `converted` in `data/notes-sources.yaml`, build, check the changed pages, commit.
 
 Text that does not come from the notes (topic introductions, quizzes, captions of new figures, the

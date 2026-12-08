@@ -1,0 +1,59 @@
+% Body of the build document for Figs. 5.6 to 5.14 and the equations with inline Feynman diagrams
+% (Chapter 5, notes ab8f7b8). Usage: see tools/notes-update.md, step 5b. Page i goes to the file in the list below.
+% p1 08-feynman-rules/fig5-6, p2 09-first-order-with-the-rules/fig5-7, p3 10-matsubara-sums/fig5-8,
+% p4 11-second-order-bubble/fig5-9, p5 p6 12-topology-and-second-order/fig5-10 fig5-11,
+% p7 13-dyson-equation-and-self-energy/fig5-12, p8 p9 14-skeleton-diagrams/fig5-13 fig5-14,
+% p10 to p16 13-dyson-equation-and-self-energy/eq-hartree-chain eq-hartree-sum eq5-29 eq-sigma-chain eq5-30 eq-chop-legs eq5-31,
+% p17 p18 14-skeleton-diagrams/eq5-32 eq5-33
+\begin{document}
+\pagestyle{empty}
+\newcommand{\onefig}[1]{\begin{center}\input{Figures/#1.tex}\end{center}\clearpage}
+\newcommand{\eqn}[1]{\begin{center}$\displaystyle #1$\end{center}\clearpage}
+\onefig{pt_ingredients}
+\onefig{pt_rules_first_order}
+\onefig{pt_matsubara_contour}
+\onefig{pt_bubble}
+\onefig{pt_topology}
+\onefig{pt_second_order}
+\onefig{pt_irreducible}
+\onefig{pt_bold}
+\onefig{pt_skeleton}
+% 10: Hartree chain
+\eqn{\fdfull \;=\; \fdfree \;+\; \fdchain{tad} \;+\; \fdchain{tad,tad} \;+\; \fdchain{tad,tad,tad} \;+\; \fdchain{tad,tad,tad,tad} \;+\; \dots}
+% 11: summed
+\eqn{\fdfull \;=\; \fdfree \;+\; \fdchain*{tad}\,\Bigl(\,\fdfree + \fdchain{tad} + \fdchain{tad,tad} + \dots\Bigr) \;=\; \fdfree \;+\; \fdchain[fdb]{tad} \;.}
+% 12: (5.29)
+\eqn{\begin{aligned}
+G = G^0\sum_{m=0}^\infty\bigl(\Sigma_{\mathrm H}\,G^0\bigr)^m = G^0 + G^0\,\Sigma_{\mathrm H}\,G
+\quad&\Longrightarrow\quad
+G(\vb k,i\omega_n) = \frac{1}{i\omega_n - \xi_{\vb k} - \Sigma_{\mathrm H}} ,
+\\
+\Sigma_{\mathrm H} \;=\; \fdamp{tad} \;&=\; (2s+1)\,V(0)\,n_0 .
+\end{aligned}\qquad\text{(5.29)}}
+% 13: Sigma series
+\eqn{\begin{aligned}
+\fdfull \;&=\; \fdfree \;+\; \fdchain{sig} \;+\; \fdchain{sig,sig} \;+\; \fdchain{sig,sig,sig} \;+\; \dots
+\\[4pt]
+&=\; \fdfree \;+\; \fdchain*{sig}\,\Bigl(\,\fdfree + \fdchain{sig} + \fdchain{sig,sig} + \dots\Bigr) ,
+\end{aligned}}
+% 14: (5.30)
+\eqn{\fdfull \;=\; \fdfree \;+\; \fdchain[fdb]{sig}
+\qquad\Longleftrightarrow\qquad
+G(\vb k,i\omega_n) = \frac{1}{i\omega_n - \xi_{\vb k} - \Sigma(\vb k,i\omega_n)} .\qquad\text{(5.30)}}
+% 15: chop legs
+\eqn{\fdchain{fock} \quad\Longrightarrow\quad \fdamp{fock} \;.}
+% 16: (5.31)
+\eqn{\underbrace{\fdfree \;+\; \fdchain{tad} \;+\; \fdchain{fock}}_{\textstyle G^{(1)}}
+\qquad\neq\qquad
+\underbrace{\fdfree \;+\; \fdfree\,\Bigl(\,\fdamp{tad} + \fdamp{fock}\,\Bigr)\,\fdfull}_{\textstyle G[\Sigma^{(1)}]}\qquad\text{(5.31)}}
+% 17: (5.32)
+\eqn{\Sigma_{\mathrm H}[G] \;=\; \fdamp[fdbn]{tad} \;=\; (2s+1)\,V(0)\,n ,
+\qquad
+n = \frac{1}{\beta\Omega}\sum_{\vb k',n'}G(\vb k',i\omega_{n'})\,e^{i\omega_{n'}0^+} ,\qquad\text{(5.32)}}
+% 18: (5.33)
+\eqn{\begin{aligned}
+\Sigma[G] \;&=\; \fdamp[fdbn]{tad} \;+\; \fdamp[fdbn]{fock} \;+\; \fdamp[fdbn]{bub} \;+\; \fdamp[fdbn]{cross} \;+\; \dots ,
+\\[6pt]
+\fdfull \;&=\; \fdfree \;+\; \fdchain[fdb]{Sig} \;.
+\end{aligned}\qquad\text{(5.33)}}
+\end{document}
